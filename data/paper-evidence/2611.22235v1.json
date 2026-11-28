@@ -1,0 +1,178 @@
+{
+  "arxiv_id": "2611.22235v1",
+  "identity": {
+    "title": "CoSphere-SLAM: Multi-Agent Panoramic Gaussian Splatting SLAM with Spherical Loop Closure",
+    "authors": [
+      "Qi Shao",
+      "Zhihao Cao",
+      "Shuhao Zhai",
+      "Taoyu Wu",
+      "Zhuoxiao Li",
+      "Anh Nguyen",
+      "Long Hu",
+      "Xianzhi Li",
+      "Hong Liang",
+      "Baoru Huang",
+      "Liang Li"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.22235v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Panoramic overlap is available across arbitrary orientation, but symmetric interiors can create misleading loop matches and monocular scale drift prevents a rigid merge.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§I"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Combine spherical loop closure, per-keyframe similarity optimization and direct omnidirectional Gaussian fusion.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§III-B–D"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Match spherical features over SO(3), filter candidate closures by Sim(3) consensus, separate flow-based translation direction from depth-based scale, and fuse Gaussians after imposing keyframe similarities.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§III-A–D"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Evaluate trajectory and front-face rendering on paired Holo360D cases, and cross-session mapping across 360Loc day/night sessions; report tracking coverage with errors.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-A–B; Tables I–VI"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Shared six-face inputs isolate backend changes; removing cycle consistency harms joint ATE on held-out test scenes, and removing per-keyframe scale also degrades alignment.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-C; Table VII"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Paired comparisons only include scenes meeting the stated baseline tracking or mapping conditions. Joint ATE values should be read together with coverage and refinement settings.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-A–C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Compares against point or Gaussian multi-agent pipelines and uses MAGS-SLAM association as a backend control on shared inputs.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§II; §IV-C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Reports datasets, pairing and which ablation rows include global refinement.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-A; Table VII"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": [
+    {
+      "dataset": "Holo360D",
+      "protocol": "Table II paired 44 test scenes, after map refinement, baseline tracks all agents",
+      "metric": "ATE",
+      "unit": "m",
+      "method": "CoSphere-SLAM",
+      "value": 0.149,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table II, DROID-SLAM paired row"
+      }
+    },
+    {
+      "dataset": "Holo360D",
+      "protocol": "Table II paired 44 test scenes, after map refinement, baseline tracks all agents",
+      "metric": "ATE",
+      "unit": "m",
+      "method": "DROID-SLAM",
+      "value": 1.62,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table II, DROID-SLAM paired row"
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "arxiv_id": "2611.25934v1",
+  "identity": {
+    "title": "AGSR: Aperture-Guided Super-Resolution for Gaussian Splatting",
+    "authors": [
+      "Ayman Alkhateeb",
+      "Hadi Amirpour",
+      "Christian Timmerer"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.25934v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Standard screen-space covariance and low-resolution sampling suppress detail in Gaussian renders. The paper studies using a frozen model to produce additional render observations for a super-resolution network.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§I–II"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Use aperture-conditioned covariance contraction to generate complementary inputs and fuse them progressively with geometry- and uncertainty-informed features.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§II-A; §III"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Render several aperture settings, estimate structural uncertainty, condition feature modulation on depth and transmittance, and synthesize subpixel residuals with the progressive fusion network.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§III-A–E"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Evaluate reconstruction quality across render and training-degradation factors and report inference cost for different active stage counts and precision settings.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-A–D; Tables I–II"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "The active-stage comparison measures the inference tradeoff for smaller network configurations.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "Table I"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "The approach requires access to a frozen reconstructed scene and a renderer that can emit multiple aperture and geometry inputs. Reported network performance should be checked against the scope of the full rendering pipeline.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§II–III"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Connects super-resolution to the frequency response of a splatting renderer and distinguishes supplementary rendered observations from purely image-space upscaling.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§I–II"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Reports setup, training objective and complexity measurements.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§IV-A–C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": []
+}

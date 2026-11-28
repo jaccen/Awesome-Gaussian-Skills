@@ -1,0 +1,172 @@
+{
+  "arxiv_id": "2611.21253v1",
+  "identity": {
+    "title": "QuantileGS: Quantile-Based Conformal Bounds on RGB Rendering Errors for Novel View Synthesis with 3D Gaussian Splatting",
+    "authors": [
+      "Haiyang Xu",
+      "Ziye Zhang",
+      "Bin Pan",
+      "Xia Xu",
+      "Zhenwei Shi"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.21253v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Unseen-view RGB errors cannot be observed without target imagery; predicting a large error score does not by itself establish coverage for an upper bound.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1; §3.2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Learn ordered error quantiles over a frozen 3DGS representation and adapt conformal corrections spatially using the learned quantile gap.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1–4.4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Compute RGB MAE residuals on observed views, learn two per-Gaussian quantile attributes, then apply split conformal calibration with a scale-normalized score and a scale floor.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1–4.4; Appendix A"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Report empirical coverage and ranking metrics on LLFF, Mip-NeRF 360 and LF. Measure downstream active selection, pruning and RGB-D SLAM separately.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1; Table 1; Appendix C"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Compare uncalibrated and calibrated bounds at the same nominal coverage and tabulate the associated mean-bound width.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1; Appendix C.2; Table 6"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Coverage is marginal under the stated calibration assumptions. It does not establish per-pixel conditional coverage or distribution-shift validity.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.3; Appendix A.1–A.3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Distinguishes error quantification from prior uncertainty rankings and positions coverage within conformal prediction.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2.1–2.2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Documents splits and downstream integration, and provides scene-specific coverage and scale checks.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1; Appendix B; Appendix C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": [
+    {
+      "dataset": "LLFF fern",
+      "protocol": "90% nominal coverage with held-out calibration",
+      "metric": "Empirical coverage",
+      "unit": "%",
+      "method": "QuantileGS-U",
+      "value": 57.29,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 6, fern"
+      }
+    },
+    {
+      "dataset": "LLFF fern",
+      "protocol": "90% nominal coverage with held-out calibration",
+      "metric": "Empirical coverage",
+      "unit": "%",
+      "method": "QuantileGS-C",
+      "value": 89.57,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 6, fern"
+      }
+    }
+  ]
+}

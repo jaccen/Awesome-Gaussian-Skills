@@ -1,0 +1,171 @@
+{
+  "arxiv_id": "2611.22805v1",
+  "identity": {
+    "title": "DOOM-GS: Dynamic Out-of-core Optimization for Massive Gaussian Splatting",
+    "authors": [
+      "Doğa Yılmaz",
+      "Jialin Zhu",
+      "Binglun Wang",
+      "He Wang"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.22805v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Large dynamic Gaussian scenes exceed GPU memory; visible blocks and active lifetimes vary over cameras and time.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1; §3.2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Jointly redesign block layout, camera order and streamed splatting for dynamic scenes under bounded device memory.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3.2.1–3.2.3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Group Gaussians in space-time, periodically repack with 4D Morton ordering, schedule camera work to reuse resident blocks, and estimate gradients during blockwise point splatting.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3.2.1–3.2.3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Assess DynamicMatrixCity with held-out views over frames, separating native dynamic methods from per-frame reconstructions and reporting memory and time alongside quality.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1–4.3; Tables 1–3"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Removing space-time repacking reduces the cache hit rate and greatly increases training time on Corner, while the reported image-quality tradeoff is smaller.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.4; Table 4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Keeping the full method can sacrifice a small amount of PSNR relative to a much slower configuration. Additional data scales and hardware remain separate validation questions.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.4; Table 4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Extends static out-of-core splatting to temporal workloads where block lifetimes affect locality.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Reports native and per-frame protocols and a fixed 20M-Gaussian ablation.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1, §4.4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": [
+    {
+      "dataset": "DynamicMatrixCity Corner",
+      "protocol": "20M-Gaussian ablation over the same scene",
+      "metric": "GPU block cache hit rate",
+      "unit": "%",
+      "method": "DOOM-GS",
+      "value": 79,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 4, Corner"
+      }
+    },
+    {
+      "dataset": "DynamicMatrixCity Corner",
+      "protocol": "20M-Gaussian ablation over the same scene",
+      "metric": "GPU block cache hit rate",
+      "unit": "%",
+      "method": "Without space-time repacking",
+      "value": 48,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 4, Corner"
+      }
+    }
+  ]
+}

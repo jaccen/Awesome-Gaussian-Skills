@@ -286,3 +286,8 @@ Do NOT try to apply the logic, method data, bug patterns, or technical details d
 If you cannot find a method, pattern, or data point in the loaded files, say so explicitly. Never invent metrics, venue acceptances, bug patterns, or technical features not present in the source data.
 
 > If you like it, please star this repo https://github.com/jaccen/Awesome-Gaussian-Skills
+
+
+## 论证、图表与交付增强
+
+构思、起草、修改及投稿检查时，按需读取 [证据与图表工作流](references/bestpaper-evidence-workflow.md)，复用现有主张记录，执行研究简报、论文类型路由、图表计划与变更表。目标venue及用户的证据要求优先于参考项目的文风偏好。

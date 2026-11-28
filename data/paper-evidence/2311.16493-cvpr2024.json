@@ -1,0 +1,280 @@
+{
+  "arxiv_id": "2311.16493",
+  "identity": {
+    "title": "Mip-Splatting: Alias-free 3D Gaussian Splatting",
+    "authors": [
+      "Zehao Yu",
+      "Anpei Chen",
+      "Binbin Huang",
+      "Torsten Sattler",
+      "Andreas Geiger"
+    ],
+    "edition": "CVPR 2024 Open Access accepted version",
+    "source": "main",
+    "venue": "CVPR 2024",
+    "year": 2024
+  },
+  "sources": {
+    "main": {
+      "kind": "pdf",
+      "uri": "https://openaccess.thecvf.com/content/CVPR2024/papers/Yu_Mip-Splatting_Alias-free_3D_Gaussian_Splatting_CVPR_2024_paper.pdf",
+      "version": "CVPR Open Access accepted version",
+      "page_count": 10,
+      "sha256": "0b0dfe97e7a42db990581de4cfe3390cd9e51fc6baee74eb4f4ac5da842e8f92"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Changing focal length or camera distance changes sampling rate. Weak 3D frequency constraints and screen-space dilation produce different artifacts at zoom-in and zoom-out.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4 Sampling Rate and Analysis",
+              "page": 3
+            }
+          ]
+        },
+        {
+          "statement": "Screen-space dilation can hide a degenerate training solution and spread radiance inappropriately at lower sample rates.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.2, Fig. 3",
+              "page": 4
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Derive a per-primitive 3D smoothing floor from the maximum sampling rate of the training cameras in which the primitive appears.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1",
+              "page": 5
+            }
+          ]
+        },
+        {
+          "statement": "Replace 2D dilation with a normalized Gaussian pixel integration approximation to a box filter.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.2",
+              "page": 5
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "For each Gaussian center, estimate training-view sampling using focal length divided by depth and take the maximum over the views in which the center projects into the image. Convolve the 3D primitive with an isotropic smoothing kernel set by that rate.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1; Eqs. 6–8",
+              "page": 5
+            }
+          ]
+        },
+        {
+          "statement": "Project the smoothed 3D Gaussians and use a normalized 2D Gaussian convolution so expanding the footprint also changes amplitude. Render with the 3DGS compositing pipeline.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.2; Eq. 10",
+              "page": 5
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Separate multi-scale training/test from single-scale training with zoom-out on Blender or zoom-in on Mip-NeRF360. In Blender Table 2, same-resolution metrics are close to 3DGS and diverge at lower resolutions.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.2; Table 2; Fig. 4",
+              "page": 7
+            }
+          ]
+        },
+        {
+          "statement": "Mip-NeRF360 additionally tests matched training and evaluation scales as a check for a loss of same-scale performance.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.3; Tables 3–4",
+              "page": 8
+            }
+          ]
+        }
+      ],
+      "gap": "Only selected Blender cells are extracted below."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "The 3DGS + EWA row is a comparator that changes the 2D filter of 3DGS. It improves low-resolution Blender PSNR over 3DGS but is below the full method in the same column.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.1; Table 2",
+              "page": 7
+            }
+          ]
+        }
+      ],
+      "gap": "This selected table does not isolate the incremental effect of each of the two proposed filters."
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Gaussian approximation of the box filter introduces error for small projected Gaussians. Recomputing sampling rates periodically adds training overhead.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.4",
+              "page": 7
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "The work retains explicit 3D Gaussian primitives and modifies their filtering in 3D and screen space. EWA and mip-NeRF provide relevant filtering precedents under different representations or filter settings.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2; §5.2; §6.1",
+              "page": 5
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "The paper describes when sampling rates are recomputed and gives separate settings for Blender and Mip-NeRF360, including the training image scales and the test resolutions.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.1–6.3",
+              "page": 6
+            }
+          ]
+        }
+      ],
+      "gap": "Implementation and supplementary experiments were not reproduced."
+    }
+  },
+  "results": [
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train at full resolution, test at 1/8 resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "Mip-Splatting",
+      "value": 28.67,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, 1/8 Res. PSNR",
+        "page": 7
+      }
+    },
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train at full resolution, test at 1/8 resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "3DGS",
+      "value": 17.69,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, 1/8 Res. PSNR",
+        "page": 7
+      }
+    },
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train at full resolution, test at 1/8 resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "3DGS + EWA",
+      "value": 24.63,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, 1/8 Res. PSNR",
+        "page": 7
+      }
+    },
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train and test at full resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "Mip-Splatting",
+      "value": 33.36,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, Full Res. PSNR",
+        "page": 7
+      }
+    },
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train and test at full resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "3DGS",
+      "value": 33.33,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, Full Res. PSNR",
+        "page": 7
+      }
+    },
+    {
+      "dataset": "Blender synthetic",
+      "protocol": "Train and test at full resolution",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "3DGS + EWA",
+      "value": 33.51,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 2, Full Res. PSNR",
+        "page": 7
+      }
+    }
+  ]
+}

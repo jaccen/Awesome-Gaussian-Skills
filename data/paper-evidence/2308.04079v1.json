@@ -1,0 +1,243 @@
+{
+  "arxiv_id": "2308.04079v1",
+  "identity": {
+    "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+    "authors": [
+      "Bernhard Kerbl",
+      "Georgios Kopanas",
+      "Thomas Leimkühler",
+      "George Drettakis"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": "ACM Transactions on Graphics 42(4), SIGGRAPH 2023",
+    "year": 2023
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2308.04079v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "The target is high-quality novel-view synthesis at interactive rates for complete scenes, while keeping per-scene fitting time practical.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1 Introduction"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Represent the radiance field with explicit, optimizable anisotropic 3D Gaussians initialized from calibration points.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3 Overview; §4"
+            }
+          ]
+        },
+        {
+          "statement": "Interleave photometric fitting with adaptive insertion and removal of Gaussians to allocate capacity in 3D.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5; Appendix B"
+            }
+          ]
+        },
+        {
+          "statement": "Rasterize anisotropic splats with a differentiable tile-based renderer to accelerate both fitting and novel-view rendering.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6; Appendix C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Factor the 3D covariance into rotation and scale, project it with the local affine approximation to the camera projection, and alpha-composite depth-ordered footprints. Spherical harmonics model directional appearance.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4, Eqs. 1–6"
+            }
+          ]
+        },
+        {
+          "statement": "Optimize Gaussian attributes against an L1/D-SSIM image loss. Density control clones small high-gradient Gaussians and splits large ones, and prunes low-opacity primitives.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5.1–5.2; Appendix B"
+            }
+          ]
+        },
+        {
+          "statement": "Sort splat instances by tile and depth. Composite from front to back in the forward pass and reuse the sorted tile lists in reverse for gradient computation.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6; Appendix C"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Real-scene tests report quality, training time, FPS and model footprint on Mip-NeRF360, Tanks & Temples and Deep Blending. Explicit methods, Instant-NGP variants and Mip-NeRF360 provide different speed/quality operating points.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7.2; Table 1"
+            }
+          ]
+        },
+        {
+          "statement": "On Mip-NeRF360, the 30K model has slightly lower PSNR than the quoted Mip-NeRF360 baseline but higher SSIM and lower LPIPS in the same table. The PSNR baseline is adopted from prior work.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "Table 1"
+            }
+          ]
+        }
+      ],
+      "gap": "Structured results below capture selected cells only. Per-scene results are in Appendix D."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Random point initialization degrades weakly covered backgrounds. Separate split/clone ablations show that splitting large splats helps background reconstruction while cloning small splats helps convergence for thin structures.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7.3; Figs. 7–8"
+            }
+          ]
+        },
+        {
+          "statement": "The study also varies the number of splats receiving gradients, covariance anisotropy and spherical harmonics.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7.3; Table 3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Weak view coverage can leave elongated or blotchy splats. Large splats may pop when culled or when the approximate sort changes blend order. The prototype can exceed 20 GB peak training memory for large scenes.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7.4; Figs. 11–12"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "The method builds on differentiable point-based rendering and the image formation used in radiance fields. Compared with implicit radiance-field baselines, the explicit representation changes evaluation cost and memory requirements.",
+          "basis": "reader_inference",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2.2–2.3; §4; Table 1"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "The paper describes a PyTorch implementation with CUDA rasterizer and CUB radix sort. Appendix B provides the optimization and densification procedure, and Appendix C gives sort and rasterizer details.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7.1; Appendices B–C"
+            }
+          ]
+        }
+      ],
+      "gap": "Code execution and current hardware portability were outside this reading."
+    }
+  },
+  "results": [
+    {
+      "dataset": "Mip-NeRF360",
+      "protocol": "Paper Table 1 dataset aggregate over held-out novel views; variants and budgets as reported",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "3DGS, 30K iterations",
+      "value": 27.21,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 1, Mip-NeRF360, Ours-30K"
+      }
+    },
+    {
+      "dataset": "Mip-NeRF360",
+      "protocol": "Paper Table 1 dataset aggregate over held-out novel views; variants and budgets as reported",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "Mip-NeRF360, quoted result",
+      "value": 27.69,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 1, Mip-NeRF360, M-NeRF360, dagger-marked PSNR"
+      }
+    },
+    {
+      "dataset": "Mip-NeRF360",
+      "protocol": "Paper Table 1 dataset aggregate over held-out novel views; 30K iterations",
+      "metric": "FPS",
+      "unit": "frames/s",
+      "method": "3DGS, 30K iterations",
+      "value": 134,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 1, Mip-NeRF360, Ours-30K"
+      }
+    }
+  ]
+}

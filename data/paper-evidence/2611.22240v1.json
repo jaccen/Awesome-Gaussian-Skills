@@ -1,0 +1,169 @@
+{
+  "arxiv_id": "2611.22240v1",
+  "identity": {
+    "title": "Cross3DGS: Unified Vulkan-Based 3D Gaussian Splatting Training from Workstations to Mobile Devices",
+    "authors": [
+      "Hiroyuki Sato",
+      "Yusuke Takimoto"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.22240v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Vulkan portability alone does not guarantee that a chosen gradient schedule runs correctly within a device's memory and driver constraints.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1; §3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Separate feasibility filtering from performance preference and retain a shared optimization update across portable device schedules.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3–4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Enumerate options for gradient work and merging, exclude configurations using device limits, workload and known driver failures, then select the earliest feasible schedule in a fixed order.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3–4; §5"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Evaluate completion, consistency and timing separately across eight configurations, including a standard-quality 30K/1M regime and an application capture-to-view demonstration.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5; §6.1–6.5; Tables 2–6"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Check update drift against same-GPU alternatives and a CPU reference, and measure the cost of a fixed preference order against feasible alternatives.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.2–6.3; Appendix F"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Performance preferences are fixed rather than exhaustive device tuning. Rules based on driver behavior and measurements are limited to the tested configurations.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Contrasts the design with portable trainers such as VkSplat and Brush and emphasizes valid gradient scheduling as a separate requirement.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Gives training settings, baseline timing scope, the schedule catalog and consistency-test design.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5; Appendices A–F"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": [
+    {
+      "dataset": "Mip-NeRF 360 bicycle",
+      "protocol": "Standard quality on RTX PRO 6000, median of three runs",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "Cross3DGS",
+      "value": 25.3,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 5, bicycle"
+      }
+    },
+    {
+      "dataset": "Mip-NeRF 360 bicycle",
+      "protocol": "Standard quality on RTX PRO 6000, median of three runs",
+      "metric": "PSNR",
+      "unit": "dB",
+      "method": "VkSplat",
+      "value": 25.11,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 5, bicycle"
+      }
+    }
+  ]
+}

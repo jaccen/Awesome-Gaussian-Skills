@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-11-20",
+ "generated_at": "2026-11-28",
  "generator": "scripts/catalog_export.py",
- "count": 1135,
+ "count": 1164,
  "category_count": 26,
  "categories": {
-  "Surface & Rendering": 80,
+  "Surface & Rendering": 81,
   "CAD & Reverse Engineering": 22,
-  "Embodied AI & Robotics": 52,
-  "SLAM": 58,
-  "Security": 13,
+  "Embodied AI & Robotics": 54,
+  "SLAM": 59,
+  "Security": 14,
   "Foundation": 27,
   "Language & Semantic": 53,
-  "Dynamic & 4D": 102,
+  "Dynamic & 4D": 107,
   "Human & Avatar": 49,
   "Optimization": 55,
   "Robustness": 28,
   "Simulation": 14,
-  "Cross-Domain": 89,
-  "World Models & Spatial Intelligence": 16,
-  "Acceleration": 39,
-  "Feed-Forward": 103,
+  "Cross-Domain": 94,
+  "World Models & Spatial Intelligence": 18,
+  "Acceleration": 41,
+  "Feed-Forward": 104,
   "Autonomous Driving": 31,
-  "HDR & Relighting": 32,
+  "HDR & Relighting": 34,
   "Editing": 52,
   "Generation": 45,
   "Super Agents & Agentic AI": 21,
-  "Compression & Streaming": 68,
-  "Sparse-View": 27,
-  "Large-Scale": 23,
+  "Compression & Streaming": 72,
+  "Sparse-View": 29,
+  "Large-Scale": 24,
   "AIGC Content Creation": 23,
   "Ontology & Knowledge Representation": 13
  },
@@ -24592,6 +24592,588 @@
     "metadata": "checked",
     "source_url": "https://arxiv.org/abs/2611.02044v2",
     "checked_at": "2026-11-20T04:55:20.967124+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "MEMO",
+   "arxiv_id": "2611.34939",
+   "title": "A Mesh for Every Moment",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Fits time-varying surface elements to synchronized views and extracts a mesh at each time.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34939v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "MERLoc",
+   "arxiv_id": "2611.34932",
+   "title": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Embodied AI & Robotics",
+   "desc": "Builds a pose-indexed reference memory from a metric Gaussian scan for localization under scene changes.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34932v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "WorldExpand",
+   "arxiv_id": "2611.34810",
+   "title": "WorldExpand: Building Coherent 3D Worlds via Sparse Joint Panoramic Expansion",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Selects complementary panorama viewpoints and uses Gaussian warps to guide joint panorama generation.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34810v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "RenderFM-Next",
+   "arxiv_id": "2611.34478",
+   "title": "Feed-Forward Adaptive Gaussian Splatting for Interactive Medical Volume Rendering",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Predicts Gaussians for CT and MR volumes with selective refinement and interactive clipping.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34478v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://gaozhongpai.github.io/renderfmnext/"
+   }
+  },
+  {
+   "name": "AnyCam4D",
+   "arxiv_id": "2611.34223",
+   "title": "AnyCam4D: Ray-Based 4D Gaussian Rendering for Arbitrary Camera Models",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Trains a spatiotemporal Gaussian representation with ray-based rasterization for non-pinhole cameras.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34223v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "OceanFix",
+   "arxiv_id": "2611.34155",
+   "title": "OceanFix: Reference-Guided Diffusion for Sparse-View Underwater 3D Reconstruction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Sparse-View",
+   "desc": "Repairs underwater views with reference-guided diffusion to refine sparse-view Gaussian reconstructions.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.34155v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "UPP-Gauss",
+   "arxiv_id": "2611.33920",
+   "title": "UPP-Gauss: Ultrasound Propagation Physics-informed Gaussian Splatting for B-mode Novel-View Synthesis",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Models acoustic propagation in Gaussian primitives for B-mode ultrasound view synthesis.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.33920v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Tortho-Gaussian++",
+   "arxiv_id": "2611.33905",
+   "title": "Tortho-Gaussian++: Suppressing Geometric Drift and Floaters for Robust Gravity-Aligned TDOM Generation in Large-Scale Aerial Scenes",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Large-Scale",
+   "desc": "Regularizes aerial Gaussian reconstructions and aligns orthophoto rendering with gravity.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.33905v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SprintGS",
+   "arxiv_id": "2611.33796",
+   "title": "SprintGS: Eliminating Redundancy for Fast 3D Gaussian Splatting Training",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Acceleration",
+   "desc": "Combines scheduled tile culling and pruning with fused loss evaluation during per-scene training.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.33796v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "FOCI",
+   "arxiv_id": "2611.33380",
+   "title": "FOCI: Trajectory Optimization on Gaussian Splats for Gaussian Robots",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Embodied AI & Robotics",
+   "desc": "Models both the robot and environment as splats for collision-aware trajectory optimization.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.33380v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "VersionGS",
+   "arxiv_id": "2611.33374",
+   "title": "VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Reuses per-frame Gaussian states and selectively updates regions identified by motion or image errors.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.33374v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "AnyPrune",
+   "arxiv_id": "2611.32735",
+   "title": "AnyPrune: Optimization-Free Pruning for Any Feedforward 3D Gaussian Splatting Pipeline",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Applies a learned pruning module to Gaussians produced by feed-forward reconstruction.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.32735v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "GOLD-SLAM",
+   "arxiv_id": "2611.32335",
+   "title": "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "SLAM",
+   "desc": "Uses omnidirectional imagery and LiDAR depth to extend and prune a Gaussian map.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.32335v2",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "ST-SfM",
+   "arxiv_id": "2611.32231",
+   "title": "ST-SfM: Spatio-Temporal Structure-from-Motion for Initialising 4D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Initializes dynamic splatting from static and time-stamped points triangulated from calibrated synchronized video.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.32231v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SplatTok",
+   "arxiv_id": "2611.32202",
+   "title": "SplatTok: Data-Driven Compression of 3D Gaussian Splats with Scene-Level Tokens",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Encodes a scene as latent tokens and decodes Gaussian primitives under rendering supervision.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.32202v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "InterGS+",
+   "arxiv_id": "2611.31482",
+   "title": "InterGS+: Inter-Frame Gaussian Splatting Compression with Geometry-Aware Transformer Prediction and Adaptive Residual Coding",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Codes dynamic Gaussian frames through geometry-conditioned prediction and residual coding.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.31482v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Tornado4D",
+   "arxiv_id": "2611.31435",
+   "title": "Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Uses physical constraints in Gaussian reconstruction of laboratory smoke tornadoes from sparse one-sided video.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.31435v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "WildAnySplat",
+   "arxiv_id": "2611.31023",
+   "title": "WildAnySplat: Feed-Forward 3D Gaussian Splatting in the Wild",
+   "venue": "SIGGRAPH Asia 2026 (conference papers; scheduled 2026-11-30)",
+   "year": 2026,
+   "category": "Feed-Forward",
+   "desc": "Trains a feed-forward reconstruction model with teacher supervision for appearance changes and transient occlusion.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.31023v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "venue_source": "https://doi.org/10.1145/3829340.3842323"
+   }
+  },
+  {
+   "name": "GSDet",
+   "arxiv_id": "2611.30602",
+   "title": "GSDet: Gaussian Splatting for Oriented Object Detection",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Represents oriented detection candidates by Gaussians in a learned feature space.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.30602v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "NNS-GS",
+   "arxiv_id": "2611.30351",
+   "title": "NNS-GS: Non-Local Neural Scattering for Relightable Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "HDR & Relighting",
+   "desc": "Models non-local subsurface scattering and geometry-guided reflection for relighting translucent objects.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.30351v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "LMnOP",
+   "arxiv_id": "2611.30102",
+   "title": "LMnOP: Pruning 3D Gaussian Splatting via Leave-Many-Out Importance",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Scores Gaussian importance under simultaneous removal of other primitives for pruning.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.30102v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SpectralGS",
+   "arxiv_id": "2611.29388",
+   "title": "SpectralGS: Spectral Gaussian Splatting for Unsupervised Spectral Super-Resolution",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Combines a shared spectral Gaussian representation with spectral response projection for unsupervised spectral super-resolution.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.29388v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "REVEAL",
+   "arxiv_id": "2611.29236",
+   "title": "Complementary Geometry in Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Surface & Rendering",
+   "desc": "Combines reprojected source depth estimates and selects corrections for novel-view Gaussian depth.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.29236v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "DecoFlat",
+   "arxiv_id": "2611.28802",
+   "title": "Not All Directions Are Flat: Decomposed-Gradient Flatness for Sparse-View 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Sparse-View",
+   "desc": "Perturbs Gaussian parameters and corrects conflicting gradient components during sparse-view fitting.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.28802v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "ArgsWorld",
+   "arxiv_id": "2611.28792",
+   "title": "ArgsWorld: Unifying 3DGS Scene Reconstruction, Generation and Extrapolation with Autoregressive Diffusion Transformer",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Uses autoregressive diffusion to generate and extrapolate scenes with an explicit Gaussian output.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.28792v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SemGuard",
+   "arxiv_id": "2611.28636",
+   "title": "SemGuard: Semantics-Decoupled Watermarking for Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Security",
+   "desc": "Suppresses scene-dependent semantic interference during watermark decoder pretraining.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.28636v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "VeilGS",
+   "arxiv_id": "2611.27719",
+   "title": "VeilGS: Solving Darkness as a Veil of 2D Basis Maps over Retinex 3DGS",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "HDR & Relighting",
+   "desc": "Models spatially varying low-light degradation when fitting Gaussians for novel-view synthesis.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.27719v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "PennyGS",
+   "arxiv_id": "2611.27525",
+   "title": "PennyGS: Full Resolution 3DGS Training in Minutes on Consumer GPUs",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Acceleration",
+   "desc": "Optimizes the training pipeline for full-resolution Gaussian fitting on consumer GPUs.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.27525v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "BladeR",
+   "arxiv_id": "2611.27407",
+   "title": "BladeR: Scalable, Shape-Guided 3D Reconstruction of Wind Turbine Blades from UAV Imagery",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Combines shape-guided sparse reconstruction and tiled splatting for inspection imagery of turbine blades.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2611.27407v1",
+    "checked_at": "2026-11-28T15:29:11.518293+00:00",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    }

@@ -1,0 +1,3730 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高斯泼溅 · 双语读写手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#17302d;font:16px/1.65 "Source Sans 3","Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:40px 5vw}h1,h2{font-family:"Source Han Serif SC",Georgia,serif;line-height:1.25}h1{font-size:clamp(30px,5vw,54px);margin:.4em 0}h2{margin:1.6em 0 .4em}a{color:#146454}textarea,input,select,button{font:inherit;color:inherit;border:1px solid #a5b6ae;border-radius:6px;background:#fff;padding:8px 12px}textarea{width:100%;min-height:110px;display:block}button{cursor:pointer}button:hover,button:focus-visible{background:#dceee7}.controls,#suggest{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.controls input{flex:1;min-width:160px}#annotation{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #24745e;padding:0 14px}#annotation:empty{display:none}mark{background:#e0eee6;color:inherit}small{color:#43655a}article{border-top:1px solid #ccd7cf;padding:12px 0}article p{margin:2px 0}article strong{font:600 19px/1.45 Georgia,serif}article a{font-size:13px}label{display:block;margin-bottom:6px}p{max-width:75ch}
+
+details {margin:1rem 0;padding:.7rem 1rem;border:1px solid #ccd7cf;border-radius:8px}
+summary {cursor:pointer;font-weight:600}
+#papers li {margin:.55rem 0}
+#libraryNav {display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+#libraryNav[hidden] {display:none}
+#libraryNav button:disabled {opacity:.45}
+.ipa {font:normal .95em/1.5 "Charis SIL","DejaVu Sans","Segoe UI",sans-serif;color:#36594c;white-space:nowrap;user-select:none}
+.source-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em}
+.controls select {max-width:100%}
+</style><main><a href="methods.html">方法目录</a><h1>高斯泼溅 · 双语读写手册</h1>
+<details><summary id="paperSummary">期刊来源与收录口径</summary>
+<p>本次选自图形学、可视化与计算机视觉五种期刊，每篇贡献一条原句，其中 75 条取自摘要、25 条取自引言。期刊、年份与 DOI 据出版社登记的 Crossref 题录核对。句子取自期刊摘要或同题作者稿，出处标明版本类型及章节。检索核对日期为 2026-11-29。</p>
+<p>原有的会议论文与预印本继续作为补充语料。例句中的性能数字保留作者的原始表述，复用这些数字时请核对原文的实验条件。</p>
+<ol id="papers"></ol></details>
+<h2>阅读与写作</h2><label for="draft">粘贴英文即可查看逐处释义。难词后用 /…/ 标出美式 IPA，ˈ 表示主重音，ˌ 表示次重音。输入英文词首或句首，点选候选即可在光标处补全。</label>
+<textarea id="draft" placeholder="试试 novel view synthesis，或输入 At a matched"></textarea><div id="suggest" aria-label="补全候选"></div><div id="annotation" aria-live="polite"></div>
+<h2>术语与例句</h2><p>原句附出处和译文。模板由本项目编写，来源链接提供技术语境，方括号留给自己的实验条件与结果。可按期刊、出处或用途检索，例如“设计动机”“误差界”或“稀疏”。</p>
+<div class="controls"><input id="query" type="search" aria-label="中英文检索" placeholder="搜索英文、缩写、中文或写作用途"><select id="kind" aria-label="条目类型"><option>全部</option><option>术语</option><option>原句</option><option>模板</option></select><select id="venue" aria-label="按期刊筛选"><option value="">全部来源</option></select><select id="section" aria-label="按段落筛选"><option value="">全部段落</option><option>摘要</option><option>引言</option></select></div>
+<small id="count" aria-live="polite"></small><section id="library"></section>
+<nav id="libraryNav" aria-label="语料分页" hidden><button type="button" id="prev">上一页</button><label for="pageNum">页码</label><select id="pageNum"></select><button type="button" id="next">下一页</button></nav></main>
+<script id="corpus" type="application/json">
+{
+ "sources": {
+  "gs": [
+   "Kerbl 等 · ACM TOG 2023 · §1、§4–6",
+   "https://arxiv.org/html/2308.04079v1"
+  ],
+  "ewa": [
+   "Zwicker 等 · IEEE TVCG 2002 · 摘要",
+   "https://vcg.seas.harvard.edu/publications/20020101-ewa-splatting"
+  ],
+  "pop": [
+   "Radl 等 · ACM TOG 2024 · 摘要",
+   "https://doi.org/10.1145/3658187"
+  ],
+  "two": [
+   "Huang 等 · SIGGRAPH Conference Papers 2024 · §1",
+   "https://arxiv.org/html/2403.17888v2#S1"
+  ],
+  "wild": [
+   "WildAnySplat · 摘要",
+   "https://arxiv.org/abs/2611.31023"
+  ],
+  "tok": [
+   "SplatTok · 摘要",
+   "https://arxiv.org/abs/2611.32202"
+  ],
+  "slam": [
+   "GOLD-SLAM · 摘要",
+   "https://arxiv.org/abs/2611.32335"
+  ],
+  "version": [
+   "VersionGS · 摘要",
+   "https://arxiv.org/abs/2611.33374"
+  ],
+  "rf": [
+   "RenderFM-Next · 作者项目页",
+   "https://gaozhongpai.github.io/renderfmnext/"
+  ],
+  "gps": [
+   "Rijsdijk 等 · ACM TOG 2026 · §1，第 2 页",
+   "https://momentsingraphics.de/Media/Siggraph2026/rijsdijk2026_gps_paper.pdf#page=2"
+  ],
+  "doi:10.1145/3727143": [
+   "SpotLessSplats: Ignoring Distractors in 3D Gaussian Splatting · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3727143"
+  ],
+  "doi:10.1145/3789201": [
+   "RaDe-GS: Rasterizing Depth in Gaussian Splatting · TOG 2026 · 期刊摘要",
+   "https://doi.org/10.1145/3789201"
+  ],
+  "doi:10.1145/3731163": [
+   "Gaussian Wave Splatting for Computer-Generated Holography · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3731163"
+  ],
+  "doi:10.1145/3687993": [
+   "Gaussian Surfel Splatting for Live Human Performance Capture · TOG 2024 · 期刊摘要",
+   "https://doi.org/10.1145/3687993"
+  ],
+  "doi:10.1145/3687756": [
+   "Real-time Large-scale Deformation of Gaussian Splatting · TOG 2024 · 期刊摘要",
+   "https://doi.org/10.1145/3687756"
+  ],
+  "doi:10.1145/3687952": [
+   "3DGSR: Implicit Surface Reconstruction with 3D Gaussian Splatting · TOG 2024 · 期刊摘要",
+   "https://doi.org/10.1145/3687952"
+  ],
+  "doi:10.1145/3763336": [
+   "Detail Enhanced Gaussian Splatting for Large-Scale Volumetric Capture · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3763336"
+  ],
+  "doi:10.1145/3763326": [
+   "AnySplat: Feed-forward 3D Gaussian Splatting from Unconstrained Views · TOG 2025 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2505.23716#S1"
+  ],
+  "doi:10.1145/3821567": [
+   "Closed-Form Convolution for physically-accurate defocus in Gaussian Splatting · TOG 2026 · 期刊摘要",
+   "https://doi.org/10.1145/3821567"
+  ],
+  "doi:10.1145/3687926": [
+   "Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric Videos · TOG 2024 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2409.08353#S1"
+  ],
+  "doi:10.1145/3811306": [
+   "ATGS: Anchored Temporal Gaussian Splatting for Long Volumetric Video Representation · TOG 2026 · 期刊摘要",
+   "https://doi.org/10.1145/3811306"
+  ],
+  "doi:10.1145/3687759": [
+   "GaussianObject: High-Quality 3D Object Reconstruction from Four Views with Gaussian Splatting · TOG 2024 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2402.10259#S1"
+  ],
+  "doi:10.1145/3763339": [
+   "MILo: Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Surface Reconstruction · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3763339"
+  ],
+  "doi:10.1145/3731430": [
+   "FLoD: Integrating Flexible Level of Detail into 3D Gaussian Splatting for Customizable Rendering · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3731430"
+  ],
+  "doi:10.1145/1276377.1276490": [
+   "A hardware architecture for surface splatting · TOG 2007 · 期刊摘要",
+   "https://doi.org/10.1145/1276377.1276490"
+  ],
+  "doi:10.1145/3355089.3356513": [
+   "Differentiable surface splatting for point-based geometry processing · TOG 2019 · 期刊摘要",
+   "https://doi.org/10.1145/3355089.3356513"
+  ],
+  "doi:10.1145/3842559": [
+   "Dirichlet Splatting: Differentiable Rendering for Wave-Based Inverse Problems · TOG 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2610.00618#S1"
+  ],
+  "doi:10.1145/3731210": [
+   "IMLS-Splatting: Efficient Mesh Reconstruction from Multi-view Images via Point Representation · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3731210"
+  ],
+  "doi:10.1145/3842585": [
+   "InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis · TOG 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2608.02437#S1"
+  ],
+  "doi:10.1145/3730925": [
+   "When Gaussian Meets Surfel: Ultra-fast High-fidelity Radiance Field Rendering · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3730925"
+  ],
+  "doi:10.1111/cgf.15256": [
+   "GauLoc: 3D Gaussian Splatting‐based Camera Relocalization · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15256"
+  ],
+  "doi:10.1111/cgf.15259": [
+   "𝒢 ‐Style: Stylized Gaussian Splatting · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15259"
+  ],
+  "doi:10.1111/cgf.70085": [
+   "4‐LEGS: 4D Language Embedded Gaussian Splatting · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70085"
+  ],
+  "doi:10.1111/cgf.70032": [
+   "Does 3D Gaussian Splatting Need Accurate Volumetric Rendering? · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70032"
+  ],
+  "doi:10.1111/cgf.70602": [
+   "EvoGS: Modeling Deformation Evolution for Dynamic Gaussian Splatting · CGF 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2609.00994#S1"
+  ],
+  "doi:10.1111/cgf.70337": [
+   "Multi‐Spectral Gaussian Splatting with Neural Color Representation · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70337"
+  ],
+  "doi:10.1111/cgf.70374": [
+   "LeafFit: Plant Assets Creation from 3D Gaussian Splatting · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70374"
+  ],
+  "doi:10.1111/cgf.70351": [
+   "GTAvatar: Bridging Gaussian Splatting and Texture Mapping for Relightable and Editable Gaussian Avatars · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70351"
+  ],
+  "doi:10.1111/cgf.70637": [
+   "LiteTex‐GS: Fast and Lightweight Texturing for Gaussian Splatting · CGF 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2609.23380#S1"
+  ],
+  "doi:10.1111/cgf.70014": [
+   "Efficient Perspective‐Correct 3D Gaussian Splatting Using Hybrid Transparency · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70014"
+  ],
+  "doi:10.1111/cgf.70078": [
+   "3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70078"
+  ],
+  "doi:10.1111/cgf.70179": [
+   "Multiview Geometric Regularization of Gaussian Splatting for Accurate Radiance Fields · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70179"
+  ],
+  "doi:10.1111/cgf.70501": [
+   "HydroGaussian: Physically‐Guided Hierarchical Gaussian Splatting for Underwater Scene Reconstruction · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70501"
+  ],
+  "doi:10.1111/cgf.15215": [
+   "GSEditPro: 3D Gaussian Splatting Editing with Attention‐based Progressive Localization · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15215"
+  ],
+  "doi:10.1111/cgf.15213": [
+   "Gaussian in the Dark: Real‐Time View Synthesis From Inconsistent Dark Images Using Gaussian Splatting · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15213"
+  ],
+  "doi:10.1111/cgf.70270": [
+   "WaterGS: Physically‐Based Imaging in Gaussian Splatting for Underwater Scene Reconstruction · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70270"
+  ],
+  "doi:10.1111/cgf.70248": [
+   "GS‐Share: Enabling High‐fidelity Map Sharing with Incremental Gaussian Splatting · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70248"
+  ],
+  "doi:10.1111/cgf.70347": [
+   "GS‐2M: Material‐aware Gaussian Splatting for High‐fidelity Mesh Reconstruction · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70347"
+  ],
+  "doi:10.1111/cgf.70532": [
+   "Instructable 3D Scene Editing via LLM‐Driven Closed‐Loop Gaussian Splatting · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70532"
+  ],
+  "doi:10.1111/cgf.70069": [
+   "Learning Fast 3D Gaussian Splatting Rendering using Continuous Level of Detail · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70069"
+  ],
+  "doi:10.1111/cgf.70410": [
+   "Adaptive Spatio‐Temporal 3D Gaussian Splatting for Scenes with Oscillatory Motion · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70410"
+  ],
+  "doi:10.1111/cgf.70240": [
+   "ClothingTwin: Reconstructing Inner and Outer Layers of Clothing Using 3D Gaussian Splatting · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70240"
+  ],
+  "doi:10.1111/cgf.70636": [
+   "HLoD: Screen‐Space Hierarchical Level‐of‐Detail Traversal for 3D Gaussian Splatting · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70636"
+  ],
+  "doi:10.1111/cgf.70548": [
+   "FlowGS: Controlling Information Flow for Graph‐Based Interaction in 3D Gaussian Splatting · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70548"
+  ],
+  "doi:10.1111/cgf.70315": [
+   "RDC‐GS: Enhanced 3D Gaussian Splatting for Robust Dash Cam Video Reconstruction · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70315"
+  ],
+  "doi:10.1111/cgf.70650": [
+   "PDRGS: Probabilistic Distribution Reshaping for Specular Geometry Reconstruction in 3D Gaussian Splatting · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70650"
+  ],
+  "doi:10.1111/cgf.70252": [
+   "Introducing Unbiased Depth into 2D Gaussian Splatting for High‐accuracy Surface Reconstruction · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70252"
+  ],
+  "doi:10.1111/cgf.15282": [
+   "THGS: Lifelike Talking Human Avatar Synthesis From Monocular Video Via 3D Gaussian Splatting · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15282"
+  ],
+  "doi:10.1111/cgf.70265": [
+   "Gaussian Splatting for Large‐Scale Aerial Scene Reconstruction From Ultra‐High‐Resolution Images · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70265"
+  ],
+  "doi:10.1111/cgf.70271": [
+   "Gaussians on their Way: Wasserstein‐Constrained 4D Gaussian Splatting with State‐Space Modeling · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70271"
+  ],
+  "doi:10.1111/cgf.70317": [
+   "RotGS: Rotation‐Guided 3D Gaussian Splatting for Turntable Sequences without Structure‐from‐Motion · CGF 2026 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70317"
+  ],
+  "doi:10.1111/j.1467-8659.2004.00797.x": [
+   "Deferred Splatting · CGF 2004 · 期刊摘要",
+   "https://doi.org/10.1111/j.1467-8659.2004.00797.x"
+  ],
+  "doi:10.1111/cgf.15206": [
+   "GS‐Octree: Octree‐based 3D Gaussian Splatting for Robust Object‐level 3D Reconstruction Under Strong Lighting · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15206"
+  ],
+  "doi:10.1111/cgf.12347": [
+   "Photon Differential Splatting for Rendering Caustics · CGF 2014 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.12347"
+  ],
+  "doi:10.1111/cgf.15012": [
+   "TRIPS: Trilinear Point Splatting for Real‐Time Radiance Field Rendering · CGF 2024 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.15012"
+  ],
+  "doi:10.1111/cgf.70214": [
+   "Splatshop: Efficiently Editing Large Gaussian Splat Models · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70214"
+  ],
+  "doi:10.1111/cgf.70256": [
+   "G‐SplatGAN: Disentangled 3D Gaussian Generation for Complex Shapes via Multi‐Scale Patch Discriminators · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70256"
+  ],
+  "doi:10.1109/tvcg.2026.3690745": [
+   "SVGS: Enhancing Gaussian Splatting Using Primitives With Spatially Varying Colors · TVCG 2026 · 作者稿摘要",
+   "https://arxiv.org/abs/2411.18966"
+  ],
+  "doi:10.1109/tvcg.2025.3549563": [
+   "SplatLoc: 3D Gaussian Splatting-based Visual Localization for Augmented Reality · TVCG 2025 · 作者稿摘要",
+   "https://arxiv.org/abs/2409.14067"
+  ],
+  "doi:10.1109/tvcg.2026.3747502": [
+   "AtlasLC: Fast Codec-Ready Compression of Object-Centric 3D Gaussian Splatting · TVCG 2026 · 作者稿摘要",
+   "https://arxiv.org/abs/2607.26525"
+  ],
+  "doi:10.1109/tvcg.2024.3494046": [
+   "PGSR: Planar-Based Gaussian Splatting for Efficient and High-Fidelity Surface Reconstruction · TVCG 2025 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2406.06521#S1"
+  ],
+  "doi:10.1109/tvcg.2026.3687062": [
+   "GSDeformer: Direct, Real-Time and Extensible Cage-Based Deformation for 3D Gaussian Splatting · TVCG 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2405.15491#S1"
+  ],
+  "doi:10.1109/tvcg.2026.3721136": [
+   "CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting · TVCG 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2609.02184#S1"
+  ],
+  "doi:10.1109/tvcg.2025.3555404": [
+   "As-Rigid-As-Possible Deformation of Gaussian Radiance Fields · TVCG 2025 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2608.29538#S1"
+  ],
+  "doi:10.1109/tpami.2025.3538496": [
+   "GaussNav: Gaussian Splatting for Visual Navigation · TPAMI 2025 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2403.11625#S1"
+  ],
+  "doi:10.1109/tpami.2025.3604010": [
+   "StylizedGS: Controllable Stylization for 3D Gaussian Splatting · TPAMI 2025 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2404.05220#S1"
+  ],
+  "doi:10.1109/tpami.2026.3712736": [
+   "On the Design of Mixture-of-Experts for Dynamic Gaussian Splatting · TPAMI 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2607.08250#S1"
+  ],
+  "doi:10.1109/tpami.2026.3751295": [
+   "DepthGS: Depth-Guided Gaussian Splatting with Adaptive Regularization for High-Quality Surface Reconstruction · TPAMI 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2611.13628#S1"
+  ],
+  "doi:10.1007/s11263-026-02992-z": [
+   "MotionStruct4D: Discovering Motion Structure of Gaussian Splatting for Video-to-4D Generation · IJCV 2026 · 期刊摘要",
+   "https://doi.org/10.1007/s11263-026-02992-z"
+  ],
+  "doi:10.1007/s11263-026-02764-9": [
+   "FPGS: Feed-Forward Semantic-aware Photorealistic Style Transfer of Large-Scale Gaussian Splatting · IJCV 2026 · 期刊摘要",
+   "https://doi.org/10.1007/s11263-026-02764-9"
+  ],
+  "doi:10.1007/s11263-026-02740-3": [
+   "Periodic Vibration Gaussian: Dynamic Urban Scene Reconstruction and Real-time Rendering · IJCV 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2311.18561#S1"
+  ],
+  "doi:10.1145/3770578": [
+   "Radiance Fields from Photons · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3770578"
+  ],
+  "doi:10.1145/3804450": [
+   "Complex-Valued Holographic Radiance Fields · TOG 2026 · 期刊摘要",
+   "https://doi.org/10.1145/3804450"
+  ],
+  "doi:10.1145/3618321": [
+   "CamP: Camera Preconditioning for Neural Radiance Fields · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2308.10902v2#S1"
+  ],
+  "doi:10.1145/3618402": [
+   "GANeRF: Leveraging Discriminators to Optimize Neural Radiance Fields · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2306.06044v2#S1"
+  ],
+  "doi:10.1145/3592415": [
+   "HumanRF: High-Fidelity Neural Radiance Fields for Humans in Motion · TOG 2023 · 期刊摘要",
+   "https://doi.org/10.1145/3592415"
+  ],
+  "doi:10.1145/3806041": [
+   "Simple-RF: Regularizing Sparse Input Radiance Fields with Simpler Solutions · TOG 2026 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2404.19015v5#S1"
+  ],
+  "doi:10.1145/3592460": [
+   "Real-Time Radiance Fields for Single-Image Portrait View Synthesis · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2305.02310v1#S1"
+  ],
+  "doi:10.1145/3687897": [
+   "DirectL: Efficient Radiance Fields Rendering for 3D Light Field Displays · TOG 2024 · 期刊摘要",
+   "https://doi.org/10.1145/3687897"
+  ],
+  "doi:10.1145/3618370": [
+   "SAILOR: Synergizing Radiance and Occupancy Fields for Live Human Performance Capture · TOG 2023 · 期刊摘要",
+   "https://doi.org/10.1145/3618370"
+  ],
+  "doi:10.1145/3658193": [
+   "SMERF: Streamable Memory Efficient Radiance Fields for Real-Time Large-Scene Exploration · TOG 2024 · 期刊摘要",
+   "https://doi.org/10.1145/3658193"
+  ],
+  "doi:10.1145/3618369": [
+   "ScaNeRF: Scalable Bundle-Adjusting Neural Radiance Fields for Large-Scale Scene Rendering · TOG 2023 · 期刊摘要",
+   "https://doi.org/10.1145/3618369"
+  ],
+  "doi:10.1145/3592426": [
+   "MERF: Memory-Efficient Radiance Fields for Real-time View Synthesis in Unbounded Scenes · TOG 2023 · 期刊摘要",
+   "https://doi.org/10.1145/3592426"
+  ],
+  "doi:10.1145/3658148": [
+   "Bilateral Guided Radiance Field Processing · TOG 2024 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2406.00448v2#S1"
+  ],
+  "doi:10.1145/3450626.3459812": [
+   "Real-time neural radiance caching for path tracing · TOG 2021 · 期刊摘要",
+   "https://doi.org/10.1145/3450626.3459812"
+  ],
+  "doi:10.1145/3618390": [
+   "Adaptive Shells for Efficient Neural Radiance Field Rendering · TOG 2023 · 期刊摘要",
+   "https://doi.org/10.1145/3618390"
+  ],
+  "doi:10.1145/3592455": [
+   "NeRSemble: Multi-view Radiance Field Reconstruction of Human Heads · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2305.03027v1#S1"
+  ],
+  "doi:10.1145/3626316": [
+   "HAvatar: High-fidelity Head Avatar via Facial Model Conditioned Neural Radiance Field · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2309.17128v1#S1"
+  ],
+  "doi:10.1145/1360612.1360697": [
+   "Performance capture from sparse multi-view video · TOG 2008 · 期刊摘要",
+   "https://doi.org/10.1145/1360612.1360697"
+  ],
+  "doi:10.1145/3469842": [
+   "Free-viewpoint Indoor Neural Relighting from Multi-view Stereo · TOG 2021 · 期刊摘要",
+   "https://doi.org/10.1145/3469842"
+  ],
+  "doi:10.1145/3687973": [
+   "MVImgNet2.0: A Larger-scale Dataset of Multi-view Images · TOG 2024 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2412.01430v1#S1"
+  ],
+  "doi:10.1145/3130800.3130851": [
+   "Visibility-consistent thin surface reconstruction using multi-scale kernels · TOG 2017 · 期刊摘要",
+   "https://doi.org/10.1145/3130800.3130851"
+  ],
+  "doi:10.1145/3730913": [
+   "On-the-fly Reconstruction for Large-Scale Novel View Synthesis from Unposed Images · TOG 2025 · 期刊摘要",
+   "https://doi.org/10.1145/3730913"
+  ],
+  "doi:10.1145/3618363": [
+   "MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D Reconstruction · TOG 2023 · 作者稿 §1 引言",
+   "https://arxiv.org/html/2308.08741v2#S1"
+  ],
+  "doi:10.1145/3550454.3555441": [
+   "Stochastic Poisson Surface Reconstruction · TOG 2022 · 期刊摘要",
+   "https://doi.org/10.1145/3550454.3555441"
+  ],
+  "doi:10.1145/2487228.2487237": [
+   "Screened poisson surface reconstruction · TOG 2013 · 期刊摘要",
+   "https://doi.org/10.1145/2487228.2487237"
+  ],
+  "doi:10.1145/2451236.2451246": [
+   "A benchmark for surface reconstruction · TOG 2013 · 期刊摘要",
+   "https://doi.org/10.1145/2451236.2451246"
+  ],
+  "doi:10.1111/cgf.70171": [
+   "SPaGS: Fast and Accurate 3D Gaussian Splatting for Spherical Panoramas · CGF 2025 · 期刊摘要",
+   "https://doi.org/10.1111/cgf.70171"
+  ],
+  "doi:10.1145/3072959.3073712": [
+   "Real-time planning for automated multi-view drone cinematography · TOG 2017 · 期刊摘要",
+   "https://doi.org/10.1145/3072959.3073712"
+  ],
+  "doi:10.1145/3550454.3555483": [
+   "Asynchronous Collaborative Autoscanning with Mode Switching for Multi-Robot Scene Reconstruction · TOG 2022 · 期刊摘要",
+   "https://doi.org/10.1145/3550454.3555483"
+  ]
+ },
+ "entries": [
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "3D Gaussian splatting",
+   "zh": "三维高斯泼溅（也译作三维高斯溅射）",
+   "aliases": [
+    "3DGS"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "radiance field",
+   "zh": "辐射场",
+   "aliases": [
+    "radiance fields"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "任务",
+   "en": "novel view synthesis",
+   "zh": "新视角合成",
+   "aliases": [
+    "novel-view synthesis",
+    "NVS"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "real-time rendering",
+   "zh": "实时渲染",
+   "aliases": [
+    "realtime rendering"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "anisotropic covariance",
+   "zh": "各向异性协方差",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "spherical harmonic coefficients",
+   "zh": "球谐系数",
+   "aliases": [
+    "SH coefficients"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "opacity",
+   "zh": "不透明度",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "表示",
+   "en": "point cloud",
+   "zh": "点云",
+   "aliases": [
+    "point clouds"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "优化",
+   "en": "adaptive density control",
+   "zh": "自适应密度控制",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "优化",
+   "en": "densification",
+   "zh": "稠密化（增添或细分高斯基元）",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "优化",
+   "en": "per-scene optimization",
+   "zh": "逐场景优化",
+   "aliases": [
+    "per-scene fitting"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "重建",
+   "en": "structure from motion",
+   "zh": "运动恢复结构",
+   "aliases": [
+    "structure-from-motion",
+    "SfM"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "重建",
+   "en": "multi-view stereo",
+   "zh": "多视图立体重建",
+   "aliases": [
+    "MVS"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "tile-based rasterization",
+   "zh": "分块光栅化",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "alpha blending",
+   "zh": "透明度混合",
+   "aliases": [
+    "alpha-blending",
+    "α-blending"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "backward pass",
+   "zh": "反向传播过程",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "view-dependent appearance",
+   "zh": "视角相关外观",
+   "aliases": []
+  },
+  {
+   "source": "gs",
+   "group": "渲染",
+   "en": "ray marching",
+   "zh": "沿射线步进采样",
+   "aliases": [
+    "ray-marching"
+   ]
+  },
+  {
+   "source": "ewa",
+   "group": "滤波",
+   "en": "resampling filter",
+   "zh": "重采样滤波器",
+   "aliases": []
+  },
+  {
+   "source": "ewa",
+   "group": "滤波",
+   "en": "reconstruction kernel",
+   "zh": "重建核",
+   "aliases": []
+  },
+  {
+   "source": "ewa",
+   "group": "滤波",
+   "en": "low-pass filter",
+   "zh": "低通滤波器",
+   "aliases": []
+  },
+  {
+   "source": "ewa",
+   "group": "滤波",
+   "en": "aliasing artifacts",
+   "zh": "混叠伪影",
+   "aliases": []
+  },
+  {
+   "source": "ewa",
+   "group": "滤波",
+   "en": "elliptical weighted average",
+   "zh": "椭圆加权平均",
+   "aliases": [
+    "EWA"
+   ]
+  },
+  {
+   "source": "pop",
+   "group": "渲染",
+   "en": "popping artifacts",
+   "zh": "跳变伪影（视角移动时外观突然改变）",
+   "aliases": [
+    "popping artifacts",
+    "popping artefacts"
+   ]
+  },
+  {
+   "source": "pop",
+   "group": "渲染",
+   "en": "per-pixel sorting",
+   "zh": "逐像素排序",
+   "aliases": [
+    "per-pixel sort"
+   ]
+  },
+  {
+   "source": "pop",
+   "group": "渲染",
+   "en": "view-space depth",
+   "zh": "视空间深度",
+   "aliases": [
+    "viewspace depth"
+   ]
+  },
+  {
+   "source": "two",
+   "group": "几何",
+   "en": "surface element",
+   "zh": "面元",
+   "aliases": [
+    "surfel",
+    "surfels",
+    "surface elements"
+   ]
+  },
+  {
+   "source": "two",
+   "group": "几何",
+   "en": "surface normal",
+   "zh": "表面法线",
+   "aliases": [
+    "surface normals"
+   ]
+  },
+  {
+   "source": "two",
+   "group": "几何",
+   "en": "normal consistency",
+   "zh": "法线一致性",
+   "aliases": []
+  },
+  {
+   "source": "two",
+   "group": "几何",
+   "en": "depth distortion",
+   "zh": "深度畸变（正则项惩罚沿射线分散的深度贡献）",
+   "aliases": []
+  },
+  {
+   "source": "two",
+   "group": "几何",
+   "en": "ray-splat intersection",
+   "zh": "射线与泼溅基元的交点求解",
+   "aliases": []
+  },
+  {
+   "source": "two",
+   "group": "优化",
+   "en": "photometric loss",
+   "zh": "光度损失",
+   "aliases": [
+    "photometric losses"
+   ]
+  },
+  {
+   "source": "wild",
+   "group": "重建",
+   "en": "feed-forward reconstruction",
+   "zh": "前馈重建",
+   "aliases": [
+    "feedforward reconstruction"
+   ]
+  },
+  {
+   "source": "wild",
+   "group": "重建",
+   "en": "transient occluders",
+   "zh": "临时遮挡物",
+   "aliases": [
+    "transient occluder"
+   ]
+  },
+  {
+   "source": "wild",
+   "group": "重建",
+   "en": "multi-view consistency",
+   "zh": "多视图一致性",
+   "aliases": [
+    "multiview consistency"
+   ]
+  },
+  {
+   "source": "tok",
+   "group": "压缩",
+   "en": "quantization-aware",
+   "zh": "量化感知的",
+   "aliases": []
+  },
+  {
+   "source": "tok",
+   "group": "压缩",
+   "en": "latent code",
+   "zh": "潜在编码",
+   "aliases": [
+    "latent codes",
+    "scene code"
+   ]
+  },
+  {
+   "source": "tok",
+   "group": "压缩",
+   "en": "rendering supervision",
+   "zh": "渲染监督",
+   "aliases": []
+  },
+  {
+   "source": "slam",
+   "group": "定位",
+   "en": "simultaneous localization and mapping",
+   "zh": "同时定位与建图",
+   "aliases": [
+    "SLAM"
+   ]
+  },
+  {
+   "source": "slam",
+   "group": "定位",
+   "en": "LiDAR",
+   "zh": "激光雷达",
+   "aliases": []
+  },
+  {
+   "source": "version",
+   "group": "动态",
+   "en": "optical flow",
+   "zh": "光流",
+   "aliases": []
+  },
+  {
+   "source": "version",
+   "group": "动态",
+   "en": "motion estimation",
+   "zh": "运动估计",
+   "aliases": []
+  },
+  {
+   "source": "rf",
+   "group": "体渲染",
+   "en": "transfer function",
+   "zh": "传递函数（将体素强度映射到颜色和不透明度）",
+   "aliases": [
+    "transfer functions"
+   ]
+  },
+  {
+   "source": "rf",
+   "group": "体渲染",
+   "en": "clipping plane",
+   "zh": "裁剪平面",
+   "aliases": [
+    "clipping planes"
+   ]
+  },
+  {
+   "source": "rf",
+   "group": "体渲染",
+   "en": "volume rendering",
+   "zh": "体渲染",
+   "aliases": [
+    "volumetric rendering"
+   ]
+  },
+  {
+   "source": "gs",
+   "group": "引言原句 · 引出表征",
+   "en": "We first introduce 3D Gaussians as a flexible and expressive scene representation.",
+   "zh": "我们首先引入三维高斯基元，借此灵活地表达场景。",
+   "note": "introduce … as … 同时交代设计对象及其在系统中的作用。"
+  },
+  {
+   "source": "gs",
+   "group": "引言原句 · 组织贡献",
+   "en": "Our solution builds on three main components.",
+   "zh": "我们的方法由三个主要部分构成。",
+   "note": "后文应依次说明每一部分解决的具体困难。"
+  },
+  {
+   "source": "ewa",
+   "group": "摘要原句 · 设计动机",
+   "en": "To avoid aliasing artifacts, we introduce the concept of a resampling filter, combining a reconstruction kernel with a low-pass filter.",
+   "zh": "为避免混叠伪影，我们引入重采样滤波器，将重建核与低通滤波器结合起来。",
+   "note": "目的、不足和滤波器的具体构成都在一句中交代。"
+  },
+  {
+   "source": "pop",
+   "group": "摘要原句 · 界定局限",
+   "en": "However, the efficiency of the 3D Gaussian Splatting rendering pipeline relies on several simplifications.",
+   "zh": "然而，三维高斯泼溅渲染流程的效率依赖于若干简化处理。",
+   "note": "下一句指出哪项简化会在相机旋转时产生可见伪影。"
+  },
+  {
+   "source": "two",
+   "group": "引言原句 · 定义表示",
+   "en": "Surfels approximate the object surface locally with shape and shade attributes and can be derived from known geometry.",
+   "zh": "面元通过形状与明暗属性局部近似物体表面，也可以从已知几何中构造。",
+   "note": "locally 限定近似的作用范围。"
+  },
+  {
+   "source": "wild",
+   "group": "摘要模板 · 任务",
+   "en": "Given [input views], we estimate [scene representation] under [capture conditions].",
+   "zh": "给定[输入视图]，我们在[采集条件]下估计[场景表示]。",
+   "note": "替换采集条件，例如光照变化或临时遮挡。"
+  },
+  {
+   "source": "pop",
+   "group": "引言模板 · 失效条件",
+   "en": "When [assumption] breaks down, [observable artifact] appears during [camera motion].",
+   "zh": "当[假设]失效时，[相机运动]过程中会出现[可观测伪影]。",
+   "note": "用运动序列或局部可视化核验伪影。"
+  },
+  {
+   "source": "tok",
+   "group": "摘要模板 · 对齐预算",
+   "en": "At a matched [bitrate], [method] changes [quality metric] by [measured difference] on [dataset].",
+   "zh": "在[码率]相同的条件下，[方法]在[数据集]上使[质量指标]变化了[实测差值]。",
+   "note": "填写差值方向、指标单位和编码范围。"
+  },
+  {
+   "source": "two",
+   "group": "引言模板 · 研究问题",
+   "en": "Can [geometric constraint] improve [surface metric] when only [observations] are available?",
+   "zh": "仅有[观测]时，[几何约束]能否改善[表面指标]？",
+   "note": "说明推理时实际可获得的输入。"
+  },
+  {
+   "source": "version",
+   "group": "摘要模板 · 边界",
+   "en": "The gain is smaller for [motion regime], where [observable failure] persists.",
+   "zh": "对于[运动条件]，收益较小，该条件下仍可观察到[失效现象]。",
+   "note": "依据分条件结果填写，避免把平均收益推广到所有场景。"
+  },
+  {
+   "source": "rf",
+   "group": "引言模板 · 代价",
+   "en": "Each change to [user control] requires [operation], which adds [measurable cost].",
+   "zh": "每次调整[用户控件]都需要执行[操作]，从而增加[可测量的开销]。",
+   "note": "分别说明预处理成本和交互时延。"
+  },
+  {
+   "source": "gs",
+   "group": "摘要模板 · 消融",
+   "en": "With [budget] fixed, removing [component] changes [metric] from [A] to [B].",
+   "zh": "固定[预算]后，去掉[组件]使[指标]从[A]变为[B]。",
+   "note": "填写同一数据划分和训练预算下的结果。"
+  },
+  {
+   "source": "gps",
+   "group": "引言原句 · 解释耗时瓶颈",
+   "en": "Thread groups for tiles that contain particularly many Gaussians will run much longer than others, thus dominating the overall frame time.",
+   "zh": "若某些图块内的高斯基元特别多，处理这些图块的线程组就会比其他线程组运行得久得多，从而主导整帧耗时。",
+   "note": "从图块之间的负载差异解释整帧耗时。"
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "frame time",
+   "zh": "单帧耗时",
+   "aliases": []
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "view frustum",
+   "zh": "视锥体",
+   "aliases": []
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "occlusion culling",
+   "zh": "遮挡剔除",
+   "aliases": []
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "level of detail",
+   "zh": "细节层次",
+   "aliases": []
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "screen space",
+   "zh": "屏幕空间",
+   "aliases": []
+  },
+  {
+   "source": "gps",
+   "group": "渲染",
+   "en": "depth buffering",
+   "zh": "深度缓冲",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3727143",
+   "group": "摘要原句 · 方法设计",
+   "en": "We present SpotLessSplats, an approach that leverages pre-trained and general-purpose features coupled with robust optimization to effectively ignore transient distractors.",
+   "zh": "我们提出 SpotLessSplats，将预训练的通用特征与鲁棒优化相结合，以排除临时干扰物的影响。",
+   "note": "说明哪些观测应被降权，以及方法借助什么信息识别它们。"
+  },
+  {
+   "source": "doi:10.1145/3727143",
+   "group": "方法设计 · 术语",
+   "en": "transient distractors",
+   "zh": "临时干扰物",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3789201",
+   "group": "摘要原句 · 局限与成因",
+   "en": "Existing methods often suffer from limited shape accuracy due to the discrete and unstructured nature of Gaussian primitives, which complicates the shape extraction.",
+   "zh": "现有方法的形状精度常受限制，因为离散且缺乏结构的高斯基元使形状提取变得困难。",
+   "note": "把可观测的误差追溯到表示特性，便于接出几何设计。"
+  },
+  {
+   "source": "doi:10.1145/3789201",
+   "group": "局限与成因 · 术语",
+   "en": "shape extraction",
+   "zh": "形状提取",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3731163",
+   "group": "摘要原句 · 方法设计",
+   "en": "Specifically, we derive a closed-form solution for a 2D Gaussian-to-hologram transform that supports occlusions and alpha blending.",
+   "zh": "具体而言，我们推导出二维高斯到全息图变换的闭式解，可处理遮挡与透明度混合。",
+   "note": "推导类贡献宜明确变换的输入、输出和支持的成像条件。"
+  },
+  {
+   "source": "doi:10.1145/3731163",
+   "group": "方法设计 · 术语",
+   "en": "closed-form solution",
+   "zh": "闭式解",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687993",
+   "group": "摘要原句 · 方法设计",
+   "en": "The core of our method is a novel point-based generalizable human (PGH) representation conditioned on the pixel-aligned RGBD features.",
+   "zh": "我们方法的核心是一种可泛化的点式人体表示（PGH），它以像素对齐的 RGBD 特征为条件。",
+   "note": "conditioned on 指生成或预测所依据的输入特征。"
+  },
+  {
+   "source": "doi:10.1145/3687993",
+   "group": "方法设计 · 术语",
+   "en": "pixel-aligned",
+   "zh": "与像素对齐的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687756",
+   "group": "摘要原句 · 局限与成因",
+   "en": "However, it cannot be easily deformed due to the use of discrete Gaussians and the lack of explicit topology.",
+   "zh": "然而，由于采用离散高斯基元且缺乏显式拓扑结构，这种表示难以直接变形。",
+   "note": "说明表征缺少哪种关系，以及这会妨碍哪项操作。"
+  },
+  {
+   "source": "doi:10.1145/3687756",
+   "group": "局限与成因 · 术语",
+   "en": "explicit topology",
+   "zh": "显式拓扑结构",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687952",
+   "group": "摘要原句 · 局限与成因",
+   "en": "However, this only offers sparse supervisory signals to the SDF at locations occupied by Gaussians, which is insufficient for learning a continuous SDF.",
+   "zh": "然而，这只能在高斯基元占据的位置为符号距离场提供稀疏监督，不足以学习连续的符号距离场。",
+   "note": "用 at locations occupied by 限定监督的空间覆盖。"
+  },
+  {
+   "source": "doi:10.1145/3687952",
+   "group": "局限与成因 · 术语",
+   "en": "supervisory signals",
+   "zh": "监督信号",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3763336",
+   "group": "摘要原句 · 方法设计",
+   "en": "Then to render high-quality images for facial closeups, we introduce a diffusion-based detail enhancement model.",
+   "zh": "随后，为了渲染高质量的面部特写，我们引入基于扩散模型的细节增强模型。",
+   "note": "用目标镜头说明为何需要专门的细节模块。"
+  },
+  {
+   "source": "doi:10.1145/3763336",
+   "group": "方法设计 · 术语",
+   "en": "facial closeups",
+   "zh": "面部特写",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3763326",
+   "group": "引言原句 · 设计动机",
+   "en": "Since 3D annotations in real-world scenarios are often noisy, we design a novel pseudo-label knowledge distillation pipeline.",
+   "zh": "由于真实场景中的三维标注往往含有噪声，我们设计了一套基于伪标签的知识蒸馏流程。",
+   "note": "先说明标注质量，再引入相应的训练策略。"
+  },
+  {
+   "source": "doi:10.1145/3763326",
+   "group": "设计动机 · 术语",
+   "en": "pseudo-label",
+   "zh": "伪标签",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3821567",
+   "group": "摘要原句 · 机制说明",
+   "en": "At its core, our method models defocus by convolving each projected 3D Gaussian with a kernel shaped by the camera’s Circle of Confusion (CoC).",
+   "zh": "其核心做法是将投影后的每个三维高斯与一个卷积核作卷积，核的形状由相机的弥散圆决定，从而模拟离焦。",
+   "note": "把相机的物理量对应到渲染算子的具体参数。"
+  },
+  {
+   "source": "doi:10.1145/3821567",
+   "group": "机制说明 · 术语",
+   "en": "Circle of Confusion",
+   "zh": "弥散圆",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687926",
+   "group": "引言原句 · 任务背景",
+   "en": "They provide viewers with six degrees of freedom, enabling users to navigate virtual environments freely.",
+   "zh": "体积视频为观看者提供六个自由度，使其可以在虚拟环境中自由移动和转动视角。",
+   "note": "译出代词所指的表示；六自由度包含平移和旋转。"
+  },
+  {
+   "source": "doi:10.1145/3687926",
+   "group": "任务背景 · 术语",
+   "en": "six degrees of freedom",
+   "zh": "六个自由度",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3811306",
+   "group": "摘要原句 · 机制说明",
+   "en": "We further introduce a temporal windowing strategy to activate only anchors relevant to the queried time, which improves scalability and temporal coherence.",
+   "zh": "我们还引入时间窗策略，仅激活与查询时刻相关的锚点，以改善可扩展性和时序连贯性。",
+   "note": "说明何时激活哪些元素，使效率主张具有可检验的依据。"
+  },
+  {
+   "source": "doi:10.1145/3811306",
+   "group": "机制说明 · 术语",
+   "en": "temporal windowing",
+   "zh": "时间窗处理",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687759",
+   "group": "引言原句 · 局限与成因",
+   "en": "The first one lies in the difficulty of building multi-view consistency from highly sparse input.",
+   "zh": "第一个困难在于，输入视图极少时很难建立多视图一致性。",
+   "note": "把困难限定在输入条件内，避免对一般重建任务作笼统判断。"
+  },
+  {
+   "source": "doi:10.1145/3687759",
+   "group": "局限与成因 · 术语",
+   "en": "highly sparse input",
+   "zh": "高度稀疏的输入",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3763339",
+   "group": "摘要原句 · 研究缺口",
+   "en": "While recent advances in Gaussian Splatting have enabled fast reconstruction of high-quality 3D scenes from images, extracting accurate surface meshes remains a challenge.",
+   "zh": "尽管高斯泼溅的新进展已能从图像快速重建高质量三维场景，提取准确的表面网格仍是一项挑战。",
+   "note": "将已有成果与本文要解决的输出质量问题分别说清。"
+  },
+  {
+   "source": "doi:10.1145/3763339",
+   "group": "研究缺口 · 术语",
+   "en": "surface meshes",
+   "zh": "表面网格",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3731430",
+   "group": "摘要原句 · 适用边界",
+   "en": "Consequently, 3DGS-based works generally assume a single hardware setup and lack the flexibility to adapt to varying hardware constraints.",
+   "zh": "因此，基于 3DGS 的工作通常假设硬件配置固定，难以灵活适应不同的硬件约束。",
+   "note": "将跨设备适用性写成明确的问题，实验可对齐显存和帧时。"
+  },
+  {
+   "source": "doi:10.1145/3731430",
+   "group": "适用边界 · 术语",
+   "en": "hardware constraints",
+   "zh": "硬件约束",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/1276377.1276490",
+   "group": "摘要原句 · 贡献表述",
+   "en": "We present a novel architecture for hardware-accelerated rendering of point primitives.",
+   "zh": "我们提出一种用于硬件加速点基元渲染的新架构。",
+   "note": "一句话交代贡献层次、加速对象和操作。"
+  },
+  {
+   "source": "doi:10.1145/1276377.1276490",
+   "group": "贡献表述 · 术语",
+   "en": "point primitives",
+   "zh": "点基元",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3355089.3356513",
+   "group": "摘要原句 · 设计动机",
+   "en": "Gradients for point locations and normals are carefully designed to handle discontinuities of the rendering function.",
+   "zh": "点位置和法线的梯度经过专门设计，用于处理渲染函数的不连续性。",
+   "note": "写明对哪些变量的梯度进行处理，以及困难来自哪里。"
+  },
+  {
+   "source": "doi:10.1145/3355089.3356513",
+   "group": "设计动机 · 术语",
+   "en": "discontinuities",
+   "zh": "不连续性",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3842559",
+   "group": "引言原句 · 任务背景",
+   "en": "Nevertheless, non-visible-spectrum sensors, including terahertz (THz) tomographs, sonars, and radar, equally demand differentiable rendering to solve their inverse problems.",
+   "zh": "然而，太赫兹层析成像仪、声呐、雷达等非可见光传感器同样需要可微渲染来求解逆问题。",
+   "note": "列出真正共享该测量问题的传感器，再界定推广范围。"
+  },
+  {
+   "source": "doi:10.1145/3842559",
+   "group": "任务背景 · 术语",
+   "en": "inverse problems",
+   "zh": "逆问题",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3731210",
+   "group": "摘要原句 · 方法定位",
+   "en": "In contrast to recent volumetric rendering methods that generate meshes through post-processing, we propose an end-to-end mesh optimization approach called IMLS-Splatting.",
+   "zh": "近期的体渲染方法通过后处理生成网格；与之相比，我们提出名为 IMLS-Splatting 的端到端网格优化方法。",
+   "note": "从网格在流程中的生成位置区分方法路线。"
+  },
+  {
+   "source": "doi:10.1145/3731210",
+   "group": "方法定位 · 术语",
+   "en": "mesh optimization",
+   "zh": "网格优化",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3842585",
+   "group": "引言原句 · 问题界定",
+   "en": "In contrast, we focus on a more constrained yet practically attractive setting: quickly generating a renderable 3D scene representation from a single photograph.",
+   "zh": "相比之下，我们关注一个约束更强但具有实用吸引力的设定：从单张照片快速生成可渲染的三维场景表示。",
+   "note": "明确输入只有一张照片，输出还必须支持渲染。"
+  },
+  {
+   "source": "doi:10.1145/3842585",
+   "group": "问题界定 · 术语",
+   "en": "renderable 3D scene representation",
+   "zh": "可渲染的三维场景表示",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3730925",
+   "group": "摘要原句 · 机制说明",
+   "en": "The optimization of GESs from multi-view images is performed through an elaborate coarse-to-fine procedure, faithfully capturing rich scene appearance.",
+   "zh": "我们通过精心设计的由粗到细流程，从多视图图像优化 GES 基元，以刻画丰富的场景外观。",
+   "note": "交代优化对象、观测来源及优化次序。"
+  },
+  {
+   "source": "doi:10.1145/3730925",
+   "group": "机制说明 · 术语",
+   "en": "coarse-to-fine",
+   "zh": "由粗到细的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15256",
+   "group": "摘要原句 · 问题界定",
+   "en": "This paper presents a camera relocalization method, namely GauLoc, in a scene represented by 3DGS.",
+   "zh": "本文提出 GauLoc，用于在以 3DGS 表示的场景中进行相机重定位。",
+   "note": "重定位以已有地图为参照，需交代地图表示。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15256",
+   "group": "问题界定 · 术语",
+   "en": "camera relocalization",
+   "zh": "相机重定位",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15259",
+   "group": "摘要原句 · 已有工作",
+   "en": "Recent pre‐prints have demonstrated that the style of Gaussian Splatting scenes can be modified using an image exemplar.",
+   "zh": "近期预印本已表明，可以利用一张示例图像改变高斯泼溅场景的风格。",
+   "note": "指明风格的条件输入，也保留作者对前人发表状态的表述。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15259",
+   "group": "已有工作 · 术语",
+   "en": "image exemplar",
+   "zh": "示例图像",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70085",
+   "group": "摘要原句 · 已有工作",
+   "en": "These methods elevate the rich semantic understanding from 2D imagery to 3D representations, distilling high‐dimensional spatial features onto 3D space.",
+   "zh": "这些方法将二维图像中的丰富语义迁移到三维表示中，把高维空间特征蒸馏到三维空间。",
+   "note": "用源域、目标域和迁移的内容交代蒸馏过程。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70085",
+   "group": "已有工作 · 术语",
+   "en": "high‐dimensional spatial features",
+   "zh": "高维空间特征",
+   "aliases": [
+    "high-dimensional spatial features"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.70032",
+   "group": "摘要原句 · 研究问题",
+   "en": "A naturally arising question is whether replacing these approximations with more principled volumetric rendering solutions can improve the quality of 3DGS.",
+   "zh": "由此自然产生一个问题：用理论依据更充分的体渲染方案替代这些近似，能否改善 3DGS 的质量？",
+   "note": "用 whether 提出可比较的问题，预留实验得出否定结论的可能。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70602",
+   "group": "引言原句 · 局限与成因",
+   "en": "However, these methods typically treat each frame independently, without modeling temporal context in the input sequences.",
+   "zh": "然而，这些方法通常独立处理各帧，没有对输入序列的时间上下文建模。",
+   "note": "指出帧之间哪类信息在现有设定中无法利用。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70602",
+   "group": "局限与成因 · 术语",
+   "en": "temporal context",
+   "zh": "时间上下文",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70337",
+   "group": "摘要原句 · 任务背景",
+   "en": "Many applications, including agricultural monitoring, rely on multi‐spectral imaging, where spectral camera alignment and scalability pose major challenges.",
+   "zh": "农业监测等许多应用依赖多光谱成像，其中光谱相机的对准与系统的可扩展性是主要难题。",
+   "note": "把应用对传感器的依赖与采集环节的困难联系起来。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70337",
+   "group": "任务背景 · 术语",
+   "en": "multi‐spectral imaging",
+   "zh": "多光谱成像",
+   "aliases": [
+    "multi-spectral imaging"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.70374",
+   "group": "摘要原句 · 实现与开销",
+   "en": "At runtime, the deformation is evaluated efficiently on‐the‐fly using a vertex shader to minimize storage requirements.",
+   "zh": "运行时，系统使用顶点着色器即时计算形变，以尽量减少存储需求。",
+   "note": "区分运行时计算和预存形变，并交代取舍。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70374",
+   "group": "实现与开销 · 术语",
+   "en": "vertex shader",
+   "zh": "顶点着色器",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70351",
+   "group": "摘要原句 · 方法设计",
+   "en": "Furthermore, we leverage an efficient physically based reflectance model to enable relighting and editing of these intrinsic material maps.",
+   "zh": "此外，我们采用高效的物理反射模型，使这些内在材质贴图支持重光照与编辑。",
+   "note": "将可编辑对象具体到材质贴图，避免泛称场景可编辑。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70351",
+   "group": "方法设计 · 术语",
+   "en": "reflectance model",
+   "zh": "反射模型",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70637",
+   "group": "引言原句 · 已有工作",
+   "en": "To explicitly decouple geometry from appearance, recent literature has explored various mechanisms to augment the splatting pipeline with auxiliary textural representations.",
+   "zh": "为了显式解耦几何与外观，近期研究探索了多种机制，在泼溅流程中加入辅助纹理表示。",
+   "note": "用共同设计目的归纳一组工作。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70637",
+   "group": "已有工作 · 术语",
+   "en": "textural representations",
+   "zh": "纹理表示",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70014",
+   "group": "摘要原句 · 模块分析",
+   "en": "We further show that each of these two components can be independently integrated into Gaussian splatting systems.",
+   "zh": "我们进一步表明，这两个组件都可以独立集成到高斯泼溅系统中。",
+   "note": "模块可独立接入与两个模块分别带来多少收益是不同的实验问题。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70014",
+   "group": "模块分析 · 术语",
+   "en": "independently integrated",
+   "zh": "可独立集成",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70078",
+   "group": "摘要原句 · 机制说明",
+   "en": "Compression techniques focus on reducing the file size by encoding Gaussian attributes more efficiently.",
+   "zh": "压缩技术通过更高效地编码高斯属性来减小文件体积。",
+   "note": "区分磁盘文件大小、解码后显存和渲染帧率三种评价量。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70078",
+   "group": "机制说明 · 术语",
+   "en": "Gaussian attributes",
+   "zh": "高斯属性",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70179",
+   "group": "摘要原句 · 方法设计",
+   "en": "We also propose an MVS‐guided Gaussian Splatting initialization to avoid Gaussians falling into suboptimal positions.",
+   "zh": "我们还提出一种由多视图立体重建引导的高斯泼溅初始化方法，以避免基元落入欠佳的位置。",
+   "note": "说明先验干预的是初始化阶段。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70179",
+   "group": "方法设计 · 术语",
+   "en": "suboptimal positions",
+   "zh": "次优位置",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70501",
+   "group": "摘要原句 · 适用边界",
+   "en": "To address the depth estimation challenges in infinite background regions, we introduce a hierarchical structure that effectively regularizes far‐field depth values.",
+   "zh": "针对无限远背景区域中的深度估计困难，我们引入分层结构，对远场深度值施加有效的正则约束。",
+   "note": "限定正则项作用的区域，而后在该区域检验效果。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70501",
+   "group": "适用边界 · 术语",
+   "en": "far‐field depth",
+   "zh": "远场深度",
+   "aliases": [
+    "far-field depth"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.15215",
+   "group": "摘要原句 · 局限与成因",
+   "en": "However, the implicit encoding of geometric and textural information poses challenges in accurately locating and controlling objects during editing.",
+   "zh": "然而，几何与纹理信息的隐式编码使编辑过程中难以准确定位和控制对象。",
+   "note": "把编辑困难细化为对象定位与控制两个可观察问题。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15215",
+   "group": "局限与成因 · 术语",
+   "en": "implicit encoding",
+   "zh": "隐式编码",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15213",
+   "group": "摘要原句 · 机制说明",
+   "en": "We also introduce a step‐based gradient scaling strategy to constrain Gaussians near the camera, which turn out to be floaters, from splitting and cloning.",
+   "zh": "我们还引入按步缩放梯度的策略，抑制靠近相机且实际为漂浮伪影的高斯基元发生分裂与克隆。",
+   "note": "说明调整梯度影响的是哪些基元以及哪种密度控制操作。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15213",
+   "group": "机制说明 · 术语",
+   "en": "gradient scaling",
+   "zh": "梯度缩放",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70270",
+   "group": "摘要原句 · 适用边界",
+   "en": "Existing methods typically rely on pre‐trained image enhancement models as a preprocessing step, but often struggle with robustness under varying water conditions.",
+   "zh": "现有方法通常将预训练图像增强模型用于预处理，但在水体条件变化时往往难以保持鲁棒性。",
+   "note": "保留 typically 和 often 的限制，并点明跨条件变化。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70270",
+   "group": "适用边界 · 术语",
+   "en": "water conditions",
+   "zh": "水体条件",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70248",
+   "group": "摘要原句 · 方法概览",
+   "en": "The core of GS‐Share includes anchor‐based global map construction, virtual‐image‐based map enhancement, and incremental map update.",
+   "zh": "GS-Share 的核心包括基于锚点的全局地图构建、基于虚拟图像的地图增强以及增量式地图更新。",
+   "note": "概述系统时让每个组件对应一个具体操作。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70248",
+   "group": "方法概览 · 术语",
+   "en": "incremental map update",
+   "zh": "增量式地图更新",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70347",
+   "group": "摘要原句 · 设计动机",
+   "en": "To further eliminate these neural components, we propose a novel roughness supervision strategy based on multi‐view photometric variation.",
+   "zh": "为进一步去除这些神经网络组件，我们提出基于多视图光度变化的粗糙度监督策略。",
+   "note": "用可测量的外观变化为材质参数构造监督信号。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70347",
+   "group": "设计动机 · 术语",
+   "en": "roughness supervision",
+   "zh": "粗糙度监督",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70532",
+   "group": "摘要原句 · 机制说明",
+   "en": "It establishes an LLM‐driven “edit‐evaluate‐optimize” autonomous closed‐loop feedback mechanism capable of quantitatively assessing semantic degradation after editing and dynamically triggering adaptive local semantic fine‐tuning.",
+   "zh": "它建立了由大语言模型驱动的“编辑—评估—优化”闭环反馈机制，可量化编辑后的语义退化，并动态触发自适应局部语义微调。",
+   "note": "描述闭环系统时说明反馈量、触发条件和后续操作。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70532",
+   "group": "机制说明 · 术语",
+   "en": "semantic degradation",
+   "zh": "语义退化",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70069",
+   "group": "摘要原句 · 质量与代价",
+   "en": "We introduce a continuous level of detail (CLOD) algorithm and demonstrate how our method can improve performance while preserving as much quality as possible.",
+   "zh": "我们引入连续细节层次（CLOD）算法，并展示该方法如何在尽量保持质量的同时提升性能。",
+   "note": "preserving as much quality as possible 允许存在质量损失。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70069",
+   "group": "质量与代价 · 术语",
+   "en": "continuous level of detail",
+   "zh": "连续细节层次",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70410",
+   "group": "摘要原句 · 设计动机",
+   "en": "To counter this, we introduce a weighted Adam approach that improves results based on primitive visibility.",
+   "zh": "为此，我们引入加权 Adam 方法，根据基元的可见性改善优化结果。",
+   "note": "写清优化器所用的权重依据。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70410",
+   "group": "设计动机 · 术语",
+   "en": "primitive visibility",
+   "zh": "基元可见性",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70240",
+   "group": "摘要原句 · 局限与成因",
+   "en": "Achieving consistent inner‐layer compositing across the large sets of images used for 3DGS optimization quickly becomes impractical if done manually.",
+   "zh": "对 3DGS 优化所需的大量图像逐张手动合成内层衣物，很难保持一致，也难以实际执行。",
+   "note": "把人工成本具体化为跨视图保持内层合成一致的工作。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70240",
+   "group": "局限与成因 · 术语",
+   "en": "inner‐layer compositing",
+   "zh": "内层衣物合成",
+   "aliases": [
+    "inner-layer compositing"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.70636",
+   "group": "摘要原句 · 机制说明",
+   "en": "At runtime, an efficient GPU traversal dynamically collapses fine sibling groups into their trained coarse parents based on local pixel‐projection thresholds.",
+   "zh": "运行时，GPU 高效遍历层次结构，根据局部像素投影阈值，将精细的兄弟节点组动态合并到训练得到的粗层父节点。",
+   "note": "把层次遍历的触发量和替换方向都写出来。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70636",
+   "group": "机制说明 · 术语",
+   "en": "pixel‐projection thresholds",
+   "zh": "像素投影阈值",
+   "aliases": [
+    "pixel-projection thresholds"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.70548",
+   "group": "摘要原句 · 竞争解释",
+   "en": "A natural extension is to introduce interactions among neighboring Gaussians, yet naive message passing often results in training instability and over‐smoothing, degrading fine details.",
+   "zh": "自然的扩展是让相邻高斯交互，但朴素的消息传递往往导致训练不稳定和过度平滑，损害细节。",
+   "note": "先给出直接的替代方案，再指出可能逆转收益的副作用。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70548",
+   "group": "竞争解释 · 术语",
+   "en": "message passing",
+   "zh": "消息传递",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70315",
+   "group": "摘要原句 · 局限与成因",
+   "en": "Additionally, uncontrolled dynamic illumination exacerbates Gaussian point density anomalies and local geometric distortions.",
+   "zh": "此外，不受控的动态光照会加剧高斯点密度异常和局部几何畸变。",
+   "note": "分别报告密度分布和几何误差，可以检验这两种退化。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70315",
+   "group": "局限与成因 · 术语",
+   "en": "geometric distortions",
+   "zh": "几何畸变",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70650",
+   "group": "摘要原句 · 失效现象",
+   "en": "However, reconstructing high‐quality geometry in specular scenes remains a persistent challenge, often leading to inward geometry collapse.",
+   "zh": "然而，在镜面反射场景中重建高质量几何仍是一项持续存在的难题，几何表面往往会向内塌陷。",
+   "note": "把“几何质量差”换成可在剖面中识别的误差方向。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70650",
+   "group": "失效现象 · 术语",
+   "en": "inward geometry collapse",
+   "zh": "几何表面向内塌陷",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70252",
+   "group": "摘要原句 · 机制说明",
+   "en": "To fit the jump from diffuse to specular reflection at different viewing angles, depth bias is introduced in the optimized Gaussian primitives.",
+   "zh": "为了拟合不同观察角度下从漫反射到镜面反射的突变，优化后的高斯基元中会出现深度偏差。",
+   "note": "此处偏差是优化产生的现象，翻译时避免误写成主动加入的模块。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70252",
+   "group": "机制说明 · 术语",
+   "en": "depth bias",
+   "zh": "深度偏差",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15282",
+   "group": "摘要原句 · 方法设计",
+   "en": "Secondly, a Spatial Audio Attention Module (SAAM) is proposed for lip‐synced mouth movement animation, building connections between speech audio and mouth Gaussian movements.",
+   "zh": "其次，作者提出空间音频注意力模块（SAAM），将语音音频与口部高斯基元的运动关联起来，以生成口型同步动画。",
+   "note": "说明多模态模块建立的是哪些信号之间的对应。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15282",
+   "group": "方法设计 · 术语",
+   "en": "lip‐synced",
+   "zh": "与语音口型同步的",
+   "aliases": [
+    "lip-synced"
+   ]
+  },
+  {
+   "source": "doi:10.1111/cgf.70265",
+   "group": "摘要原句 · 问题分解",
+   "en": "In this paper, we propose a task partitioning algorithm that operates in both object and image space to generate a set of small‐scale subtasks.",
+   "zh": "本文提出一种同时在物体空间与图像空间运行的任务划分算法，将原问题分解为一组小规模子任务。",
+   "note": "指出划分在哪些坐标空间进行。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70265",
+   "group": "问题分解 · 术语",
+   "en": "task partitioning",
+   "zh": "任务划分",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70271",
+   "group": "摘要原句 · 机制说明",
+   "en": "We introduce a State Consistency Filter that merges prior predictions with the current observations, enabling Gaussians to maintain coherent trajectories over time.",
+   "zh": "我们引入状态一致性滤波器，将先验预测与当前观测相融合，使高斯基元随时间保持连贯轨迹。",
+   "note": "区分预测和观测的来源，以及融合后受到约束的状态。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70271",
+   "group": "机制说明 · 术语",
+   "en": "prior predictions",
+   "zh": "先验预测",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70317",
+   "group": "摘要原句 · 采集代价",
+   "en": "The repeated collection of such data demands significant human effort, which poses a major constraint in practical applications.",
+   "zh": "反复采集这类数据需要大量人力，这在实际应用中构成了主要限制。",
+   "note": "前文应明确“这类数据”的视角覆盖和位姿精度要求。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70317",
+   "group": "采集代价 · 术语",
+   "en": "human effort",
+   "zh": "人力投入",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/j.1467-8659.2004.00797.x",
+   "group": "摘要原句 · 实现与开销",
+   "en": "Our algorithm is based on a multi‐pass hardware accelerated EWA splatting.",
+   "zh": "我们的算法以多遍、硬件加速的 EWA 泼溅为基础。",
+   "note": "multi-pass 指多个渲染遍次，不等于多轮模型训练。"
+  },
+  {
+   "source": "doi:10.1111/j.1467-8659.2004.00797.x",
+   "group": "实现与开销 · 术语",
+   "en": "hardware accelerated",
+   "zh": "经硬件加速的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15206",
+   "group": "摘要原句 · 失效条件",
+   "en": "Strong lighting can cause significant color variations on the object's surface when viewed from different directions, complicating the reconstruction process.",
+   "zh": "强光下，从不同方向观察物体时其表面颜色可能有明显差异，这会增加重建难度。",
+   "note": "将场景照明、观察方向与重建输入的不一致联系起来。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15206",
+   "group": "失效条件 · 术语",
+   "en": "color variations",
+   "zh": "颜色变化",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.12347",
+   "group": "摘要原句 · 局限与成因",
+   "en": "Blurring of illumination edges is an inherent problem in photon splatting, as each photon is unaware of its neighbours when being splatted.",
+   "zh": "光照边界模糊是光子泼溅固有的问题，因为每个光子在泼溅时都没有利用邻近光子的信息。",
+   "note": "从局部算子可获得的信息解释边界模糊的来源。"
+  },
+  {
+   "source": "doi:10.1111/cgf.12347",
+   "group": "局限与成因 · 术语",
+   "en": "photon splatting",
+   "zh": "光子泼溅",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.15012",
+   "group": "摘要原句 · 方法设计",
+   "en": "A lightweight neural network is then used to reconstruct a hole‐free image including detail beyond splat resolution.",
+   "zh": "随后使用轻量神经网络重建无孔洞图像，并恢复超出泼溅基元分辨率的细节。",
+   "note": "区分基元的空间分辨率与最终重建图像的细节。"
+  },
+  {
+   "source": "doi:10.1111/cgf.15012",
+   "group": "方法设计 · 术语",
+   "en": "splat resolution",
+   "zh": "泼溅基元的分辨率",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70214",
+   "group": "摘要原句 · 验证规模",
+   "en": "Our experiments confirm that Splatshop achieves these goals for scenes with up to 100 million primitives.",
+   "zh": "实验表明，Splatshop 在基元数量最高达一亿的场景中也能达到上述目标。",
+   "note": "上限不能写成典型场景规模；使用时补上硬件和交互任务。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70214",
+   "group": "验证规模 · 术语",
+   "en": "up to",
+   "zh": "最高达",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70256",
+   "group": "摘要原句 · 方法设计",
+   "en": "We adopt a progressive adversarial training scheme with multi‐scale and patch‐based discriminators to capture both global structure and local detail.",
+   "zh": "我们采用渐进式对抗训练，利用多尺度判别器和基于图像块的判别器，同时捕获整体结构与局部细节。",
+   "note": "用判别器的作用范围解释为何设置两类监督。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70256",
+   "group": "方法设计 · 术语",
+   "en": "adversarial training",
+   "zh": "对抗训练",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3690745",
+   "group": "摘要原句 · 模块分析",
+   "en": "We have implemented bilinear interpolation, movable kernels, and tiny neural networks as spatially varying functions.",
+   "zh": "我们实现了双线性插值、可移动核和小型神经网络三种空间变化函数。",
+   "note": "在同一个函数接口下列出可对照的三种实现。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3690745",
+   "group": "模块分析 · 术语",
+   "en": "bilinear interpolation",
+   "zh": "双线性插值",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2025.3549563",
+   "group": "摘要原句 · 方法设计",
+   "en": "Additionally, we introduce a salient 3D landmark selection algorithm that selects a suitable primitive subset based on the saliency score for localization.",
+   "zh": "另外，我们引入显著三维地标选择算法，依据显著性评分选取适合定位的基元子集。",
+   "note": "把地图中的全部基元与真正用于定位的子集区分开。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2025.3549563",
+   "group": "方法设计 · 术语",
+   "en": "saliency score",
+   "zh": "显著性评分",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3747502",
+   "group": "摘要原句 · 质量与代价",
+   "en": "Relative to similarly compact structured baselines, it uses about 6 to 8 percent fewer bits while maintaining comparable perceptual and geometric quality.",
+   "zh": "与紧凑程度相近的结构化基线相比，该方法所用比特数约少 6% 至 8%，同时保持相近的感知质量和几何质量。",
+   "note": "原句给的是相对节省比例；引用数字时须另查评测协议与基线。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3747502",
+   "group": "质量与代价 · 术语",
+   "en": "structured baselines",
+   "zh": "结构化基线",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2024.3494046",
+   "group": "引言原句 · 方法设计",
+   "en": "To address these issues, we compress 3D Gaussians into flat planes and blend their accumulations to obtain normal and camera-to-plane distance maps.",
+   "zh": "为解决这些问题，我们将三维高斯压扁为平面，并混合其累积贡献，得到法线图和相机到平面的距离图。",
+   "note": "距离的参照物很重要；这里的量与沿视线测得的深度不同。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2024.3494046",
+   "group": "方法设计 · 术语",
+   "en": "camera-to-plane distance",
+   "zh": "相机到平面的距离",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3687062",
+   "group": "引言原句 · 机制说明",
+   "en": "Our approach leverages Cage-Based Deformation (CBD), which uses a coarse mesh (cage) to control deformations of the finer geometry within it.",
+   "zh": "我们的方法采用笼式变形（CBD），利用粗网格作为控制笼，控制其内部精细几何的形变。",
+   "note": "首次出现时用同一句话解释控制结构及其作用对象。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3687062",
+   "group": "机制说明 · 术语",
+   "en": "Cage-Based Deformation",
+   "zh": "笼式变形",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3721136",
+   "group": "引言原句 · 适用边界",
+   "en": "In mobile and edge computing environments in particular, real-time processing or streaming of high-resolution video remains highly constrained.",
+   "zh": "尤其是在移动设备与边缘计算环境中，高分辨率视频的实时处理或流式传输仍受到很大限制。",
+   "note": "部署问题要同时给出硬件环境和所需工作负载。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3721136",
+   "group": "适用边界 · 术语",
+   "en": "edge computing",
+   "zh": "边缘计算",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tvcg.2025.3555404",
+   "group": "引言原句 · 失效条件",
+   "en": "On the other hand, rasterizing those deformed Gaussians often yields artifacts, especially when the model undergoes nonlinear and localized deformation.",
+   "zh": "另一方面，对变形后的高斯进行光栅化时经常会产生伪影，尤其是模型发生非线性局部形变时。",
+   "note": "用 especially when 将伪影限定在更容易出现的形变条件。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2025.3555404",
+   "group": "失效条件 · 术语",
+   "en": "localized deformation",
+   "zh": "局部形变",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tpami.2025.3538496",
+   "group": "引言原句 · 任务分解",
+   "en": "This is a challenging task as it involves semantic reasoning, geometry understanding and instance-aware matching.",
+   "zh": "这项任务具有挑战性，因为它涉及语义推理、几何理解和实例感知匹配。",
+   "note": "实例导航须区分同类对象中的具体实例，不能只判断类别。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2025.3538496",
+   "group": "任务分解 · 术语",
+   "en": "instance-aware matching",
+   "zh": "实例感知匹配",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tpami.2025.3604010",
+   "group": "引言原句 · 输入局限",
+   "en": "Some styles are also difficult to describe through simple text prompt.",
+   "zh": "有些风格也难以用简单的文本提示来描述。",
+   "note": "为引入参考图像提供动机时，先交代文本输入遗漏了什么。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2025.3604010",
+   "group": "输入局限 · 术语",
+   "en": "text prompt",
+   "zh": "文本提示",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3712736",
+   "group": "引言原句 · 观察与推论",
+   "en": "This observation suggests that reconstruction quality is highly scene-dependent, and that the effectiveness of a given deformation formulation can vary substantially across different scenes.",
+   "zh": "这一观察提示，重建质量高度依赖场景，同一种形变建模方式在不同场景中的有效性可能相差很大。",
+   "note": "suggests 和 can vary 保留推论的不确定性，不能译成已经证明。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3712736",
+   "group": "观察与推论 · 术语",
+   "en": "scene-dependent",
+   "zh": "依赖场景的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3751295",
+   "group": "引言原句 · 设计动机",
+   "en": "These limitations motivate us to derive reconstruction-error bounds and use the resulting depth discrepancies to guide adaptive geometric regularization.",
+   "zh": "这些局限促使我们推导重建误差界，并利用由此得到的深度差异指导自适应几何正则化。",
+   "note": "先指出推导对象，再说明推导结果改变了哪项优化操作。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3751295",
+   "group": "设计动机 · 术语",
+   "en": "reconstruction-error bounds",
+   "zh": "重建误差界",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02992-z",
+   "group": "摘要原句 · 评测设计",
+   "en": "To evaluate our approach on challenging scenarios, we curate a comprehensive benchmark dataset featuring substantial object displacement and diverse articulated motion patterns.",
+   "zh": "为在具有挑战性的场景下评估我们的方法，我们整理了一个包含大幅物体位移和多种关节运动模式的基准数据集。",
+   "note": "交代基准覆盖哪两种运动困难，而非只报告数据量。"
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02992-z",
+   "group": "评测设计 · 术语",
+   "en": "articulated motion",
+   "zh": "关节运动",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02764-9",
+   "group": "摘要原句 · 机制说明",
+   "en": "FPGS also preserves multi-view consistency by applying semantic matching and style transfer processes directly onto queried features in 3D space.",
+   "zh": "FPGS 直接对三维空间中查询得到的特征进行语义匹配和风格迁移，从而也能保持多视图一致性。",
+   "note": "指出运算发生在三维特征上，解释跨视图共享的来源。"
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02764-9",
+   "group": "机制说明 · 术语",
+   "en": "semantic matching",
+   "zh": "语义匹配",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02740-3",
+   "group": "引言原句 · 设计动机",
+   "en": "To improve the temporal continuity in representation learning with typically limited training data, we introduce a novel temporal smoothing mechanism.",
+   "zh": "为在通常较少的训练数据下提高表示学习的时间连续性，我们引入一种新的时间平滑机制。",
+   "note": "将平滑机制与训练时观测不足联系起来。"
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02740-3",
+   "group": "设计动机 · 术语",
+   "en": "temporal smoothing",
+   "zh": "时间平滑",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3770578",
+   "group": "摘要原句 · 验证条件",
+   "en": "We demonstrate, both via simulations and a SPC hardware prototype, high-fidelity reconstructions under high-speed motion, in low light, and for extreme dynamic range settings.",
+   "zh": "我们通过仿真和单光子相机硬件原型，展示了高速运动、低光照及极大动态范围条件下的高保真重建。",
+   "note": "分别说明仿真与实物两条证据，以及两者覆盖的工况。"
+  },
+  {
+   "source": "doi:10.1145/3770578",
+   "group": "验证条件 · 术语",
+   "en": "hardware prototype",
+   "zh": "硬件原型",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3804450",
+   "group": "摘要原句 · 方法定位",
+   "en": "In this paper, we propose complex-valued holographic radiance fields, a method that optimizes scenes without relying on intensity-based intermediaries.",
+   "zh": "本文提出复值全息辐射场，可在优化场景时省去基于强度的中间表示。",
+   "note": "复值表征可承载相位；不要把复值译成复杂数值。"
+  },
+  {
+   "source": "doi:10.1145/3804450",
+   "group": "方法定位 · 术语",
+   "en": "complex-valued",
+   "zh": "复值的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618321",
+   "group": "引言原句 · 问题界定",
+   "en": "Joint recovery of scene and camera parameters is an ill-conditioned problem which is prone to local minima.",
+   "zh": "联合恢复场景参数与相机参数是一个病态问题，求解时容易陷入局部极小值。",
+   "note": "指出联合估计的数值困难，区别于数据量不足。"
+  },
+  {
+   "source": "doi:10.1145/3618321",
+   "group": "问题界定 · 术语",
+   "en": "ill-conditioned problem",
+   "zh": "病态问题",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618402",
+   "group": "引言原句 · 方法定位",
+   "en": "To this end, we introduce GANeRF – a novel approach for resolving imperfections directly in the NeRF reconstruction.",
+   "zh": "为此，我们提出 GANeRF，一种直接在 NeRF 重建表示中修复缺陷的新方法。",
+   "note": "directly in 限定了修复发生的位置。"
+  },
+  {
+   "source": "doi:10.1145/3618402",
+   "group": "方法定位 · 术语",
+   "en": "NeRF reconstruction",
+   "zh": "神经辐射场重建表示",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3592415",
+   "group": "摘要原句 · 问题界定",
+   "en": "While most research focuses on synthesizing at resolutions of 4MP or lower, we address the challenge of operating at 12MP.",
+   "zh": "多数研究关注四百万像素及以下的合成分辨率，我们则研究在一千二百万像素下运行所面临的挑战。",
+   "note": "MP 表示百万像素；给出两个研究设定之间的具体尺度差异。"
+  },
+  {
+   "source": "doi:10.1145/3592415",
+   "group": "问题界定 · 术语",
+   "en": "resolutions",
+   "zh": "分辨率",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3806041",
+   "group": "引言原句 · 已有工作",
+   "en": "One popular approach among such models is to supervise the depth estimated by the NeRF.",
+   "zh": "这类模型中常见的做法是对 NeRF 估计的深度施加监督。",
+   "note": "分清估计值和监督信号，不能把预测深度写成深度真值。"
+  },
+  {
+   "source": "doi:10.1145/3806041",
+   "group": "已有工作 · 术语",
+   "en": "estimated",
+   "zh": "估计得到的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3592460",
+   "group": "引言原句 · 方法设计",
+   "en": "We propose a feed forward encoder model to directly infer a triplane 3D representation from an input image.",
+   "zh": "我们提出前馈编码器模型，从一张输入图像直接推断三平面三维表示。",
+   "note": "用输入、算子和输出组织方法的第一句。"
+  },
+  {
+   "source": "doi:10.1145/3592460",
+   "group": "方法设计 · 术语",
+   "en": "triplane",
+   "zh": "三平面表示",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687897",
+   "group": "摘要原句 · 应用设定",
+   "en": "We introduce DirectL, a novel rendering paradigm for Radiance Fields on autostereoscopic displays with lenticular lens.",
+   "zh": "我们提出 DirectL，一种在配有柱状透镜的裸眼立体显示器上渲染辐射场的新方式。",
+   "note": "这里的显示器类型决定输出视图的组织方式。"
+  },
+  {
+   "source": "doi:10.1145/3687897",
+   "group": "应用设定 · 术语",
+   "en": "autostereoscopic displays",
+   "zh": "裸眼立体显示器",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618370",
+   "group": "摘要原句 · 应用设定",
+   "en": "Immersive user experiences in live VR/AR performances require a fast and accurate free-view rendering of the performers.",
+   "zh": "现场 VR/AR 表演要为用户提供沉浸式体验，就需要快速、准确地从自由视角渲染表演者。",
+   "note": "把应用需求转换为待测的延迟与图像质量。"
+  },
+  {
+   "source": "doi:10.1145/3618370",
+   "group": "应用设定 · 术语",
+   "en": "free-view rendering",
+   "zh": "自由视角渲染",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3658193",
+   "group": "摘要原句 · 部署验证",
+   "en": "Our method enables full six degrees of freedom navigation in a web browser and renders in real-time on commodity smartphones and laptops.",
+   "zh": "我们的方法支持在浏览器中进行完整的六自由度漫游，并能在普通消费级智能手机和笔记本电脑上实时渲染。",
+   "note": "说明运行环境、设备类别和可实现的交互方式。"
+  },
+  {
+   "source": "doi:10.1145/3658193",
+   "group": "部署验证 · 术语",
+   "en": "commodity smartphones",
+   "zh": "普通消费级智能手机",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618369",
+   "group": "摘要原句 · 输入假设",
+   "en": "High-quality large-scale scene rendering requires a scalable representation and accurate camera poses.",
+   "zh": "高质量的大规模场景渲染需要可扩展的表示和准确的相机位姿。",
+   "note": "pose 是位置与朝向，和包含内参的 camera parameters 区分使用。"
+  },
+  {
+   "source": "doi:10.1145/3618369",
+   "group": "输入假设 · 术语",
+   "en": "camera poses",
+   "zh": "相机位姿",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3592426",
+   "group": "摘要原句 · 质量与代价",
+   "en": "However, existing radiance field representations are either too compute-intensive for real-time rendering or require too much memory to scale to large scenes.",
+   "zh": "然而，现有辐射场表示有的计算开销过高，无法实时渲染，有的内存需求过大，难以扩展到大规模场景。",
+   "note": "将计算瓶颈与容量瓶颈分别对应到帧时和可容纳的场景规模。"
+  },
+  {
+   "source": "doi:10.1145/3592426",
+   "group": "质量与代价 · 术语",
+   "en": "compute-intensive",
+   "zh": "计算密集的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3658148",
+   "group": "引言原句 · 局限与成因",
+   "en": "These enhancements improve visual quality but also introduce brightness or color inconsistency across different input views.",
+   "zh": "这些增强处理提升了视觉质量，却也使不同输入视图间出现亮度或色彩不一致。",
+   "note": "单幅图像质量和多视图光度一致性可以朝不同方向变化。"
+  },
+  {
+   "source": "doi:10.1145/3658148",
+   "group": "局限与成因 · 术语",
+   "en": "color inconsistency",
+   "zh": "色彩不一致",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3450626.3459812",
+   "group": "摘要原句 · 贡献表述",
+   "en": "We present a real-time neural radiance caching method for path-traced global illumination.",
+   "zh": "我们提出一种实时神经辐亮度缓存方法，用于路径追踪的全局光照计算。",
+   "note": "用 for 说明缓存服务于哪项计算；注意区别 radiance（辐亮度）和 irradiance（辐照度）。"
+  },
+  {
+   "source": "doi:10.1145/3450626.3459812",
+   "group": "贡献表述 · 术语",
+   "en": "global illumination",
+   "zh": "全局光照",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618390",
+   "group": "摘要原句 · 表示选择",
+   "en": "Volumetric encodings are essential to represent fuzzy geometry such as foliage and hair, and they are well-suited for stochastic optimization.",
+   "zh": "体表示对于表达树叶、毛发等边界难以明确界定的几何至关重要，也很适合随机优化。",
+   "note": "fuzzy geometry 描述几何结构特征，不能译成图像失焦。"
+  },
+  {
+   "source": "doi:10.1145/3618390",
+   "group": "表示选择 · 术语",
+   "en": "volumetric encodings",
+   "zh": "体积编码",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3592455",
+   "group": "引言原句 · 任务目标",
+   "en": "This representation should enable the synthesis of photo-realistic re-renderings of the human face from arbitrary viewpoints and time steps.",
+   "zh": "这种表示应能从任意视点、在任意时间步为人脸合成逼真的重新渲染图像。",
+   "note": "should enable 表示设计目标，不能译成已经验证的结果。"
+  },
+  {
+   "source": "doi:10.1145/3592455",
+   "group": "任务目标 · 术语",
+   "en": "arbitrary viewpoints",
+   "zh": "任意视点",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3626316",
+   "group": "引言原句 · 适用边界",
+   "en": "However, the explicit surface prior from the parametric model constrains the expressive power for complex-topology parts (i.e. glasses).",
+   "zh": "然而，参数化模型提供的显式表面先验会限制对拓扑复杂部件（如眼镜）的表达能力。",
+   "note": "用一个具体部件解释表示能力的边界。"
+  },
+  {
+   "source": "doi:10.1145/3626316",
+   "group": "适用边界 · 术语",
+   "en": "surface prior",
+   "zh": "表面先验",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/1360612.1360697",
+   "group": "摘要原句 · 输出定义",
+   "en": "Our algorithm can jointly reconstruct spatio-temporally coherent geometry, motion and textural surface appearance of actors that perform complex and rapid moves.",
+   "zh": "我们的方法能够为动作复杂而快速的演员联合重建时空连贯的几何、运动以及带纹理的表面外观。",
+   "note": "jointly 修饰多个输出；翻译和复用时要逐项列全。"
+  },
+  {
+   "source": "doi:10.1145/1360612.1360697",
+   "group": "输出定义 · 术语",
+   "en": "spatio-temporally coherent",
+   "zh": "时空连贯的",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3469842",
+   "group": "摘要原句 · 输出定义",
+   "en": "Our method allows illumination to be changed synthetically, while coherently rendering cast shadows and complex glossy materials.",
+   "zh": "我们的方法支持合成地改变光照，同时保持投射阴影和复杂光泽材质渲染的一致性。",
+   "note": "改变照明后的阴影和材质响应是两类可分别检验的现象。"
+  },
+  {
+   "source": "doi:10.1145/3469842",
+   "group": "输出定义 · 术语",
+   "en": "cast shadows",
+   "zh": "投射阴影",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3687973",
+   "group": "引言原句 · 已有工作",
+   "en": "Differently, another line of work collects 3D data of real-life objects via scanning or multi-view photogrammetry.",
+   "zh": "另一条研究路线通过扫描或多视图摄影测量收集真实物体的三维数据。",
+   "note": "按数据获取方式划分工作，比只罗列数据集更有解释力。"
+  },
+  {
+   "source": "doi:10.1145/3687973",
+   "group": "已有工作 · 术语",
+   "en": "multi-view photogrammetry",
+   "zh": "多视图摄影测量",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3130800.3130851",
+   "group": "摘要原句 · 失效机理",
+   "en": "This creates significant problems when reconstructing thin areas of an object since the backside interferes with the reconstruction of the front.",
+   "zh": "重建物体的薄结构时，这会造成严重问题，因为背面的信息会干扰正面的重建。",
+   "note": "说明薄结构中哪两个表面的信息发生了干扰。"
+  },
+  {
+   "source": "doi:10.1145/3130800.3130851",
+   "group": "失效机理 · 术语",
+   "en": "thin areas",
+   "zh": "薄结构区域",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3730913",
+   "group": "摘要原句 · 计算代价",
+   "en": "Nonetheless, pose estimation using Structure from Motion and 3DGS optimization can still each take between minutes and hours of computation after capture is complete.",
+   "zh": "然而，采集结束后，基于运动恢复结构的位姿估计和 3DGS 优化这两个阶段各自仍可能耗费数分钟至数小时。",
+   "note": "each 表示两个阶段各自的耗时，不应译成总耗时。"
+  },
+  {
+   "source": "doi:10.1145/3730913",
+   "group": "计算代价 · 术语",
+   "en": "pose estimation",
+   "zh": "位姿估计",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3618363",
+   "group": "引言原句 · 任务分解",
+   "en": "Its core technique is simultaneous camera localization (tracking) and depth fusion (mapping).",
+   "zh": "其核心技术是同时进行相机定位（跟踪）与深度融合（建图）。",
+   "note": "先说明系统中的跟踪与建图各自处理什么量，再引出局部改进。"
+  },
+  {
+   "source": "doi:10.1145/3618363",
+   "group": "任务分解 · 术语",
+   "en": "depth fusion",
+   "zh": "深度融合",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3550454.3555441",
+   "group": "摘要原句 · 方法定位",
+   "en": "We introduce a statistical extension of the classic Poisson Surface Reconstruction algorithm for recovering shapes from 3D point clouds.",
+   "zh": "我们为经典泊松表面重建算法引入统计扩展，用于从三维点云恢复物体形状。",
+   "note": "说明被扩展的是哪一算法，以及扩展属于什么性质。"
+  },
+  {
+   "source": "doi:10.1145/3550454.3555441",
+   "group": "方法定位 · 术语",
+   "en": "Poisson Surface Reconstruction",
+   "zh": "泊松表面重建",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/2487228.2487237",
+   "group": "摘要原句 · 输入输出",
+   "en": "Poisson surface reconstruction creates watertight surfaces from oriented point sets.",
+   "zh": "泊松表面重建可由带方向的点集生成水密表面。",
+   "note": "这里的方向指点所附的定向法线；水密表面意味着没有开口。"
+  },
+  {
+   "source": "doi:10.1145/2487228.2487237",
+   "group": "输入输出 · 术语",
+   "en": "oriented point sets",
+   "zh": "带法向的点集",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/2451236.2451246",
+   "group": "摘要原句 · 评测设计",
+   "en": "We propose a simple pipeline for measuring surface reconstruction algorithms, consisting of three main phases: surface modeling, sampling, and evaluation.",
+   "zh": "我们提出一套评价表面重建算法的简明流程，包括表面建模、采样和评估三个主要阶段。",
+   "note": "交代样本如何来自参考表面，使后续误差度量可解释。"
+  },
+  {
+   "source": "doi:10.1145/2451236.2451246",
+   "group": "评测设计 · 术语",
+   "en": "sampling",
+   "zh": "采样",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1111/cgf.70171",
+   "group": "摘要原句 · 输入输出",
+   "en": "In this paper we propose SPaGS, a high‐quality, real‐time free‐viewpoint rendering approach from 360‐degree panoramic images.",
+   "zh": "本文提出 SPaGS，一种从 360 度全景图像实现高质量实时自由视点渲染的方法。",
+   "note": "写清输入全景图与输出可自由选择的观察视点。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70171",
+   "group": "输入输出 · 术语",
+   "en": "panoramic images",
+   "zh": "全景图像",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3072959.3073712",
+   "group": "摘要原句 · 机制说明",
+   "en": "An online receding horizon optimization formulation facilitates the planning process for novices and experts alike.",
+   "zh": "在线滚动时域优化的建模方式使新手和专家都更容易进行规划。",
+   "note": "每次在有限前视区间内重新规划，适于讨论动态场景的拍摄轨迹。"
+  },
+  {
+   "source": "doi:10.1145/3072959.3073712",
+   "group": "机制说明 · 术语",
+   "en": "receding horizon optimization",
+   "zh": "滚动时域优化",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3550454.3555483",
+   "group": "摘要原句 · 问题建模",
+   "en": "The task assignment is optimized by solving a modified Multi-Depot Multiple Traveling Salesman Problem (MDMTSP).",
+   "zh": "系统通过求解一个经修改的多基地多旅行商问题（MDMTSP）来优化任务分配。",
+   "note": "把机器人的扫描任务映射到组合优化问题时，交代基地、机器人和待访问区域的角色。"
+  },
+  {
+   "source": "doi:10.1145/3550454.3555483",
+   "group": "问题建模 · 术语",
+   "en": "task assignment",
+   "zh": "任务分配",
+   "aliases": []
+  },
+  {
+   "source": "doi:10.1145/3789201",
+   "group": "引言模板 · 从现象追溯成因",
+   "en": "When [representation] lacks [structural property], [extraction step] can produce [observable error].",
+   "zh": "当[表示]缺少[结构属性]时，[提取步骤]可能产生[可观察误差]。",
+   "note": "用剖面、误差图或真值对照核验所指误差。"
+  },
+  {
+   "source": "doi:10.1145/3763326",
+   "group": "引言模板 · 监督条件",
+   "en": "Because [training labels] are unreliable under [capture condition], we supervise [quantity] using [alternative signal].",
+   "zh": "由于[训练标注]在[采集条件]下不可靠，我们利用[替代信号]监督[待估计量]。",
+   "note": "交代替代信号是否增加额外训练数据。"
+  },
+  {
+   "source": "doi:10.1145/3821567",
+   "group": "摘要模板 · 连接成像物理与算法",
+   "en": "We model [optical effect] by applying [operator] to each [projected primitive].",
+   "zh": "我们对每个[投影基元]施加[算子]，以建模[光学效应]。",
+   "note": "填写模型中真正执行的运算。"
+  },
+  {
+   "source": "doi:10.1145/3811306",
+   "group": "摘要模板 · 条件计算",
+   "en": "For a query at [time], we activate only [subset] and measure the effect on [latency] and [temporal metric].",
+   "zh": "对于[时刻]的查询，我们只激活[子集]，并测量这对[时延]和[时序指标]的影响。",
+   "note": "给出时间窗或选择规则。"
+  },
+  {
+   "source": "doi:10.1145/3687759",
+   "group": "引言模板 · 限定信息条件",
+   "en": "With only [number] input views, [region] receives little direct supervision, leaving [quantity] weakly constrained.",
+   "zh": "仅有[数量]个输入视图时，[区域]得到的直接监督很少，[待估计量]因而约束较弱。",
+   "note": "说明“弱约束”的观测依据。"
+  },
+  {
+   "source": "doi:10.1145/3731430",
+   "group": "引言模板 · 明确硬件边界",
+   "en": "The same representation must fit within [device budget] while meeting [frame-time target] at [resolution].",
+   "zh": "同一表示需要满足[设备预算]，同时在[分辨率]下达到[帧时目标]。",
+   "note": "分别填写容量预算和时间预算。"
+  },
+  {
+   "source": "doi:10.1145/3355089.3356513",
+   "group": "摘要模板 · 梯度构造",
+   "en": "We define gradients for [variables] at [discontinuity] so that [optimization step] can update [scene property].",
+   "zh": "我们在[不连续位置]为[变量]定义梯度，使[优化步骤]能够更新[场景属性]。",
+   "note": "说明梯度属于解析导数、近似还是替代梯度。"
+  },
+  {
+   "source": "doi:10.1145/3842559",
+   "group": "引言模板 · 跨传感器推广",
+   "en": "In [sensor modality], the measurements encode [physical quantity], which changes how [forward operator] must be defined.",
+   "zh": "在[传感器模态]中，测量值编码[物理量]，因此需要相应地定义[前向算子]。",
+   "note": "只向共享测量假设的传感器推广。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70032",
+   "group": "引言模板 · 竞争解释",
+   "en": "Does replacing [approximation] improve [metric] when [sampling budget] and [scene representation] are held fixed?",
+   "zh": "在[采样预算]和[场景表示]固定时，替换[近似处理]能否改善[指标]？",
+   "note": "让实验有机会表明更精确的近似并不带来收益。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70374",
+   "group": "摘要模板 · 计算与存储取舍",
+   "en": "We store [compact parameters] and evaluate [deformation] at render time, trading [extra work] for [storage savings].",
+   "zh": "我们存储[紧凑参数]并在渲染时计算[形变]，以[额外计算]换取[存储节省]。",
+   "note": "分别报告解码耗时与字节数。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70179",
+   "group": "摘要模板 · 区分训练与推理",
+   "en": "We use [geometric prior] during initialization; subsequent updates require only [observations].",
+   "zh": "我们在初始化时使用[几何先验]，后续更新只需[观测]。",
+   "note": "确认推理阶段是否仍有对先验的依赖。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70270",
+   "group": "引言模板 · 域变化",
+   "en": "As [capture condition] varies across views, [preprocessing step] can introduce [inconsistency] into [reconstruction signal].",
+   "zh": "当不同视图的[采集条件]发生变化时，[预处理步骤]可能会在[重建信号]中引入[不一致性]。",
+   "note": "明确跨视图变化的条件。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70532",
+   "group": "摘要模板 · 反馈决策",
+   "en": "After each edit, we estimate [feedback quantity] and repeat [local update] only when [criterion] is met.",
+   "zh": "每次编辑后，我们估计[反馈量]，仅在满足[判据]时重复[局部更新]。",
+   "note": "填写触发条件和停止条件。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70636",
+   "group": "摘要模板 · 自适应细节",
+   "en": "We select [hierarchy level] according to [screen-space measure] at the current viewpoint.",
+   "zh": "我们依据当前视点的[屏幕空间度量]选择[层次级别]。",
+   "note": "给出像素阈值的尺度和参照分辨率。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70548",
+   "group": "引言模板 · 对照替代机制",
+   "en": "A direct way to couple [neighbors] is [baseline operation], but it can suppress [detail] under [condition].",
+   "zh": "关联[相邻元素]的一种直接做法是[基线操作]，但在[条件]下可能抑制[细节]。",
+   "note": "给替代方案同等调参预算。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70252",
+   "group": "引言模板 · 定位视角误差",
+   "en": "The error concentrates in [material region] as the viewing direction crosses [appearance transition].",
+   "zh": "当观察方向跨过[外观过渡区间]时，误差集中出现在[材质区域]。",
+   "note": "用视角扫描展示误差如何变化。"
+  },
+  {
+   "source": "doi:10.1111/cgf.70265",
+   "group": "摘要模板 · 大规模任务拆分",
+   "en": "Partitioning [domain] into [subtasks] bounds peak memory per subtask by [value] under [configuration].",
+   "zh": "在[配置]下，将[域]划分为[子任务]使每个子任务的峰值内存不超过[数值]。",
+   "note": "区分经验峰值和数学上界。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2025.3549563",
+   "group": "摘要模板 · 下游效用",
+   "en": "We retain landmarks according to [score] and evaluate the resulting map with [localization metric] at [map size].",
+   "zh": "我们依据[评分]保留地标，并在[地图大小]下使用[定位指标]评价得到的地图。",
+   "note": "单看渲染质量不能说明定位效果。"
+  },
+  {
+   "source": "doi:10.1109/tvcg.2026.3747502",
+   "group": "摘要模板 · 压缩协议",
+   "en": "At comparable [perceptual criterion] and [geometric criterion], [codec] requires [relative change] fewer bits than [baseline].",
+   "zh": "在[感知指标]和[几何指标]相近时，[编解码器]所需比特数比[基线]少[相对变化量]。",
+   "note": "写明是否将侧信息和码表计入比特数。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3712736",
+   "group": "引言模板 · 谨慎归因",
+   "en": "The variation across [scenes] suggests that the benefit of [mechanism] depends on [factor].",
+   "zh": "不同[场景]间的差异提示，[机制]的收益可能取决于[因素]。",
+   "note": "再以针对该因素的控制实验检验归因。"
+  },
+  {
+   "source": "doi:10.1109/tpami.2026.3751295",
+   "group": "摘要模板 · 从推导到决策",
+   "en": "The bound relates [measurable discrepancy] to [target error], motivating an adaptive weight for [regularizer].",
+   "zh": "该界将[可测差异]与[目标误差]联系起来，据此为[正则项]设置自适应权重。",
+   "note": "先写清界的成立条件，再描述权重设计。"
+  },
+  {
+   "source": "doi:10.1007/s11263-026-02992-z",
+   "group": "摘要模板 · 评测覆盖",
+   "en": "Our evaluation separates [motion regime A] from [motion regime B] and reports [metric] for each group.",
+   "zh": "我们的评测将[运动条件 A]与[运动条件 B]分开，并按组报告[指标]。",
+   "note": "给出分组规则、样本数和聚合单位。"
+  },
+  {
+   "source": "doi:10.1145/3618321",
+   "group": "引言模板 · 标定误差",
+   "en": "An error in [camera parameter] shifts [projected quantity], producing [image artifact] across views.",
+   "zh": "[相机参数]的误差会使[投影量]发生偏移，从而在多视图中产生[图像伪影]。",
+   "note": "只有推导或受控扰动支持时才采用因果措辞。"
+  },
+  {
+   "source": "doi:10.1145/3658193",
+   "group": "摘要模板 · 端侧性能",
+   "en": "On [device], the renderer achieves [frame time] at [resolution] after loading [asset size] into memory.",
+   "zh": "在[设备]上，将[体积]的资产载入内存后，渲染器在[分辨率]下达到[帧时]。",
+   "note": "冷启动加载和稳定渲染分别计时。"
+  },
+  {
+   "source": "doi:10.1145/3130800.3130851",
+   "group": "引言模板 · 几何适用范围",
+   "en": "For surfaces thinner than [scale], samples from [side A] may influence the estimate on [side B].",
+   "zh": "对于厚度小于[尺度]的表面，[A 侧]的样本可能影响[B 侧]的估计。",
+   "note": "说明尺度受采样间距还是滤波核宽度控制。"
+  },
+  {
+   "source": "doi:10.1145/2451236.2451246",
+   "group": "摘要模板 · 可复核的评测流程",
+   "en": "We sample [observations] from [reference surfaces] and evaluate [reconstructions] against [reference quantity].",
+   "zh": "我们从[参考表面]采样得到[观测]，并以[参考量]为基准评价[重建结果]。",
+   "note": "说明参考面、采样噪声和对齐方式。"
+  }
+ ],
+ "papers": {
+  "doi:10.1145/3727143": {
+   "title": "SpotLessSplats: Ignoring Distractors in 3D Gaussian Splatting",
+   "firstAuthor": "Sabour",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3727143",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3789201": {
+   "title": "RaDe-GS: Rasterizing Depth in Gaussian Splatting",
+   "firstAuthor": "Zhang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3789201",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3731163": {
+   "title": "Gaussian Wave Splatting for Computer-Generated Holography",
+   "firstAuthor": "Choi",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3731163",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687993": {
+   "title": "Gaussian Surfel Splatting for Live Human Performance Capture",
+   "firstAuthor": "Dong",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687993",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687756": {
+   "title": "Real-time Large-scale Deformation of Gaussian Splatting",
+   "firstAuthor": "Gao",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687756",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687952": {
+   "title": "3DGSR: Implicit Surface Reconstruction with 3D Gaussian Splatting",
+   "firstAuthor": "Lyu",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687952",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3763336": {
+   "title": "Detail Enhanced Gaussian Splatting for Large-Scale Volumetric Capture",
+   "firstAuthor": "Philip",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3763336",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3763326": {
+   "title": "AnySplat: Feed-forward 3D Gaussian Splatting from Unconstrained Views",
+   "firstAuthor": "Jiang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3763326",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3821567": {
+   "title": "Closed-Form Convolution for physically-accurate defocus in Gaussian Splatting",
+   "firstAuthor": "Dai",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3821567",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687926": {
+   "title": "Robust Dual Gaussian Splatting for Immersive Human-centric Volumetric Videos",
+   "firstAuthor": "Jiang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687926",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3811306": {
+   "title": "ATGS: Anchored Temporal Gaussian Splatting for Long Volumetric Video Representation",
+   "firstAuthor": "Wu",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3811306",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687759": {
+   "title": "GaussianObject: High-Quality 3D Object Reconstruction from Four Views with Gaussian Splatting",
+   "firstAuthor": "Yang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687759",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3763339": {
+   "title": "MILo: Mesh-In-the-Loop Gaussian Splatting for Detailed and Efficient Surface Reconstruction",
+   "firstAuthor": "Guédon",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3763339",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3731430": {
+   "title": "FLoD: Integrating Flexible Level of Detail into 3D Gaussian Splatting for Customizable Rendering",
+   "firstAuthor": "Seo",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3731430",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/1276377.1276490": {
+   "title": "A hardware architecture for surface splatting",
+   "firstAuthor": "Weyrich",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2007,
+   "doi": "10.1145/1276377.1276490",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3355089.3356513": {
+   "title": "Differentiable surface splatting for point-based geometry processing",
+   "firstAuthor": "Yifan",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2019,
+   "doi": "10.1145/3355089.3356513",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3842559": {
+   "title": "Dirichlet Splatting: Differentiable Rendering for Wave-Based Inverse Problems",
+   "firstAuthor": "Chen",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3842559",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3731210": {
+   "title": "IMLS-Splatting: Efficient Mesh Reconstruction from Multi-view Images via Point Representation",
+   "firstAuthor": "Yang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3731210",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3842585": {
+   "title": "InfiniSplat: Implicit Gaussian Decoding for Large-Baseline Monocular View Synthesis",
+   "firstAuthor": "Wang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3842585",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3730925": {
+   "title": "When Gaussian Meets Surfel: Ultra-fast High-fidelity Radiance Field Rendering",
+   "firstAuthor": "Ye",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3730925",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15256": {
+   "title": "GauLoc: 3D Gaussian Splatting‐based Camera Relocalization",
+   "firstAuthor": "Xin",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15256",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15259": {
+   "title": "𝒢 ‐Style: Stylized Gaussian Splatting",
+   "firstAuthor": "Kovács",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15259",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70085": {
+   "title": "4‐LEGS: 4D Language Embedded Gaussian Splatting",
+   "firstAuthor": "Fiebelman",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70085",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70032": {
+   "title": "Does 3D Gaussian Splatting Need Accurate Volumetric Rendering?",
+   "firstAuthor": "Celarek",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70032",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70602": {
+   "title": "EvoGS: Modeling Deformation Evolution for Dynamic Gaussian Splatting",
+   "firstAuthor": "Dong",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70602",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1111/cgf.70337": {
+   "title": "Multi‐Spectral Gaussian Splatting with Neural Color Representation",
+   "firstAuthor": "Meyer",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70337",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70374": {
+   "title": "LeafFit: Plant Assets Creation from 3D Gaussian Splatting",
+   "firstAuthor": "Luo",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70374",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70351": {
+   "title": "GTAvatar: Bridging Gaussian Splatting and Texture Mapping for Relightable and Editable Gaussian Avatars",
+   "firstAuthor": "Baert",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70351",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70637": {
+   "title": "LiteTex‐GS: Fast and Lightweight Texturing for Gaussian Splatting",
+   "firstAuthor": "Li",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70637",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1111/cgf.70014": {
+   "title": "Efficient Perspective‐Correct 3D Gaussian Splatting Using Hybrid Transparency",
+   "firstAuthor": "Hahlbohm",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70014",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70078": {
+   "title": "3DGS.zip: A survey on 3D Gaussian Splatting Compression Methods",
+   "firstAuthor": "Bagdasarian",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70078",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70179": {
+   "title": "Multiview Geometric Regularization of Gaussian Splatting for Accurate Radiance Fields",
+   "firstAuthor": "Kim",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70179",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70501": {
+   "title": "HydroGaussian: Physically‐Guided Hierarchical Gaussian Splatting for Underwater Scene Reconstruction",
+   "firstAuthor": "Shi",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70501",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15215": {
+   "title": "GSEditPro: 3D Gaussian Splatting Editing with Attention‐based Progressive Localization",
+   "firstAuthor": "Sun",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15215",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15213": {
+   "title": "Gaussian in the Dark: Real‐Time View Synthesis From Inconsistent Dark Images Using Gaussian Splatting",
+   "firstAuthor": "Ye",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15213",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70270": {
+   "title": "WaterGS: Physically‐Based Imaging in Gaussian Splatting for Underwater Scene Reconstruction",
+   "firstAuthor": "Wang",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70270",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70248": {
+   "title": "GS‐Share: Enabling High‐fidelity Map Sharing with Incremental Gaussian Splatting",
+   "firstAuthor": "Zhang",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70248",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70347": {
+   "title": "GS‐2M: Material‐aware Gaussian Splatting for High‐fidelity Mesh Reconstruction",
+   "firstAuthor": "Nguyen",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70347",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70532": {
+   "title": "Instructable 3D Scene Editing via LLM‐Driven Closed‐Loop Gaussian Splatting",
+   "firstAuthor": "Zhang",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70532",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70069": {
+   "title": "Learning Fast 3D Gaussian Splatting Rendering using Continuous Level of Detail",
+   "firstAuthor": "Milef",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70069",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70410": {
+   "title": "Adaptive Spatio‐Temporal 3D Gaussian Splatting for Scenes with Oscillatory Motion",
+   "firstAuthor": "Tzathas",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70410",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70240": {
+   "title": "ClothingTwin: Reconstructing Inner and Outer Layers of Clothing Using 3D Gaussian Splatting",
+   "firstAuthor": "Jung",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70240",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70636": {
+   "title": "HLoD: Screen‐Space Hierarchical Level‐of‐Detail Traversal for 3D Gaussian Splatting",
+   "firstAuthor": "Müller",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70636",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70548": {
+   "title": "FlowGS: Controlling Information Flow for Graph‐Based Interaction in 3D Gaussian Splatting",
+   "firstAuthor": "Jia",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70548",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70315": {
+   "title": "RDC‐GS: Enhanced 3D Gaussian Splatting for Robust Dash Cam Video Reconstruction",
+   "firstAuthor": "Mao",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70315",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70650": {
+   "title": "PDRGS: Probabilistic Distribution Reshaping for Specular Geometry Reconstruction in 3D Gaussian Splatting",
+   "firstAuthor": "Li",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70650",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70252": {
+   "title": "Introducing Unbiased Depth into 2D Gaussian Splatting for High‐accuracy Surface Reconstruction",
+   "firstAuthor": "Yang",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70252",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15282": {
+   "title": "THGS: Lifelike Talking Human Avatar Synthesis From Monocular Video Via 3D Gaussian Splatting",
+   "firstAuthor": "Chen",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.15282",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70265": {
+   "title": "Gaussian Splatting for Large‐Scale Aerial Scene Reconstruction From Ultra‐High‐Resolution Images",
+   "firstAuthor": "Sun",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70265",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70271": {
+   "title": "Gaussians on their Way: Wasserstein‐Constrained 4D Gaussian Splatting with State‐Space Modeling",
+   "firstAuthor": "Deng",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70271",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70317": {
+   "title": "RotGS: Rotation‐Guided 3D Gaussian Splatting for Turntable Sequences without Structure‐from‐Motion",
+   "firstAuthor": "Kim",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2026,
+   "doi": "10.1111/cgf.70317",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/j.1467-8659.2004.00797.x": {
+   "title": "Deferred Splatting",
+   "firstAuthor": "Guennebaud",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2004,
+   "doi": "10.1111/j.1467-8659.2004.00797.x",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15206": {
+   "title": "GS‐Octree: Octree‐based 3D Gaussian Splatting for Robust Object‐level 3D Reconstruction Under Strong Lighting",
+   "firstAuthor": "Li",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15206",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.12347": {
+   "title": "Photon Differential Splatting for Rendering Caustics",
+   "firstAuthor": "Frisvad",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2014,
+   "doi": "10.1111/cgf.12347",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.15012": {
+   "title": "TRIPS: Trilinear Point Splatting for Real‐Time Radiance Field Rendering",
+   "firstAuthor": "Franke",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2024,
+   "doi": "10.1111/cgf.15012",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70214": {
+   "title": "Splatshop: Efficiently Editing Large Gaussian Splat Models",
+   "firstAuthor": "Schütz",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70214",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70256": {
+   "title": "G‐SplatGAN: Disentangled 3D Gaussian Generation for Complex Shapes via Multi‐Scale Patch Discriminators",
+   "firstAuthor": "Li",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70256",
+   "location": "期刊摘要"
+  },
+  "doi:10.1109/tvcg.2026.3690745": {
+   "title": "SVGS: Enhancing Gaussian Splatting Using Primitives With Spatially Varying Colors",
+   "firstAuthor": "Xu",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2026,
+   "doi": "10.1109/tvcg.2026.3690745",
+   "location": "作者稿摘要"
+  },
+  "doi:10.1109/tvcg.2025.3549563": {
+   "title": "SplatLoc: 3D Gaussian Splatting-based Visual Localization for Augmented Reality",
+   "firstAuthor": "Zhai",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2025,
+   "doi": "10.1109/tvcg.2025.3549563",
+   "location": "作者稿摘要"
+  },
+  "doi:10.1109/tvcg.2026.3747502": {
+   "title": "AtlasLC: Fast Codec-Ready Compression of Object-Centric 3D Gaussian Splatting",
+   "firstAuthor": "Kim",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2026,
+   "doi": "10.1109/tvcg.2026.3747502",
+   "location": "作者稿摘要"
+  },
+  "doi:10.1109/tvcg.2024.3494046": {
+   "title": "PGSR: Planar-Based Gaussian Splatting for Efficient and High-Fidelity Surface Reconstruction",
+   "firstAuthor": "Chen",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2025,
+   "doi": "10.1109/tvcg.2024.3494046",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tvcg.2026.3687062": {
+   "title": "GSDeformer: Direct, Real-Time and Extensible Cage-Based Deformation for 3D Gaussian Splatting",
+   "firstAuthor": "Huang",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2026,
+   "doi": "10.1109/tvcg.2026.3687062",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tvcg.2026.3721136": {
+   "title": "CC-4DGS: Computational Deformation and Point-Cloud Compression for Storage-Efficient Dynamic Gaussian Splatting",
+   "firstAuthor": "Park",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2026,
+   "doi": "10.1109/tvcg.2026.3721136",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tvcg.2025.3555404": {
+   "title": "As-Rigid-As-Possible Deformation of Gaussian Radiance Fields",
+   "firstAuthor": "Tong",
+   "journal": "TVCG",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "year": 2025,
+   "doi": "10.1109/tvcg.2025.3555404",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tpami.2025.3538496": {
+   "title": "GaussNav: Gaussian Splatting for Visual Navigation",
+   "firstAuthor": "Lei",
+   "journal": "TPAMI",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": 2025,
+   "doi": "10.1109/tpami.2025.3538496",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tpami.2025.3604010": {
+   "title": "StylizedGS: Controllable Stylization for 3D Gaussian Splatting",
+   "firstAuthor": "Zhang",
+   "journal": "TPAMI",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": 2025,
+   "doi": "10.1109/tpami.2025.3604010",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tpami.2026.3712736": {
+   "title": "On the Design of Mixture-of-Experts for Dynamic Gaussian Splatting",
+   "firstAuthor": "Jin",
+   "journal": "TPAMI",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": 2026,
+   "doi": "10.1109/tpami.2026.3712736",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1109/tpami.2026.3751295": {
+   "title": "DepthGS: Depth-Guided Gaussian Splatting with Adaptive Regularization for High-Quality Surface Reconstruction",
+   "firstAuthor": "Ren",
+   "journal": "TPAMI",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": 2026,
+   "doi": "10.1109/tpami.2026.3751295",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1007/s11263-026-02992-z": {
+   "title": "MotionStruct4D: Discovering Motion Structure of Gaussian Splatting for Video-to-4D Generation",
+   "firstAuthor": "Zhong",
+   "journal": "IJCV",
+   "venue": "International Journal of Computer Vision",
+   "year": 2026,
+   "doi": "10.1007/s11263-026-02992-z",
+   "location": "期刊摘要"
+  },
+  "doi:10.1007/s11263-026-02764-9": {
+   "title": "FPGS: Feed-Forward Semantic-aware Photorealistic Style Transfer of Large-Scale Gaussian Splatting",
+   "firstAuthor": "Kim",
+   "journal": "IJCV",
+   "venue": "International Journal of Computer Vision",
+   "year": 2026,
+   "doi": "10.1007/s11263-026-02764-9",
+   "location": "期刊摘要"
+  },
+  "doi:10.1007/s11263-026-02740-3": {
+   "title": "Periodic Vibration Gaussian: Dynamic Urban Scene Reconstruction and Real-time Rendering",
+   "firstAuthor": "Chen",
+   "journal": "IJCV",
+   "venue": "International Journal of Computer Vision",
+   "year": 2026,
+   "doi": "10.1007/s11263-026-02740-3",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3770578": {
+   "title": "Radiance Fields from Photons",
+   "firstAuthor": "Jungerman",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3770578",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3804450": {
+   "title": "Complex-Valued Holographic Radiance Fields",
+   "firstAuthor": "Zhan",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3804450",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3618321": {
+   "title": "CamP: Camera Preconditioning for Neural Radiance Fields",
+   "firstAuthor": "Park",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618321",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3618402": {
+   "title": "GANeRF: Leveraging Discriminators to Optimize Neural Radiance Fields",
+   "firstAuthor": "Roessle",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618402",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3592415": {
+   "title": "HumanRF: High-Fidelity Neural Radiance Fields for Humans in Motion",
+   "firstAuthor": "Işık",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3592415",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3806041": {
+   "title": "Simple-RF: Regularizing Sparse Input Radiance Fields with Simpler Solutions",
+   "firstAuthor": "Somraj",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2026,
+   "doi": "10.1145/3806041",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3592460": {
+   "title": "Real-Time Radiance Fields for Single-Image Portrait View Synthesis",
+   "firstAuthor": "Trevithick",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3592460",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3687897": {
+   "title": "DirectL: Efficient Radiance Fields Rendering for 3D Light Field Displays",
+   "firstAuthor": "Yang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687897",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3618370": {
+   "title": "SAILOR: Synergizing Radiance and Occupancy Fields for Live Human Performance Capture",
+   "firstAuthor": "Dong",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618370",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3658193": {
+   "title": "SMERF: Streamable Memory Efficient Radiance Fields for Real-Time Large-Scene Exploration",
+   "firstAuthor": "Duckworth",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3658193",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3618369": {
+   "title": "ScaNeRF: Scalable Bundle-Adjusting Neural Radiance Fields for Large-Scale Scene Rendering",
+   "firstAuthor": "Wu",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618369",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3592426": {
+   "title": "MERF: Memory-Efficient Radiance Fields for Real-time View Synthesis in Unbounded Scenes",
+   "firstAuthor": "Reiser",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3592426",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3658148": {
+   "title": "Bilateral Guided Radiance Field Processing",
+   "firstAuthor": "Wang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3658148",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3450626.3459812": {
+   "title": "Real-time neural radiance caching for path tracing",
+   "firstAuthor": "Müller",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2021,
+   "doi": "10.1145/3450626.3459812",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3618390": {
+   "title": "Adaptive Shells for Efficient Neural Radiance Field Rendering",
+   "firstAuthor": "Wang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618390",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3592455": {
+   "title": "NeRSemble: Multi-view Radiance Field Reconstruction of Human Heads",
+   "firstAuthor": "Kirschstein",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3592455",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3626316": {
+   "title": "HAvatar: High-fidelity Head Avatar via Facial Model Conditioned Neural Radiance Field",
+   "firstAuthor": "Zhao",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3626316",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/1360612.1360697": {
+   "title": "Performance capture from sparse multi-view video",
+   "firstAuthor": "de Aguiar",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2008,
+   "doi": "10.1145/1360612.1360697",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3469842": {
+   "title": "Free-viewpoint Indoor Neural Relighting from Multi-view Stereo",
+   "firstAuthor": "Philip",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2021,
+   "doi": "10.1145/3469842",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3687973": {
+   "title": "MVImgNet2.0: A Larger-scale Dataset of Multi-view Images",
+   "firstAuthor": "Wu",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2024,
+   "doi": "10.1145/3687973",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3130800.3130851": {
+   "title": "Visibility-consistent thin surface reconstruction using multi-scale kernels",
+   "firstAuthor": "Aroudj",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2017,
+   "doi": "10.1145/3130800.3130851",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3730913": {
+   "title": "On-the-fly Reconstruction for Large-Scale Novel View Synthesis from Unposed Images",
+   "firstAuthor": "Meuleman",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2025,
+   "doi": "10.1145/3730913",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3618363": {
+   "title": "MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D Reconstruction",
+   "firstAuthor": "Tang",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2023,
+   "doi": "10.1145/3618363",
+   "location": "作者稿 §1 引言"
+  },
+  "doi:10.1145/3550454.3555441": {
+   "title": "Stochastic Poisson Surface Reconstruction",
+   "firstAuthor": "Sellán",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2022,
+   "doi": "10.1145/3550454.3555441",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/2487228.2487237": {
+   "title": "Screened poisson surface reconstruction",
+   "firstAuthor": "Kazhdan",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2013,
+   "doi": "10.1145/2487228.2487237",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/2451236.2451246": {
+   "title": "A benchmark for surface reconstruction",
+   "firstAuthor": "Berger",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2013,
+   "doi": "10.1145/2451236.2451246",
+   "location": "期刊摘要"
+  },
+  "doi:10.1111/cgf.70171": {
+   "title": "SPaGS: Fast and Accurate 3D Gaussian Splatting for Spherical Panoramas",
+   "firstAuthor": "Li",
+   "journal": "CGF",
+   "venue": "Computer Graphics Forum",
+   "year": 2025,
+   "doi": "10.1111/cgf.70171",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3072959.3073712": {
+   "title": "Real-time planning for automated multi-view drone cinematography",
+   "firstAuthor": "Nägeli",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2017,
+   "doi": "10.1145/3072959.3073712",
+   "location": "期刊摘要"
+  },
+  "doi:10.1145/3550454.3555483": {
+   "title": "Asynchronous Collaborative Autoscanning with Mode Switching for Multi-Robot Scene Reconstruction",
+   "firstAuthor": "Guo",
+   "journal": "TOG",
+   "venue": "ACM Transactions on Graphics",
+   "year": 2022,
+   "doi": "10.1145/3550454.3555483",
+   "location": "期刊摘要"
+  }
+ },
+ "pronunciations": {
+  "adversarial": "ˌædvɚˈsɛriəl",
+  "aliasing": "ˈeɪliəsɪŋ",
+  "anisotropic": "ænˌaɪsəˈtrɑpɪk",
+  "arbitrary": "ˈɑrbətrɛri",
+  "artefacts": "ˈɑrtəˌfækts",
+  "articulated": "ɑrˈtɪkjəleɪtɪd",
+  "artifacts": "ˈɑrtəˌfækts",
+  "autostereoscopic": "ˌɔtoʊˌstɛriəˈskɑpɪk",
+  "auxiliary": "ɔɡˈzɪljəri",
+  "bilinear": "baɪˈlɪniɚ",
+  "buffering": "ˈbʌfɚɪŋ",
+  "coefficients": "ˌkoʊəˈfɪʃənts",
+  "coherent": "koʊˈhɪrənt",
+  "compositing": "ˈkɑmpəzɪtɪŋ",
+  "covariance": "ˌkoʊˈvɛriəns",
+  "criterion": "kraɪˈtɪriən",
+  "culling": "ˈkʌlɪŋ",
+  "deformation": "ˌdifɔrˈmeɪʃən",
+  "degradation": "ˌdɛɡrəˈdeɪʃən",
+  "densification": "ˌdɛnsəfɪˈkeɪʃən",
+  "differentiable": "ˌdɪfəˈrɛnʃəbəl",
+  "diffusion": "dɪˈfjuʒən",
+  "discontinuities": "ˌdɪskɑntəˈnuətiz",
+  "discontinuity": "ˌdɪskɑntəˈnuəti",
+  "discrepancies": "dɪˈskrɛpənsiz",
+  "discrepancy": "dɪˈskrɛpənsi",
+  "distillation": "ˌdɪstəˈleɪʃən",
+  "distortion": "dɪˈstɔrʃən",
+  "distortions": "dɪˈstɔrʃənz",
+  "distractors": "dɪˈstræktɚz",
+  "elliptical": "ɪˈlɪptɪkəl",
+  "exemplar": "ɪɡˈzɛmplɑr",
+  "frustum": "ˈfrʌstəm",
+  "fusion": "ˈfjuʒən",
+  "gaussian": "ˈɡaʊsiən",
+  "gaussians": "ˈɡaʊsiənz",
+  "geometric": "ˌdʒiəˈmɛtrɪk",
+  "geometry": "dʒiˈɑmətri",
+  "gradient": "ˈɡreɪdiənt",
+  "harmonic": "hɑrˈmɑnɪk",
+  "holographic": "ˌhɑləˈɡræfɪk",
+  "illumination": "ɪˌluməˈneɪʃən",
+  "implicit": "ɪmˈplɪsɪt",
+  "incremental": "ˌɪŋkrəˈmɛntəl",
+  "interpolation": "ɪnˌtɝpəˈleɪʃən",
+  "intersection": "ˌɪntɚˈsɛkʃən",
+  "kernel": "ˈkɝnəl",
+  "latent": "ˈleɪtənt",
+  "lidar": "ˈlaɪdɑr",
+  "localization": "ˌloʊkələˈzeɪʃən",
+  "meshes": "ˈmɛʃɪz",
+  "occluders": "əˈkludɚz",
+  "occlusion": "əˈkluʒən",
+  "opacity": "oʊˈpæsəti",
+  "optimization": "ˌɑptəməˈzeɪʃən",
+  "panoramic": "ˌpænəˈræmɪk",
+  "partitioning": "pɑrˈtɪʃənɪŋ",
+  "photogrammetry": "ˌfoʊtəˈɡræmətri",
+  "photometric": "ˌfoʊtəˈmɛtrɪk",
+  "photon": "ˈfoʊtɑn",
+  "poisson": "pwɑˈsɑn",
+  "primitives": "ˈprɪmətɪvz",
+  "prototype": "ˈproʊtətaɪp",
+  "pseudo": "ˈsudoʊ",
+  "quantization": "ˌkwɑntəˈzeɪʃən",
+  "radiance": "ˈreɪdiəns",
+  "rasterization": "ˌræstərəˈzeɪʃən",
+  "rasterizing": "ˈræstəraɪzɪŋ",
+  "receding": "rɪˈsidɪŋ",
+  "reconstruction": "ˌrikənˈstrʌkʃən",
+  "reflectance": "rɪˈflɛktəns",
+  "regularization": "ˌrɛɡjələrəˈzeɪʃən",
+  "relocalization": "ˌriloʊkələˈzeɪʃən",
+  "resampling": "riˈsæmplɪŋ",
+  "saliency": "ˈseɪliənsi",
+  "scalability": "ˌskeɪləˈbɪləti",
+  "semantic": "səˈmæntɪk",
+  "shader": "ˈʃeɪdɚ",
+  "simultaneous": "ˌsaɪməlˈteɪniəs",
+  "sparse": "spɑrs",
+  "spatial": "ˈspeɪʃəl",
+  "spatio": "ˈspeɪʃioʊ",
+  "spectral": "ˈspɛktrəl",
+  "spherical": "ˈsfɪrɪkəl",
+  "splatting": "ˈsplætɪŋ",
+  "stereo": "ˈstɛrioʊ",
+  "stochastic": "stoʊˈkæstɪk",
+  "suboptimal": "sʌbˈɑptəməl",
+  "supervision": "ˌsupɚˈvɪʒən",
+  "supervisory": "ˌsupɚˈvaɪzəri",
+  "synthesis": "ˈsɪnθəsɪs",
+  "temporal": "ˈtɛmpərəl",
+  "temporally": "ˈtɛmpərəli",
+  "textural": "ˈtɛkstʃərəl",
+  "thresholds": "ˈθrɛʃhoʊldz",
+  "topology": "təˈpɑlədʒi",
+  "trajectories": "trəˈdʒɛktəriz",
+  "transient": "ˈtrænʃənt",
+  "triplane": "ˈtraɪpleɪn",
+  "vertex": "ˈvɝtɛks",
+  "volumetric": "ˌvɑljəˈmɛtrɪk"
+ }
+}
+</script><script>
+'use strict';
+const {sources, entries, papers, pronunciations} = JSON.parse(document.getElementById('corpus').textContent);
+const el = id => document.getElementById(id);
+const draft = el('draft');
+const type = entry => entry.note ? (entry.group.includes('模板') ? '模板' : '原句') : '术语';
+function element(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+// Consecutive technical words share one trailing run of IPA brackets.
+const ipaWord = '(?:' + Object.keys(pronunciations).join('|') + ')';
+const ipaRun = new RegExp('\\b' + ipaWord + '\\b(?:[ \\t-]+' + ipaWord + '\\b)*', 'gi');
+function withPronunciation(text) {
+  const fragment = document.createDocumentFragment();
+  let end = 0;
+  for (const match of text.matchAll(ipaRun)) {
+    fragment.append(text.slice(end, match.index), match[0]);
+    const words = match[0].toLowerCase().match(/[a-z]+/g);
+    for (const word of words) {
+      const ipa = element('span', '/' + pronunciations[word] + '/');
+      ipa.className = 'ipa';
+      ipa.lang = 'en-US';
+      ipa.title = word + ' · 美式 IPA';
+      fragment.append(' ', ipa);
+    }
+    end = match.index + match[0].length;
+  }
+  fragment.append(text.slice(end));
+  return fragment;
+}
+const paperList = Object.values(papers);
+const journals = [...new Set(paperList.map(p => p.journal))].sort();
+function sourceLink(label, href) {
+  const link = element('a', label);
+  link.href = href;
+  return link;
+}
+for (const venue of journals) {
+  const n = paperList.filter(p => p.journal === venue).length;
+  el('venue').add(new Option(venue + '（' + n + ' 篇）', venue));
+}
+el('venue').add(new Option('原有补充来源', 'legacy'));
+el('paperSummary').textContent = '本次收录的 ' + paperList.length + ' 篇期刊论文 · 查看出处';
+for (const p of [...paperList].sort((a,b) => a.journal.localeCompare(b.journal) || b.year-a.year || a.title.localeCompare(b.title))) {
+  const li = document.createElement('li');
+  li.append(sourceLink(p.title, 'https://doi.org/' + p.doi), ' · ' + p.firstAuthor + ' · ' + p.venue + ' ' + p.year);
+  el('papers').append(li);
+}
+let libraryPage = 1;
+const pageSize = 10;
+const fold = s => s.toLowerCase().replace(/[‐‑–−]/g, '-');
+function library() {
+  const q = fold(el('query').value.trim());
+  const venue = el('venue').value;
+  const section = el('section').value;
+  const rows = entries.filter(e => {
+    const paper = papers[e.source];
+    const kind = type(e);
+    if (el('kind').value !== '全部' && kind !== el('kind').value) return false;
+    if (venue && venue !== (paper?.journal || 'legacy')) return false;
+    const location = paper?.location || sources[e.source][0];
+    const sectionText = kind === '术语' ? location : e.group;
+    if (section && !sectionText.includes(section)) return false;
+    return fold([e.en,e.zh,e.group,e.note,...(e.aliases || []),sources[e.source][0],
+      paper?.venue,paper?.firstAuthor,paper?.doi,location].join(' ')).includes(q);
+  });
+  const pages = Math.ceil(rows.length / pageSize);
+  libraryPage = Math.max(1, Math.min(libraryPage, pages));
+  const start = (libraryPage-1) * pageSize;
+  el('count').textContent = rows.length ? '第 ' + (start+1) + '–' + Math.min(start+pageSize,rows.length) + ' 条，共 ' + rows.length + ' 条' : '没有匹配的条目';
+  el('libraryNav').hidden = pages <= 1;
+  el('prev').disabled = libraryPage === 1;
+  el('next').disabled = libraryPage >= pages;
+  const select = el('pageNum');
+  if (select.length !== pages) select.replaceChildren(...Array.from({length:pages},(_,i) => new Option(String(i+1),String(i+1))));
+  select.value = String(libraryPage);
+  el('library').replaceChildren(...rows.slice(start,start+pageSize).map(e => {
+    const card = document.createElement('article');
+    const [label,url] = sources[e.source];
+    const paper = papers[e.source];
+    const links = document.createElement('div');
+    links.className = 'source-links';
+    links.append(sourceLink(label,url));
+    if (paper && url !== 'https://doi.org/' + paper.doi) links.append(sourceLink('期刊 DOI','https://doi.org/'+paper.doi));
+    const english = document.createElement('strong');
+    english.lang = 'en';
+    english.append(withPronunciation(e.en));
+    card.append(element('small', e.group), document.createElement('br'), english, element('p', e.zh));
+    if (e.note) card.append(element('p', e.note));
+    if (e.aliases?.length) card.append(element('small', e.aliases.join(' / ')));
+    card.append(links);
+    return card;
+  }));
+}
+function resetLibrary() { libraryPage = 1; library(); }
+function turnPage(page) {
+  libraryPage = page;
+  library();
+  el('count').scrollIntoView({block:'start'});
+}
+el('prev').onclick = () => turnPage(libraryPage-1);
+el('next').onclick = () => turnPage(libraryPage+1);
+el('pageNum').onchange = e => turnPage(Number(e.target.value));
+const dictionary = new Map();
+for (const entry of entries) {
+  for (const key of [entry.en,...(entry.aliases || [])]) dictionary.set(fold(key), entry);
+}
+const keys = Array.from(dictionary.keys()).sort((a,b) => b.length - a.length);
+const pattern = keys.map(key => key.replace(/[^a-zA-Z0-9 ]/g, c => '\\' + c).replaceAll('\\-', '[-‐‑–−]').replaceAll(' ', '\\s+')).join('|');
+const matcher = new RegExp('(?<![a-z0-9_])(' + pattern + ')(?![a-z0-9_])','gi');
+function annotate() {
+  const result = document.createDocumentFragment();
+  let end = 0;
+  for (const match of draft.value.matchAll(matcher)) {
+    result.append(withPronunciation(draft.value.slice(end,match.index)));
+    const entry = dictionary.get(fold(match[0]).replace(/\s+/g,' '));
+    const term = document.createElement('mark');
+    term.append(withPronunciation(match[0]), '〔' + entry.zh + '〕');
+    result.append(term);
+    end = match.index + match[0].length;
+  }
+  result.append(withPronunciation(draft.value.slice(end)));
+  el('annotation').replaceChildren(result);
+}
+function suggest() {
+  const cursor = draft.selectionStart;
+  const before = draft.value.slice(0,cursor);
+  const candidates = [];
+  const start = Math.max(0, cursor - 200);
+  for (const match of before.slice(start).matchAll(/\b[A-Za-z]/g)) {
+    const offset = start + match.index;
+    if (offset && /[A-Za-z0-9_]/.test(before[offset-1])) continue;
+    const prefix = fold(before.slice(offset));
+    if (prefix.length < 2 || prefix.length > 200) continue;
+    for (const entry of entries) {
+      if (type(entry) === '原句') continue;
+      if (![entry.en,...(entry.aliases || [])].some(k => fold(k).startsWith(prefix)) || fold(entry.en) === prefix) continue;
+      const button = document.createElement('button');
+      button.append(withPronunciation(entry.en), ' · ' + entry.zh);
+      button.onclick = () => {
+        draft.setRangeText(entry.en,offset,draft.selectionEnd,'end');
+        draft.focus(); annotate(); suggest();
+      };
+      candidates.push(button);
+      if (candidates.length === 4) break;
+    }
+    if (candidates.length) break;
+  }
+  el('suggest').replaceChildren(...candidates);
+}
+draft.oninput = () => { annotate(); suggest(); };
+draft.onkeyup = suggest;
+draft.onclick = suggest;
+el('query').oninput = resetLibrary;
+for (const id of ['kind','venue','section']) el(id).onchange = resetLibrary;
+library();
+</script></html>

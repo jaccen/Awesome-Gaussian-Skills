@@ -298,7 +298,7 @@ tailwind.config = {
   }
   .active-filter-x:hover { color: #3730a3; }
 
-  .method-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .method-grid { scroll-margin-top: 80px; display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -329,9 +329,10 @@ tailwind.config = {
   .mc-code { width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block; }
   mark.hl { background: rgba(245,158,11,.34); color: inherit; border-radius: 3px; padding: 0 1px; }
 
-  .load-more { display: flex; justify-content: center; padding: 28px 0 4px; }
-  .load-more[hidden] { display: none; }
-  #methodSentinel { height: 1px; }
+  .method-pager { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
+  .method-pager[hidden] { display: none; }
+  .method-pager select { border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: var(--surface); color: inherit; }
+  .method-pager button:disabled { opacity: .45; cursor: default; }
 
   .empty-state {
     display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -448,7 +449,7 @@ if ('IntersectionObserver' in window) {
     <div class="mb-10">
       <span class="eyebrow" data-i18n="methods.eyebrow">方法库</span>
       <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-slate-900" data-i18n="methods.title">方法探索器</h2>
-      <p class="mt-2 text-slate-600 text-sm" data-i18n="methods.sub">浏览 1085 个方法、横跨 26 个分类 — 搜索、筛选、排序，点击任意卡片查看详情。</p>
+      <p class="mt-2 text-slate-600 text-sm" data-i18n="methods.sub">浏览 1164 个方法、横跨 26 个分类 — 搜索、筛选、排序，点击任意卡片查看详情。</p>
     </div>
 
     <div class="explorer-toolbar">
@@ -497,10 +498,13 @@ if ('IntersectionObserver' in window) {
       <button type="button" id="emptyReset" class="btn-ghost" data-i18n="methods.reset">重置筛选</button>
     </div>
 
-    <div id="loadMoreWrap" class="load-more" hidden>
-      <button type="button" id="loadMoreBtn" class="btn-ghost" data-i18n="methods.loadMore">加载更多</button>
-    </div>
-    <div id="methodSentinel" aria-hidden="true"></div>
+    <nav id="methodPager" class="method-pager" data-i18n-aria="methods.pagination" aria-label="方法列表分页" hidden>
+      <button type="button" id="previousPage" class="btn-ghost" data-i18n="methods.previousPage">上一页</button>
+      <label for="pageSelect" data-i18n="methods.page">页码</label>
+      <select id="pageSelect"></select>
+      <span id="pageTotal"></span>
+      <button type="button" id="nextPage" class="btn-ghost" data-i18n="methods.nextPage">下一页</button>
+    </nav>
   </div>
 </section>
 <!-- ===== Skills ===== -->
@@ -1666,6 +1670,35 @@ const METHODS = [
   { name: "Self-Learned View-Dependent Color Fields", short: "Self-Learned View-Dependent Color Fields", cat: "Surface & Rendering", venue: "arXiv", year: 2026, desc: "Learns a continuous view-dependent neural color field for 3D Gaussian splats.", arxiv: "2611.03114", citations: null, paper_title: "3D Gaussian Splatting within Self-Learned Neural View-Dependent Color Fields", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
   { name: "GeoCritic", short: "GeoCritic", cat: "Robustness", venue: "arXiv", year: 2026, desc: "Combines rendered RGB and geometry cues to localize and classify perceptual artifacts in Gaussian scenes.", arxiv: "2611.02767", citations: null, paper_title: "GaussFlaw: Fine-Grained Perceptual Diagnosis for 3D Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
   { name: "Unified Loss-Aware Density Control", short: "Unified Loss-Aware Density Control", cat: "Optimization", venue: "arXiv", year: 2026, desc: "Uses estimated loss effects to guide Gaussian split, clone and opacity decisions.", arxiv: "2611.02044", citations: null, paper_title: "Unified Loss-Aware Density Control for 3D Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "MEMO", short: "MEMO", cat: "Dynamic & 4D", venue: "arXiv", year: 2026, desc: "Fits time-varying surface elements to synchronized views and extracts a mesh at each time.", arxiv: "2611.34939", citations: null, paper_title: "A Mesh for Every Moment", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "MERLoc", short: "MERLoc", cat: "Embodied AI & Robotics", venue: "arXiv", year: 2026, desc: "Builds a pose-indexed reference memory from a metric Gaussian scan for localization under scene changes.", arxiv: "2611.34932", citations: null, paper_title: "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "WorldExpand", short: "WorldExpand", cat: "World Models & Spatial Intelligence", venue: "arXiv", year: 2026, desc: "Selects complementary panorama viewpoints and uses Gaussian warps to guide joint panorama generation.", arxiv: "2611.34810", citations: null, paper_title: "WorldExpand: Building Coherent 3D Worlds via Sparse Joint Panoramic Expansion", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "RenderFM-Next", short: "RenderFM-Next", cat: "Cross-Domain", venue: "arXiv", year: 2026, desc: "Predicts Gaussians for CT and MR volumes with selective refinement and interactive clipping.", arxiv: "2611.34478", citations: null, paper_title: "Feed-Forward Adaptive Gaussian Splatting for Interactive Medical Volume Rendering", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "AnyCam4D", short: "AnyCam4D", cat: "Dynamic & 4D", venue: "arXiv", year: 2026, desc: "Trains a spatiotemporal Gaussian representation with ray-based rasterization for non-pinhole cameras.", arxiv: "2611.34223", citations: null, paper_title: "AnyCam4D: Ray-Based 4D Gaussian Rendering for Arbitrary Camera Models", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "OceanFix", short: "OceanFix", cat: "Sparse-View", venue: "arXiv", year: 2026, desc: "Repairs underwater views with reference-guided diffusion to refine sparse-view Gaussian reconstructions.", arxiv: "2611.34155", citations: null, paper_title: "OceanFix: Reference-Guided Diffusion for Sparse-View Underwater 3D Reconstruction", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "UPP-Gauss", short: "UPP-Gauss", cat: "Cross-Domain", venue: "arXiv", year: 2026, desc: "Models acoustic propagation in Gaussian primitives for B-mode ultrasound view synthesis.", arxiv: "2611.33920", citations: null, paper_title: "UPP-Gauss: Ultrasound Propagation Physics-informed Gaussian Splatting for B-mode Novel-View Synthesis", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "Tortho-Gaussian++", short: "Tortho-Gaussian++", cat: "Large-Scale", venue: "arXiv", year: 2026, desc: "Regularizes aerial Gaussian reconstructions and aligns orthophoto rendering with gravity.", arxiv: "2611.33905", citations: null, paper_title: "Tortho-Gaussian++: Suppressing Geometric Drift and Floaters for Robust Gravity-Aligned TDOM Generation in Large-Scale Aerial Scenes", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "SprintGS", short: "SprintGS", cat: "Acceleration", venue: "arXiv", year: 2026, desc: "Combines scheduled tile culling and pruning with fused loss evaluation during per-scene training.", arxiv: "2611.33796", citations: null, paper_title: "SprintGS: Eliminating Redundancy for Fast 3D Gaussian Splatting Training", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "FOCI", short: "FOCI", cat: "Embodied AI & Robotics", venue: "arXiv", year: 2026, desc: "Models both the robot and environment as splats for collision-aware trajectory optimization.", arxiv: "2611.33380", citations: null, paper_title: "FOCI: Trajectory Optimization on Gaussian Splats for Gaussian Robots", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "VersionGS", short: "VersionGS", cat: "Dynamic & 4D", venue: "arXiv", year: 2026, desc: "Reuses per-frame Gaussian states and selectively updates regions identified by motion or image errors.", arxiv: "2611.33374", citations: null, paper_title: "VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "AnyPrune", short: "AnyPrune", cat: "Compression & Streaming", venue: "arXiv", year: 2026, desc: "Applies a learned pruning module to Gaussians produced by feed-forward reconstruction.", arxiv: "2611.32735", citations: null, paper_title: "AnyPrune: Optimization-Free Pruning for Any Feedforward 3D Gaussian Splatting Pipeline", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "GOLD-SLAM", short: "GOLD-SLAM", cat: "SLAM", venue: "arXiv", year: 2026, desc: "Uses omnidirectional imagery and LiDAR depth to extend and prune a Gaussian map.", arxiv: "2611.32335", citations: null, paper_title: "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "ST-SfM", short: "ST-SfM", cat: "Dynamic & 4D", venue: "arXiv", year: 2026, desc: "Initializes dynamic splatting from static and time-stamped points triangulated from calibrated synchronized video.", arxiv: "2611.32231", citations: null, paper_title: "ST-SfM: Spatio-Temporal Structure-from-Motion for Initialising 4D Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "SplatTok", short: "SplatTok", cat: "Compression & Streaming", venue: "arXiv", year: 2026, desc: "Encodes a scene as latent tokens and decodes Gaussian primitives under rendering supervision.", arxiv: "2611.32202", citations: null, paper_title: "SplatTok: Data-Driven Compression of 3D Gaussian Splats with Scene-Level Tokens", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "InterGS+", short: "InterGS+", cat: "Compression & Streaming", venue: "arXiv", year: 2026, desc: "Codes dynamic Gaussian frames through geometry-conditioned prediction and residual coding.", arxiv: "2611.31482", citations: null, paper_title: "InterGS+: Inter-Frame Gaussian Splatting Compression with Geometry-Aware Transformer Prediction and Adaptive Residual Coding", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "Tornado4D", short: "Tornado4D", cat: "Dynamic & 4D", venue: "arXiv", year: 2026, desc: "Uses physical constraints in Gaussian reconstruction of laboratory smoke tornadoes from sparse one-sided video.", arxiv: "2611.31435", citations: null, paper_title: "Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "WildAnySplat", short: "WildAnySplat", cat: "Feed-Forward", venue: "SIGGRAPH", year: 2026, desc: "Trains a feed-forward reconstruction model with teacher supervision for appearance changes and transient occlusion.", arxiv: "2611.31023", citations: null, paper_title: "WildAnySplat: Feed-Forward 3D Gaussian Splatting in the Wild", aliases: [], venue_full: "SIGGRAPH Asia 2026 (conference papers; scheduled 2026-11-30)", code: "", metadata_status: "checked" },
+  { name: "GSDet", short: "GSDet", cat: "Cross-Domain", venue: "arXiv", year: 2026, desc: "Represents oriented detection candidates by Gaussians in a learned feature space.", arxiv: "2611.30602", citations: null, paper_title: "GSDet: Gaussian Splatting for Oriented Object Detection", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "NNS-GS", short: "NNS-GS", cat: "HDR & Relighting", venue: "arXiv", year: 2026, desc: "Models non-local subsurface scattering and geometry-guided reflection for relighting translucent objects.", arxiv: "2611.30351", citations: null, paper_title: "NNS-GS: Non-Local Neural Scattering for Relightable Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "LMnOP", short: "LMnOP", cat: "Compression & Streaming", venue: "arXiv", year: 2026, desc: "Scores Gaussian importance under simultaneous removal of other primitives for pruning.", arxiv: "2611.30102", citations: null, paper_title: "LMnOP: Pruning 3D Gaussian Splatting via Leave-Many-Out Importance", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "SpectralGS", short: "SpectralGS", cat: "Cross-Domain", venue: "arXiv", year: 2026, desc: "Combines a shared spectral Gaussian representation with spectral response projection for unsupervised spectral super-resolution.", arxiv: "2611.29388", citations: null, paper_title: "SpectralGS: Spectral Gaussian Splatting for Unsupervised Spectral Super-Resolution", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "REVEAL", short: "REVEAL", cat: "Surface & Rendering", venue: "arXiv", year: 2026, desc: "Combines reprojected source depth estimates and selects corrections for novel-view Gaussian depth.", arxiv: "2611.29236", citations: null, paper_title: "Complementary Geometry in Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "DecoFlat", short: "DecoFlat", cat: "Sparse-View", venue: "arXiv", year: 2026, desc: "Perturbs Gaussian parameters and corrects conflicting gradient components during sparse-view fitting.", arxiv: "2611.28802", citations: null, paper_title: "Not All Directions Are Flat: Decomposed-Gradient Flatness for Sparse-View 3D Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "ArgsWorld", short: "ArgsWorld", cat: "World Models & Spatial Intelligence", venue: "arXiv", year: 2026, desc: "Uses autoregressive diffusion to generate and extrapolate scenes with an explicit Gaussian output.", arxiv: "2611.28792", citations: null, paper_title: "ArgsWorld: Unifying 3DGS Scene Reconstruction, Generation and Extrapolation with Autoregressive Diffusion Transformer", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "SemGuard", short: "SemGuard", cat: "Security", venue: "arXiv", year: 2026, desc: "Suppresses scene-dependent semantic interference during watermark decoder pretraining.", arxiv: "2611.28636", citations: null, paper_title: "SemGuard: Semantics-Decoupled Watermarking for Gaussian Splatting", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "VeilGS", short: "VeilGS", cat: "HDR & Relighting", venue: "arXiv", year: 2026, desc: "Models spatially varying low-light degradation when fitting Gaussians for novel-view synthesis.", arxiv: "2611.27719", citations: null, paper_title: "VeilGS: Solving Darkness as a Veil of 2D Basis Maps over Retinex 3DGS", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "PennyGS", short: "PennyGS", cat: "Acceleration", venue: "arXiv", year: 2026, desc: "Optimizes the training pipeline for full-resolution Gaussian fitting on consumer GPUs.", arxiv: "2611.27525", citations: null, paper_title: "PennyGS: Full Resolution 3DGS Training in Minutes on Consumer GPUs", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
+  { name: "BladeR", short: "BladeR", cat: "Cross-Domain", venue: "arXiv", year: 2026, desc: "Combines shape-guided sparse reconstruction and tiled splatting for inspection imagery of turbine blades.", arxiv: "2611.27407", citations: null, paper_title: "BladeR: Scalable, Shape-Guided 3D Reconstruction of Wind Turbine Blades from UAV Imagery", aliases: [], venue_full: "arXiv 2026", code: "", metadata_status: "checked" },
 ];
 
 const METHOD_DETAILS = {
@@ -2270,12 +2303,12 @@ const TRENDS = [
    Method Explorer v2
    约束：678 条方法、弱机可用、键盘可达、状态可分享
    - 预建检索索引：启动时一次性小写化，输入时零重复计算
-   - 分块渲染：首屏 48 张 + 哨兵自动续载，避免 858 节点同步插入阻塞主线程
+   - 分页渲染：仅挂载当前页的卡片
    - 卡片全部走自定义 class：绕开 Tailwind 运行时对 678 个节点的类名重扫
    - 状态写入 URL：分类 / 搜索 / 排序可分享、刷新可还原
    - 全字段转义 + 命中高亮
    ========================================================================== */
-var PAGE_SIZE = 48;
+const PAGE_SIZE = 10;
 
 var activeCategory = 'All';
 var currentSort = 'default';
@@ -2289,7 +2322,7 @@ var SEARCH_INDEX = METHODS.map(function (m, i) {
 });
 
 var _result = [];      // 当前结果集（METHODS 下标）
-var _rendered = 0;     // 已插入 DOM 的条数
+var currentPage = 1;
 var _modalName = null; // 当前打开的详情
 var _lastFocus = null; // 打开详情前的焦点元素
 
@@ -2385,24 +2418,25 @@ function cardHtml(mi, q) {
     '</a>';
 }
 
-/* ---------- 渲染：分块插入 + 元信息 ---------- */
-function renderMethods(reset) {
-  if (reset === undefined) reset = true;
-  var grid = document.getElementById('methodGrid');
-  if (!grid) return;
-  if (reset) {
-    _result = computeResults();
-    _rendered = 0;
-    grid.innerHTML = '';
+/* ---------- 分页和结果统计 ---------- */
+function renderMethods(page = currentPage) {
+  _result = computeResults();
+  const pages = Math.ceil(_result.length / PAGE_SIZE);
+  currentPage = Math.max(1, Math.min(page, pages));
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const items = _result.slice(start, start + PAGE_SIZE);
+  const query = searchQuery.trim();
+  document.getElementById('methodGrid').innerHTML = items.map(index => cardHtml(index, query)).join('');
+
+  const select = document.getElementById('pageSelect');
+  if (select.options.length !== pages) {
+    select.replaceChildren(...Array.from({length: pages}, (_, i) => new Option(String(i + 1), String(i + 1))));
   }
-  var q = searchQuery.trim();
-  var slice = _result.slice(_rendered, _rendered + PAGE_SIZE);
-  if (slice.length) {
-    var buf = '';
-    for (var i = 0; i < slice.length; i++) buf += cardHtml(slice[i], q);
-    grid.insertAdjacentHTML('beforeend', buf);   // 一次性插入，避免 N 次重排
-    _rendered += slice.length;
-  }
+  select.value = String(currentPage);
+  document.getElementById('pageTotal').textContent = '/ ' + pages;
+  document.getElementById('methodPager').hidden = pages <= 1;
+  document.getElementById('previousPage').disabled = currentPage === 1;
+  document.getElementById('nextPage').disabled = currentPage >= pages;
   updateExplorerMeta();
 }
 
@@ -2410,20 +2444,14 @@ function updateExplorerMeta() {
   var total = _result.length;
   var zh = window.AGS_LANG === 'zh';
   var countEl = document.getElementById('methodCount');
-  if (countEl) {
-    if (total === 0) {
-      countEl.textContent = zh ? '没有匹配的方法' : 'No matching methods';
-    } else if (_rendered < total) {
-      countEl.textContent = zh
-        ? '匹配 ' + total + ' 个 · 已显示 ' + _rendered
-        : total + ' matched · showing ' + _rendered;
-    } else {
-      countEl.textContent = zh ? '共 ' + total + ' 个方法' : total + ' method' + (total === 1 ? '' : 's');
-    }
+  if (total) {
+    const start = (currentPage - 1) * PAGE_SIZE + 1;
+    const end = Math.min(currentPage * PAGE_SIZE, total);
+    countEl.textContent = zh ? '第 ' + start + '–' + end + ' 篇，共 ' + total + ' 篇'
+                             : 'Showing ' + start + '–' + end + ' of ' + total;
+  } else {
+    countEl.textContent = zh ? '没有匹配的方法' : 'No matching methods';
   }
-
-  var moreWrap = document.getElementById('loadMoreWrap');
-  if (moreWrap) moreWrap.hidden = _rendered >= total;
 
   var empty = document.getElementById('methodEmpty');
   if (empty) {
@@ -2678,7 +2706,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function applyQuery(v) {
     searchQuery = v || '';
     if (clearBtn) clearBtn.hidden = !searchQuery;
-    renderMethods();
+    renderMethods(1);
   }
   if (input) {
     clearBtn.hidden = !input.value;
@@ -2714,7 +2742,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!btn) return;
       activeCategory = btn.dataset.cat;
       renderTabs();
-      renderMethods();
+      renderMethods(1);
     });
   }
 
@@ -2723,23 +2751,18 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.addEventListener('click', () => {
       currentSort = btn.dataset.sort || 'default';
       syncSortButtons();
-      renderMethods();
+      renderMethods(1);
     });
   });
 
-  /* 5. 续载：按钮 + 哨兵自动加载，首屏只渲染 48 张 */
-  const moreBtn = document.getElementById('loadMoreBtn');
-  if (moreBtn) moreBtn.addEventListener('click', () => renderMethods(false));
-
-  const sentinel = document.getElementById('methodSentinel');
-  if (sentinel && 'IntersectionObserver' in window) {
-    const so = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting && _rendered < _result.length) renderMethods(false);
-      });
-    }, { rootMargin: '500px 0px' });
-    so.observe(sentinel);
+  /* 5. 翻页 */
+  function goToPage(page) {
+    renderMethods(page);
+    document.getElementById('methodGrid').scrollIntoView({ block: 'start' });
   }
+  document.getElementById('pageSelect').addEventListener('change', e => goToPage(Number(e.target.value)));
+  document.getElementById('previousPage').addEventListener('click', () => goToPage(currentPage - 1));
+  document.getElementById('nextPage').addEventListener('click', () => goToPage(currentPage + 1));
 
   /* 6. 一键重置（筛选条 / 空态都复用） */
   function resetExplorer() {
@@ -2750,7 +2773,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (clearBtn) clearBtn.hidden = true;
     syncSortButtons();
     renderTabs();
-    renderMethods();
+    renderMethods(1);
   }
   const clearFilter = document.getElementById('clearFilter');
   if (clearFilter) clearFilter.addEventListener('click', resetExplorer);

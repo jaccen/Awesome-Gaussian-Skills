@@ -2,47 +2,47 @@
 # 3DGS 细分领域 → 核心期刊能力（领域知识参考）
 
 > **用途**：写 3DGS 论文时，按子领域定位首选会议/期刊、判断近期活跃方向、给出选题切口与实验基线。本文件是 `cg-paper-writing` 的领域知识扩展，**不与写作模板/venue 格式冲突**，只回答"写什么、投哪、比什么"。
-> **数据口径**：`data/methods.json`(2026-11-15 快照，**1085 方法 / 978 条带 arXiv ID / 26 类**) + `reports/arxiv-daily/`(每日扫描) + `changelog/2026-10-13-v2/v3.md`(新增「本体与知识表示」「超级智能体」「AIGC 内容生成」三类) + `changelog/2026-10-19.md` + `changelog/2026-10-20.md`。
+> **数据口径**：`data/methods.json`(2026-11-28 快照，**1164 方法 / 1057 条带 arXiv ID / 26 类**) + `reports/arxiv-daily/`(每日扫描) + `changelog/2026-10-13-v2/v3.md`(新增「本体与知识表示」「超级智能体」「AIGC 内容生成」三类) + `changelog/2026-10-19.md` + `changelog/2026-10-20.md`。
 > 较本表上一版（v0.9.6，881 方法 / 23 类）的变化：总量 881→1066，类目 23→26，Dynamic/Feed-Forward/Cross-Domain/Compression 等类计数同步上调。所有论文 ID 均经 arXiv API / 扫描 / R9 协议核验。
 > **完整性标记**：`[精读]`=已读摘要可给具体增益；`[题录]`=仅题录，子领域与切口为推断，不写指标。
 
 ---
 
-## 1. 细分领域 → 核心期刊矩阵（26 类，2026-11-02 快照）
+## 1. 细分领域 → 核心期刊矩阵（26 类，2026-11-28 快照）
 
 分布来自 `methods.json` 全量；`arXiv(preprint)` 占比高属领域常态，投稿以非预印本 venue 为首选。"近期热度"= 2026-09-28→10-08 新论文落入该类的数量。
 
 | 细分领域 | 总量 | 首选会议 | 首选期刊(英文长文) | 推荐中文期刊 | 热度 |
 |----------|-----|----------|-------------------|-------------|:---:|
-| Dynamic & 4D | 97 | CVPR / NeurIPS | TOG / TVCG | JCAD、图学学报、VRIH | 🔥🔥🔥 |
-| Feed-Forward | 97 | CVPR / NeurIPS | TOG / 3DV | JCAD、CJIG | 🔥🔥🔥 |
-| Cross-Domain | 77 | CVPR / NeurIPS | TVCG / CGF | CJIG、计算机应用 | 🔥🔥🔥 |
-| Surface & Rendering | 70 | CVPR / ECCV | TOG / TVCG | JCAD、图学学报、VCIBA | 🔥🔥 |
-| Compression & Streaming | 63 | NeurIPS / ECCV | TVCG / TOG | JCAD、CJIG、JSKX | 🔥🔥🔥 |
-| Optimization | 54 | CVPR / SIGGRAPH | TOG / TPAMI | JCAD、CJC、JOS | 🔥🔥 |
-| SLAM | 53 | CVPR / ICRA | TRO / RA-L | 机器人、自动化学报 | 🔥🔥 |
-| Editing | 50 | CVPR / ECCV | TOG / TVCG | JCAD、VCIBA | 🔥🔥 |
-| Embodied AI & Robotics | 49 | CVPR / ICRA / CoRL | RA-L / TRO | 机器人、自动化学报 | 🔥🔥🔥 |
-| Language & Semantic | 49 | CVPR / ECCV | IJCV / TPAMI | CJIG、中文信息学报 | 🔥🔥 |
-| Human & Avatar | 46 | CVPR / SIGGRAPH | TOG / TVCG | JCAD、VRIH | 🔥🔥 |
-| Generation | 44 | NeurIPS / CVPR | TOG / SIGGRAPH | JCAD、CJIG | 🔥🔥 |
-| HDR & Relighting | 30 | CVPR / SIGGRAPH | TOG / TPAMI | JCAD、CJIG | 🔥🔥 |
-| Acceleration | 29 | CVPR* | TVCG / TOG | JAD、JSKX | 🔥🔥🔥 |
-| Autonomous Driving | 28 | CVPR | IJCV / RA-L | 机器人、CJIG、自动化学报 | 🔥🔥 |
-| Foundation | 26 | CVPR / NeurIPS | TOG / TPAMI | CJC、JOS | 🔥🔥 |
-| Sparse-View | 26 | NeurIPS / ECCV / CVPR | IJCV / TOG | JCAD、CJIG | 🔥🔥🔥 |
-| Robustness | 24 | CVPR / ECCV | IJCV / TPAMI | CJIG、计算机应用研究 | 🔥🔥 |
+| Dynamic & 4D | 107 | CVPR / NeurIPS | TOG / TVCG | JCAD、图学学报、VRIH | 🔥🔥🔥 |
+| Feed-Forward | 104 | CVPR / NeurIPS | TOG / 3DV | JCAD、CJIG | 🔥🔥🔥 |
+| Cross-Domain | 94 | CVPR / NeurIPS | TVCG / CGF | CJIG、计算机应用 | 🔥🔥🔥 |
+| Surface & Rendering | 81 | CVPR / ECCV | TOG / TVCG | JCAD、图学学报、VCIBA | 🔥🔥 |
+| Compression & Streaming | 72 | NeurIPS / ECCV | TVCG / TOG | JCAD、CJIG、JSKX | 🔥🔥🔥 |
+| Optimization | 55 | CVPR / SIGGRAPH | TOG / TPAMI | JCAD、CJC、JOS | 🔥🔥 |
+| SLAM | 59 | CVPR / ICRA | TRO / RA-L | 机器人、自动化学报 | 🔥🔥 |
+| Editing | 52 | CVPR / ECCV | TOG / TVCG | JCAD、VCIBA | 🔥🔥 |
+| Embodied AI & Robotics | 54 | CVPR / ICRA / CoRL | RA-L / TRO | 机器人、自动化学报 | 🔥🔥🔥 |
+| Language & Semantic | 53 | CVPR / ECCV | IJCV / TPAMI | CJIG、中文信息学报 | 🔥🔥 |
+| Human & Avatar | 49 | CVPR / SIGGRAPH | TOG / TVCG | JCAD、VRIH | 🔥🔥 |
+| Generation | 45 | NeurIPS / CVPR | TOG / SIGGRAPH | JCAD、CJIG | 🔥🔥 |
+| HDR & Relighting | 34 | CVPR / SIGGRAPH | TOG / TPAMI | JCAD、CJIG | 🔥🔥 |
+| Acceleration | 41 | CVPR* | TVCG / TOG | JAD、JSKX | 🔥🔥🔥 |
+| Autonomous Driving | 31 | CVPR | IJCV / RA-L | 机器人、CJIG、自动化学报 | 🔥🔥 |
+| Foundation | 27 | CVPR / NeurIPS | TOG / TPAMI | CJC、JOS | 🔥🔥 |
+| Sparse-View | 29 | NeurIPS / ECCV / CVPR | IJCV / TOG | JCAD、CJIG | 🔥🔥🔥 |
+| Robustness | 28 | CVPR / ECCV | IJCV / TPAMI | CJIG、计算机应用研究 | 🔥🔥 |
 | **AIGC Content Creation**（新增类） | 23 | CVPR / NeurIPS | TOG / TVCG | JCAD、CJIG | 🔥🔥🔥 |
-| Large-Scale | 22 | ECCV / NeurIPS | TOG / TVCG | CJIG、JCAD | 🔥🔥 |
+| Large-Scale | 24 | ECCV / NeurIPS | TOG / TVCG | CJIG、JCAD | 🔥🔥 |
 | **Super Agents & Agentic AI**（新增类） | 21 | NeurIPS / ICML / ACL | TPAMI / TMLR | CJC、自动化学报、中文信息学报 | 🔥🔥🔥 |
-| CAD & Reverse Engineering | 20 | CVPR / ICCV | TOG / TVCG | JCAD、图学学报 | 🔥🔥 |
-| World Models & Spatial Intelligence | 15 | ECCV / NeurIPS | TPAMI / SCIS | 自动化学报、SCIS | 🔥🔥 |
+| CAD & Reverse Engineering | 22 | CVPR / ICCV | TOG / TVCG | JCAD、图学学报 | 🔥🔥 |
+| World Models & Spatial Intelligence | 18 | ECCV / NeurIPS | TPAMI / SCIS | 自动化学报、SCIS | 🔥🔥 |
 | **Ontology & Knowledge Representation**（新增类） | 13 | NeurIPS / IJCAI / ACL | KBS / ESWA | CJC、中文信息学报 | 🔥🔥 |
-| Simulation | 12 | SIGGRAPH | TOG | JCAD、VRIH | 🔥 |
-| Security | 12 | NeurIPS / ICML | TPAMI / IJCV | CJC、CRAD、JOS | 🔥 |
+| Simulation | 14 | SIGGRAPH | TOG | JCAD、VRIH | 🔥 |
+| Security | 14 | NeurIPS / ICML | TPAMI / IJCV | CJC、CRAD、JOS | 🔥 |
 
-> 三个标注「新增类」的行（AIGC Content Creation 23 / Super Agents & Agentic AI 20 / Ontology & Knowledge Representation 13）为 2026-10-13 新设类目，其 venue 列为**类目性质推断**，非逐篇统计；写稿前请对该类具体方法单独核实 venue。
-> 本表总和 = 1085（与 `data/methods.json` 的 `count` 一致）；每次改库后须重算本表。
+> 三个标注「新增类」的行（AIGC Content Creation 23 / Super Agents & Agentic AI 21 / Ontology & Knowledge Representation 13）为 2026-10-13 新设类目，其 venue 列为**类目性质推断**，非逐篇统计；写稿前请对该类具体方法单独核实 venue。
+> 本表总和 = 1164（与 `data/methods.json` 的 `count` 一致）；每次改库后须重算本表。
 
 > `*`Acceleration 类 91% 仍为预印本，正式会议归宿未定型——投稿优先 CVPR 并同步 arXiv。
 > 中文期刊代号：CJC 计算机学报、JOS 软件学报、JCAD 计算机辅助设计与图形学学报、CJIG 中国图象图形学报、VCIBA 工医艺可视计算、VRIH 虚拟现实与智能硬件、TXB 图学学报、AAS 自动化学报、SCIS 中国科学:信息科学、CRAD 计算机研究与发展、JSKX 计算机科学、JCIS 中文信息学报。具体格式见本技能 `<venue>-format.md`。

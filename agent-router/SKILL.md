@@ -1,7 +1,7 @@
 ---
 name: awesome-gaussian-skills
 description: 'Umbrella router for the Awesome-Gaussian-Skills toolkit (github.com/jaccen/Awesome-Gaussian-Skills):
-  1011 indexed 3D Gaussian Splatting methods (904 with an arXiv ID) across 26 categories, 18 specialist sub-skills,
+  1164 indexed 3D Gaussian Splatting methods (1057 with an arXiv ID) across 26 categories, 18 specialist sub-skills,
   a role-based research expert team (科研专家团, evidence-led review), and a spatial-intelligence / world-model /
   embodied-AI knowledge base. Routes idea evaluation, contribution analysis, critical review, editing, publication
   integrity, venue checks, experiment design and result analysis to the right role on demand; also handles method
@@ -13,9 +13,9 @@ metadata:
     version: 1.1.0
     display_name: 高斯泼溅科研总路由
     display_name_en: Awesome Gaussian Skills Router
-    description_zh: Awesome-Gaussian-Skills 工具包总路由：1011 个已收录的 3D 高斯泼溅方法（904 条带 arXiv ID，26 个类别）、18 个专业子技能、科研专家团 v2.0（R1–R9 检查角色按需取用：选题评估、贡献分析、批判审稿、学术编辑、发表诚信、论证审查、venue 核查、实验设计、结果分析），以及空间智能/世界模型/具身智能知识库。适用于任何 3DGS/NeRF/空间智能/世界模型/具身智能/本体/超级智能体的科研与工程任务，负责判断意图并调度到正确的子技能、专家角色或知识库文件；支持方法检索、引用验证、基准与数据集查询。
-    description_en: 'Umbrella router for the Awesome-Gaussian-Skills toolkit: 1011 indexed 3D Gaussian Splatting
-      methods (904 with an arXiv ID) across 26 categories, 18 specialist sub-skills, a role-based research expert
+    description_zh: Awesome-Gaussian-Skills 工具包总路由：1164 个已收录的 3D 高斯泼溅方法（1057 条带 arXiv ID，26 个类别）、18 个专业子技能、科研专家团 v2.0（R1–R9 检查角色按需取用：选题评估、贡献分析、批判审稿、学术编辑、发表诚信、论证审查、venue 核查、实验设计、结果分析），以及空间智能/世界模型/具身智能知识库。适用于任何 3DGS/NeRF/空间智能/世界模型/具身智能/本体/超级智能体的科研与工程任务，负责判断意图并调度到正确的子技能、专家角色或知识库文件；支持方法检索、引用验证、基准与数据集查询。
+    description_en: 'Umbrella router for the Awesome-Gaussian-Skills toolkit: 1164 indexed 3D Gaussian Splatting
+      methods (1057 with an arXiv ID) across 26 categories, 18 specialist sub-skills, a role-based research expert
       team (R1-R9 checks applied on demand, evidence-led), and a spatial-intelligence / world-model / embodied-AI
       knowledge base. Routes any 3DGS / NeRF / spatial intelligence / world model / embodied AI / ontology /
       agentic-AI research or engineering task to the right sub-skill, expert role, or knowledge base file; supports
@@ -27,9 +27,9 @@ metadata:
 
 ## 概述
 
-本技能是 [Awesome-Gaussian-Skills](https://github.com/jaccen/Awesome-Gaussian-Skills) 工具包的总入口与调度器。当前基线（**2026-10-21 快照**，`data/methods.json` 的 `generated_at`）：
+本技能是 [Awesome-Gaussian-Skills](https://github.com/jaccen/Awesome-Gaussian-Skills) 工具包的总入口与调度器。当前基线（**2026-11-02 快照**，`data/methods.json` 的 `generated_at`）：
 
-- **方法知识库**：`data/methods.json` **1011 条方法**，其中 **904 条带 arXiv ID**，覆盖 **26 个类目**；每条含 arXiv ID、venue、年份、类目、核心创新点、代码链接
+- **方法知识库**：`data/methods.json` **1164 条方法**，其中 **1057 条带 arXiv ID**，覆盖 **26 个类目**；每条含 arXiv ID、venue、年份、类目、核心创新点、代码链接
 - **18 个子技能**：覆盖 3DGS 科研与工程全流程（读论文 → 方法对比 → 实验设计 → 代码审查 → 训练调试 → 可视化 → 论文写作 → 专利 → 本体 → 超级智能体 → MCP 渲染）
 - **科研专家团**（`research-expert-team` **v2.0.0**，2026-10-21 评审）：R1–R9 九类**检查角色按需取用**（不强制九阶段流水线，短问题不需要九阶段报告），以「证据台账」纪律约束每条关键论断——arXiv 标题匹配只验证元数据，不验证录用/性能/可复现；自带「本体与知识表示 / 超级智能体 / AIGC 内容生成」三个前沿方向的一手案例索引（`mp-*.md`，已改为 primary-source case index，不再声称"库内 N 个方法"）
 - **知识库快照**：本技能包内含 30 个参考文件（方法全库、九簇深度笔记、写作能力库、验证引用、世界模型、具身智能、期刊分区、基准与数据集等）
@@ -108,7 +108,7 @@ metadata:
 | `../references/_kb_H_Semantic_Cross_HDR.md` | 语义、跨域、HDR |
 | `../references/_kb_I_CAD_Large_Sim_Sec_World.md` | CAD、大规模、仿真、安全、世界模型 |
 
-九簇笔记的逐篇 ID 已逐一核验可达；`../references/paper-reading-knowledge-base.md`（198 KB）是它们的汇总深读版。
+九簇笔记保留为历史检索线索。用 `python scripts/paper_evidence.py lookup "<论文名或 arXiv ID>"` 查逐篇定位记录。技术比较、实验数字与创新判断走 `3dgs-paper-reader` 的原文证据流程。
 
 ### C. 写作 / 投稿 / 实验
 
@@ -154,7 +154,7 @@ metadata:
 
 知识库中标注 `[UNVERIFIED]` 或"venue 待核实"的条目，引用前必须完成验证，否则显式告知用户该条目未验证。
 
-**计数口径纪律**：对外报数量时必须写明快照日期与口径——`1011 方法 / 904 条带 arXiv ID / 26 类（2026-10-21 快照，data/methods.json 的 generated_at）`。历史曾虚报至 973（去重缺陷）与 800+（未审计），均以审计后口径为准。
+**计数口径纪律**：对外报数量时必须写明快照日期与口径——`1164 方法 / 1057 条带 arXiv ID / 26 类（2026-11-28 快照，data/methods.json 的 generated_at）`。历史曾虚报至 973（去重缺陷）与 800+（未审计），均以审计后口径为准。
 
 ## 知识库更新
 

@@ -1,0 +1,238 @@
+{
+  "arxiv_id": "2403.17888v2",
+  "identity": {
+    "title": "2D Gaussian Splatting for Geometrically Accurate Radiance Fields",
+    "authors": [
+      "Binbin Huang",
+      "Zehao Yu",
+      "Anpei Chen",
+      "Andreas Geiger",
+      "Shenghua Gao"
+    ],
+    "edition": "arXiv v2",
+    "source": "main",
+    "venue": "SIGGRAPH Conference Papers 2024",
+    "year": 2024
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2403.17888v2",
+      "version": "v2"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Photometric fitting with volumetric 3D splats can produce view-dependent surface intersection and inaccurate geometry despite good rendered appearance.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1; §3 Challenges in Surface Reconstruction"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Replace volumetric Gaussians with oriented planar disks and compute splat responses at perspective-correct ray-plane intersections.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4"
+            }
+          ]
+        },
+        {
+          "statement": "Apply depth distortion and normal consistency terms to constrain the spread and orientation of surfaces inferred by rendering.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Each oriented disk has a center and scaled tangent axes. Evaluate the Gaussian in the disk's coordinates at the ray intersection, with a screen-space low-pass fallback for degenerate projections.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1–4.2"
+            }
+          ]
+        },
+        {
+          "statement": "Fit from a sparse point cloud and posed RGB views. Combine the 3DGS photometric loss with depth distortion across contributing splats and consistency between splat normals and normals inferred from rendered depth.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5, Eq. 16; Appendices A–B"
+            }
+          ]
+        },
+        {
+          "statement": "For mesh output, fuse median-depth maps rendered at the training views with TSDF integration. Screened Poisson reconstruction is evaluated as an alternative using splat centers and normals.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.1 Mesh Extraction; §6.3 Mesh Extraction; Table 5"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "DTU geometry uses 15 scenes with images resized to 800×600. Tanks and Temples reports F1 and timing, while Mip-NeRF360 evaluates novel-view appearance. The mean F1 on the Tanks and Temples subset trails Neuralangelo despite improving over the 3DGS baseline.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.2; Tables 1–4"
+            }
+          ]
+        }
+      ],
+      "gap": "Structured results capture DTU ablation cells. Full per-scene and appearance tables are in the paper and Appendix D."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "At 15K iterations on DTU, removing normal consistency has a larger effect on mean reconstruction distance than removing depth distortion in the reported ablations. Median depth with TSDF yields a lower distance than expected-depth TSDF and screened Poisson.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§6.3; Table 5; Fig. 6"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Depth-fused meshes assume opaque surfaces and struggle with glass. Texture-driven densification can miss thin geometric detail, and the geometry regularizers can oversmooth appearance or surface detail.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§7 Limitations; Appendix D, Fig. 12"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "2DGS retains Gaussian rasterization and adaptive density control from 3DGS, but uses surface primitives and a different ray/splat intersection. SuGaR instead estimates surfaces from a surface-aligned 3D Gaussian representation.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2.4; §3; §4; §6.1"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "The paper reports custom CUDA kernels, a single RTX 3090 for experiments, normal and depth outputs, loss weights by scene type and Open3D TSDF parameters.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5 Final Loss; §6.1; Appendices A–B"
+            }
+          ]
+        }
+      ],
+      "gap": "No independent rerun was performed."
+    }
+  },
+  "results": [
+    {
+      "dataset": "DTU",
+      "protocol": "15K-iteration ablation, Average column over accuracy and completion",
+      "metric": "Chamfer distance",
+      "unit": "DTU distance units",
+      "method": "Full model, median-depth TSDF",
+      "value": 0.83,
+      "evidence": {
+        "source": "main",
+        "anchor": "§6.3; Table 5, row E"
+      }
+    },
+    {
+      "dataset": "DTU",
+      "protocol": "15K-iteration ablation, Average column over accuracy and completion",
+      "metric": "Chamfer distance",
+      "unit": "DTU distance units",
+      "method": "Without normal consistency",
+      "value": 1.24,
+      "evidence": {
+        "source": "main",
+        "anchor": "§6.3; Table 5, row A"
+      }
+    },
+    {
+      "dataset": "DTU",
+      "protocol": "15K-iteration ablation, Average column over accuracy and completion",
+      "metric": "Chamfer distance",
+      "unit": "DTU distance units",
+      "method": "Without depth distortion",
+      "value": 0.88,
+      "evidence": {
+        "source": "main",
+        "anchor": "§6.3; Table 5, row B"
+      }
+    },
+    {
+      "dataset": "DTU",
+      "protocol": "15K-iteration ablation, Average column over accuracy and completion",
+      "metric": "Chamfer distance",
+      "unit": "DTU distance units",
+      "method": "Expected-depth TSDF",
+      "value": 0.94,
+      "evidence": {
+        "source": "main",
+        "anchor": "§6.3; Table 5, row C"
+      }
+    },
+    {
+      "dataset": "DTU",
+      "protocol": "15K-iteration ablation, Average column over accuracy and completion",
+      "metric": "Chamfer distance",
+      "unit": "DTU distance units",
+      "method": "Screened Poisson",
+      "value": 1.07,
+      "evidence": {
+        "source": "main",
+        "anchor": "§6.3; Table 5, row D"
+      }
+    }
+  ]
+}

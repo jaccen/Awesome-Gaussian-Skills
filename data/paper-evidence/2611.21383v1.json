@@ -1,0 +1,171 @@
+{
+  "arxiv_id": "2611.21383v1",
+  "identity": {
+    "title": "The Mask Is Not the Object: Volumetric Supervision for 3D Gaussian Segmentation",
+    "authors": [
+      "Jeonghwan Cho",
+      "Minsu Kim",
+      "Junyoung Hong",
+      "Seon Joo Kim"
+    ],
+    "edition": "arXiv v1",
+    "source": "main",
+    "venue": null,
+    "year": 2026
+  },
+  "sources": {
+    "main": {
+      "kind": "html",
+      "uri": "https://arxiv.org/html/2611.21383v1",
+      "version": "v1"
+    }
+  },
+  "sections": {
+    "problem": {
+      "findings": [
+        {
+          "statement": "Accurate alpha-blended masks can leave foreground Gaussians unselected in 3D when they contribute little to supervised rendered pixels.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§1; §3.1"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "contributions": {
+      "findings": [
+        {
+          "statement": "Introduce depth-cluster supervision at the Gaussian level and evaluate selection completeness with object removal and a depth-change metric.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3.2–3.4; §4.2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "mechanism": {
+      "findings": [
+        {
+          "statement": "Associate pixel contributors with depth clusters, select the target cluster, aggregate supervision per Gaussian, and optimize a direct feature loss alongside a pixel-level push.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§3.2–3.4"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "evaluation": {
+      "findings": [
+        {
+          "statement": "Evaluate view-dependent rendered masks on LERF, point labels on ScanNet, and post-removal depth discrepancy on synthetic Removal-3D; the measures test different failure modes.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.1–4.2; Tables 1–3"
+            }
+          ]
+        }
+      ],
+      "gap": "Selected experiments transcribed. Other tables and code-level reproduction are outside this record."
+    },
+    "ablations": {
+      "findings": [
+        {
+          "statement": "Compare direct feature supervision, pixel-level push and aggregation alternatives. Reweighting rendering contributions alone does not reproduce all improvements.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4.3–4.4; Tables 4, 6"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "limitations": {
+      "findings": [
+        {
+          "statement": "Contacting objects at similar depths can be merged by clustering, and interiors with sparse support can leave residual Gaussians after removal.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§5; Appendix A"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "prior_work": {
+      "findings": [
+        {
+          "statement": "Distinguishes feature rendering from direct association and gives a comparison to reconstruction-time object correspondence.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§2; Appendix A.3"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    },
+    "reproducibility": {
+      "findings": [
+        {
+          "statement": "Details baseline integration, hyperparameters, benchmark generation and depth alignment.",
+          "basis": "authors",
+          "evidence": [
+            {
+              "source": "main",
+              "anchor": "§4; Appendix A.1–A.2"
+            }
+          ]
+        }
+      ],
+      "gap": null
+    }
+  },
+  "results": [
+    {
+      "dataset": "Removal-3D",
+      "protocol": "OpenGaussian baseline, matched synthetic removal protocol and mean across benchmark scenes",
+      "metric": "mRDE",
+      "unit": "paper-reported scale",
+      "method": "OpenGaussian",
+      "value": 39.31,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 3, mean"
+      }
+    },
+    {
+      "dataset": "Removal-3D",
+      "protocol": "OpenGaussian baseline, matched synthetic removal protocol and mean across benchmark scenes",
+      "metric": "mRDE",
+      "unit": "paper-reported scale",
+      "method": "OpenGaussian + VODA",
+      "value": 27.34,
+      "evidence": {
+        "source": "main",
+        "anchor": "Table 3, mean"
+      }
+    }
+  ]
+}

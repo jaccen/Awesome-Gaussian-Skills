@@ -10,13 +10,13 @@
 
 ## 规模口径
 
-- 目录含 **1135** 条记录和 **26** 类，其中 1028 条登记了 arXiv ID。
+- 目录含 **1164** 条记录和 **26** 类，其中 1057 条登记了 arXiv ID。
 - 表中条目可用于筛选候选。选定基线时逐篇核对任务和实验协议。
 
 
 ## 簇 A · 基础表示 / 表面渲染 / 优化 / 加速
 
-**涵盖分类**：Foundation、Optimization、Surface & Rendering、Acceleration　（本簇登记 arXiv ID **181** 条）
+**涵盖分类**：Foundation、Optimization、Surface & Rendering、Acceleration　（本簇登记 arXiv ID **184** 条）
 
 
 **常用数据集与指标**：Mip-NeRF360、Tanks and Temples、Deep Blending、Blender synthetic、ScanNet++；指标以 PSNR/SSIM/LPIPS 为主，并须同时报告 FPS、#Gaussians（显存）与训练时长——该簇 reviewer 最在意「质量与资源的权衡」，只报 PSNR 会被质疑。
@@ -44,12 +44,12 @@
 | GaussianImage | `2403.08551` | ECCV 2024 | 2D Gaussian image codec at 1000+ FPS |
 | GaussianPretrain | `2411.12452` | CVPR 2024 | Self-supervised pre-training for Gaussian initialization from multi-view features |
 
-*（本簇另有 167 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 170 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 B · 压缩与流式
 
-**涵盖分类**：Compression & Streaming　（本簇登记 arXiv ID **61** 条）
+**涵盖分类**：Compression & Streaming　（本簇登记 arXiv ID **65** 条）
 
 
 **常用数据集与指标**：沿用 Mip-NeRF360 / Tanks and Temples；核心指标是压缩倍率（×）、画质损失（ΔPSNR/ΔdB）、解码与流化时延、存储体积（MB）。审稿人期待看到 rate–distortion 曲线与端到端时延，只给单一压缩比往往被认为评测不充分。
@@ -72,17 +72,17 @@
 | HybridGS | `2505.01938` | ICML 2025 | Hybrid GS compression combining explicit pruning + implicit neural coding |
 | CAGS | `2605.09279` | SIGGRAPH 2026 | Volumetric video (VV) streaming enables real-time, immersive access to remote 3D environments, powering tel… |
 | CC-4DGS | `2609.02184` | IEEE TVCG 2026 | Computational deformation and point-cloud compression for storage-efficient dynamic 4DGS; CDF replaces hash… |
+| AnyPrune | `2611.32735` | arXiv 2026 | Applies a learned pruning module to Gaussians produced by feed-forward reconstruction. |
 | AtlasLC | `2607.26525` | arXiv 2026 | Source-free, training-free compression pipeline for object-centric 3DGS that operates directly on released … |
 | CP-GS | `2611.13784` | arXiv 2026 | Capacity-precision coupled Gaussian splatting for budget-aware 2D Gaussian image representation |
 | CRP-GS | `2609.23005` | arXiv 2026 | Rate-distortion optimized 3DGS compression using cross-representation priors for anchor-level entropy model… |
-| CVT-GS | `2609.08730` | arXiv 2026 | Learning to simplify 3DGS with centroidal Voronoi tessellation; reduces Gaussian primitive count |
 
-*（本簇另有 47 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 51 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 C · 动态与 4D
 
-**涵盖分类**：Dynamic & 4D　（本簇登记 arXiv ID **96** 条）
+**涵盖分类**：Dynamic & 4D　（本簇登记 arXiv ID **101** 条）
 
 
 **常用数据集与指标**：D-NeRF（合成）、HyperNeRF、NeRF-DS、NVIDIA DyNeRF、CMU-Panoptic；在 PSNR/SSIM/LPIPS 之外必须报告时序一致性与每帧优化/渲染耗时。
@@ -110,12 +110,12 @@
 | HiCoM | `2411.07541` | NeurIPS 2024 | Hierarchical coherent motion for streamable dynamic scene with 3DGS |
 | L4GM | `2406.10324` | NeurIPS 2024 | Large-scale feed-forward 4D Gaussian reconstruction from video |
 
-*（本簇另有 82 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 87 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 D · 前馈式 3DGS
 
-**涵盖分类**：Feed-Forward　（本簇登记 arXiv ID **94** 条）
+**涵盖分类**：Feed-Forward　（本簇登记 arXiv ID **95** 条）
 
 
 **常用数据集与指标**：RealEstate10K、ACID、DTU、Objaverse、ScanNet；关键指标是**跨数据集泛化**（未在评测域上训练）的 PSNR/SSIM/LPIPS，以及推理时延；因无 per-scene 优化，务必强调「零优化时间」这一卖点。
@@ -143,12 +143,12 @@
 | CUT3R | `2501.12387` | CVPR 2025 | Stateful recurrent model continuously updating a spatial state memory with each new frame; unified feed-for… |
 | DepthSplat | `2410.13862` | CVPR 2025 | Stereo-guided depth regularization for feed-forward 3DGS |
 
-*（本簇另有 80 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 81 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 E · 稀疏视角 / SLAM
 
-**涵盖分类**：Sparse-View、SLAM　（本簇登记 arXiv ID **76** 条）
+**涵盖分类**：Sparse-View、SLAM　（本簇登记 arXiv ID **79** 条）
 
 
 **常用数据集与指标**：DTU、Tanks and Temples、ScanNet/ScanNet++、Replica、TUM-RGBD、mip-NeRF360；SLAM 侧核心遥测是 ATE RMSE（轨迹误差），重建侧是 Chamfer distance 与 PSNR，并须报告跟踪 FPS 与显存峰值。
@@ -176,12 +176,12 @@
 | WildGS-SLAM | `2504.03886` | CVPR 2025 | Dynamic environment SLAM with uncertainty-aware mapping |
 | Flow4DGS-SLAM | `2604.22339` | CVPR 2026 | Optical flow-guided 4D Gaussian SLAM for dynamic scenes; category-agnostic motion mask; GMM temporal opacit… |
 
-*（本簇另有 62 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 65 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 F · 具身智能 / 自动驾驶
 
-**涵盖分类**：Embodied AI & Robotics、Autonomous Driving　（本簇登记 arXiv ID **72** 条）
+**涵盖分类**：Embodied AI & Robotics、Autonomous Driving　（本簇登记 arXiv ID **74** 条）
 
 
 **常用数据集与指标**：nuScenes、Waymo Open、KITTI-360、AI2-THOR / Habitat；指标随任务而异：BEV/占据分割用 IoU、mIoU，导航任务用成功率与 SPL，若含 NVS 则补 PSNR，并报告时延（自动驾驶侧硬约束）。
@@ -209,7 +209,7 @@
 | SA-ResGS | `2601.03024` | ECCV 2026 | Self-augmented residual 3DGS for next-best-view selection; SA-Points via triangulation for coverage estimat… |
 | SceneSmith | `2602.09153` | ICML 2026 Spotlight | Hierarchical agentic framework for simulation-ready indoor scene generation from natural language; designer… |
 
-*（本簇另有 58 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 60 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 G · 编辑 / 人体与化身 / 生成
@@ -247,7 +247,7 @@
 
 ## 簇 H · 语义 / 跨域 / HDR 重光照
 
-**涵盖分类**：Language & Semantic、Cross-Domain、HDR & Relighting　（本簇登记 arXiv ID **163** 条）
+**涵盖分类**：Language & Semantic、Cross-Domain、HDR & Relighting　（本簇登记 arXiv ID **170** 条）
 
 
 **常用数据集与指标**：ScanNet（语义）、nuScenes（LiDAR 跨域）、以及遥感/医学/显微等跨域数据；语义侧用 mIoU 与开放词汇检索指标，成像跨域用 PSNR/SSIM 与下游任务指标，HDR 侧关注 ΔE 色差、HDR-VDP 或多曝光 PSNR。
@@ -275,12 +275,12 @@
 | CapFrame | `2608.30342` | ECCV 2026 | Text-instructed viewpoint localization in 3D Gaussian scenes; geometric pseudo-labels bridge language queri… |
 | EmoTaG | `2603.21332` | CVPR 2026 | Few-shot emotion-aware talking head on Gaussian Splatting |
 
-*（本簇另有 149 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 156 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ## 簇 I · CAD / 大场景 / 仿真 / 安全 / 世界模型
 
-**涵盖分类**：CAD & Reverse Engineering、Large-Scale、Simulation、Security、World Models & Spatial Intelligence、Robustness　（本簇登记 arXiv ID **97** 条）
+**涵盖分类**：CAD & Reverse Engineering、Large-Scale、Simulation、Security、World Models & Spatial Intelligence、Robustness　（本簇登记 arXiv ID **101** 条）
 
 
 **常用数据集与指标**：ABC / ShapeNet（CAD 与逆向工程）、UrbanScene3D / MatrixCity（大场景）、GSO（仿真资产）；几何重建用 Chamfer / mesh IoU，大场景强调显存峰值与分块策略，水印/对抗类报攻击成功率与不可感知性（PSNR），世界模型类则开始出现场景图/规划类涌现指标。
@@ -308,7 +308,7 @@
 | BrepGaussian | `2602.21105` | CVPR 2026 | 3DGS + B-rep CAD reconstruction to parametric STEP models |
 | CADFS | `2605.01925` | CVPR 2026 | Large-scale CAD program dataset + LLM-assisted CAD understanding |
 
-*（本簇另有 83 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
+*（本簇另有 87 条候选，未在上述表格中列出。需要完整清单请直接查 `data/methods.json`，或用 `scripts/audit_manuscript_citations.py` 检索。）*
 
 
 ---
