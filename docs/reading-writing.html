@@ -5,22 +5,28 @@
 
 details {margin:1rem 0;padding:.7rem 1rem;border:1px solid #ccd7cf;border-radius:8px}
 summary {cursor:pointer;font-weight:600}
-#papers li {margin:.55rem 0}
+#papers li, #chinesePapers li {margin:.55rem 0}
 #libraryNav {display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 #libraryNav[hidden] {display:none}
 #libraryNav button:disabled {opacity:.45}
 .ipa {font:normal .95em/1.5 "Charis SIL","DejaVu Sans","Segoe UI",sans-serif;color:#36594c;white-space:nowrap;user-select:none}
 .source-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em}
 .controls select {max-width:100%}
+article strong:lang(zh-CN) {font-family:"Source Han Serif SC","SimSun",serif}
+article details {border:0;padding:0;margin:.35rem 0}
+article summary {color:#43655a;font-size:.9rem}
 </style><main><a href="methods.html">方法目录</a><h1>高斯泼溅 · 双语读写手册</h1>
 <details><summary id="paperSummary">期刊来源与收录口径</summary>
-<p>本次选自图形学、可视化与计算机视觉五种期刊，每篇贡献一条原句，其中 75 条取自摘要、25 条取自引言。期刊、年份与 DOI 据出版社登记的 Crossref 题录核对。句子取自期刊摘要或同题作者稿，出处标明版本类型及章节。检索核对日期为 2026-11-29。</p>
+<p>英文原句选自图形学、可视化与计算机视觉五种期刊，每篇贡献一条原句，其中 75 条取自摘要、25 条取自引言。期刊、年份与 DOI 据出版社登记的 Crossref 题录核对。句子取自期刊摘要或同题作者稿，出处标明版本类型及章节。检索核对日期为 2026-11-29。</p>
 <p>原有的会议论文与预印本继续作为补充语料。例句中的性能数字保留作者的原始表述，复用这些数字时请核对原文的实验条件。</p>
 <ol id="papers"></ol></details>
+<details><summary id="chineseSummary">中文论文来源</summary>
+<p>选取高斯泼溅、神经渲染、点云、三维重建及相关方向的中文期刊论文，每篇摘录一个完整句子。选句关注作者如何界定任务、解释设计、描述失效或报告比较。中文保留期刊原文，PDF 摘录合并排版换行。参考英译和写法点评由本手册编写。</p>
+<ol id="chinesePapers"></ol></details>
 <h2>阅读与写作</h2><label for="draft">粘贴英文即可查看逐处释义。难词后用 /…/ 标出美式 IPA，ˈ 表示主重音，ˌ 表示次重音。输入英文词首或句首，点选候选即可在光标处补全。</label>
 <textarea id="draft" placeholder="试试 novel view synthesis，或输入 At a matched"></textarea><div id="suggest" aria-label="补全候选"></div><div id="annotation" aria-live="polite"></div>
-<h2>术语与例句</h2><p>原句附出处和译文。模板由本项目编写，来源链接提供技术语境，方括号留给自己的实验条件与结果。可按期刊、出处或用途检索，例如“设计动机”“误差界”或“稀疏”。</p>
-<div class="controls"><input id="query" type="search" aria-label="中英文检索" placeholder="搜索英文、缩写、中文或写作用途"><select id="kind" aria-label="条目类型"><option>全部</option><option>术语</option><option>原句</option><option>模板</option></select><select id="venue" aria-label="按期刊筛选"><option value="">全部来源</option></select><select id="section" aria-label="按段落筛选"><option value="">全部段落</option><option>摘要</option><option>引言</option></select></div>
+<h2>术语与例句</h2><p>选择“中文原句”可读中文论文的摘要与引言，按写法检索，如“任务定义”“误差来源”或“质量与成本”。英文原句附中文译文。模板由本项目编写，来源链接提供技术语境，方括号留给自己的实验条件与结果。可按期刊、出处或用途检索，例如“设计动机”“误差界”或“稀疏”。</p>
+<div class="controls"><input id="query" type="search" aria-label="中英文检索" placeholder="搜索英文、缩写、中文或写作用途"><select id="kind" aria-label="条目类型"><option>全部</option><option>术语</option><option value="原句">英文原句</option><option>中文原句</option><option>模板</option></select><select id="venue" aria-label="按期刊筛选"><option value="">全部来源</option></select><select id="section" aria-label="按段落筛选"><option value="">全部段落</option><option>摘要</option><option>引言</option></select></div>
 <small id="count" aria-live="polite"></small><section id="library"></section>
 <nav id="libraryNav" aria-label="语料分页" hidden><button type="button" id="prev">上一页</button><label for="pageNum">页码</label><select id="pageNum"></select><button type="button" id="next">下一页</button></nav></main>
 <script id="corpus" type="application/json">
@@ -465,6 +471,406 @@ summary {cursor:pointer;font-weight:600}
   "doi:10.1145/3550454.3555483": [
    "Asynchronous Collaborative Autoscanning with Mode Switching for Multi-Robot Scene Reconstruction · TOG 2022 · 期刊摘要",
    "https://doi.org/10.1145/3550454.3555483"
+  ],
+  "doi:10.11834/jig.250257": [
+   "融合三维高斯泼溅几何增强与高效材质编码的快速物理逆渲染框架 · 刘铮 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250257/"
+  ],
+  "doi:10.11834/jig.250538": [
+   "边缘簇驱动的高斯泼溅稀疏视图重建细节增强 · 马栋林 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250538/"
+  ],
+  "doi:10.11834/jig.240589": [
+   "以神经辐射场和三维高斯泼溅为基础的文本指导三维编辑综述 · 卢丽华 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/82627193/lowqualitypdf/以神经辐射场和三维高斯泼溅为基础的文本指导三维编辑综述.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240505": [
+   "三维高斯泼溅框架下的室内场景多视图本征分解 · 吕恒烨 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/77789672/lowqualitypdf/三维高斯泼溅框架下的室内场景多视图本征分解.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240598": [
+   "面向低光增强的三维高斯泼溅模型 · 程龙昊 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/84439047/lowqualitypdf/面向低光增强的三维高斯泼溅模型.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230643": [
+   "室内稀疏全景图的神经辐射场重建 · 肖强 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/70668062/lowqualitypdf/室内稀疏全景图的神经辐射场重建.pdf#page=3"
+  ],
+  "doi:10.11834/jig.250469": [
+   "水下新视角合成研究综述与展望 · 袁捷禹 · 中国图象图形学报 2026 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/144741187/lowqualitypdf/水下新视角合成研究综述与展望.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230782": [
+   "多视图一致性约束的神经隐式表面重建 · 魏文洁 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230782/"
+  ],
+  "doi:10.11834/jig.240673": [
+   "融合局部空间信息的新视角合成方法 · 贾迪 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/84438950/lowqualitypdf/融合局部空间信息的新视角合成方法.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230715": [
+   "基于物理的可微渲染综述 · 邢健开 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/74857351/lowqualitypdf/基于物理的可微渲染综述.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240249": [
+   "高斯—维纳表示下的稠密焦栈图生成方法 · 王其腾 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240249/"
+  ],
+  "doi:10.11834/jig.240140": [
+   "利用本征属性分类的神经辐射场视角及语义一致性重建 · 曾志鸿 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240140/"
+  ],
+  "doi:10.11834/jig.240443": [
+   "SLAM新机遇—高斯溅射技术 · 谭臻 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240443/"
+  ],
+  "doi:10.11834/jig.240544": [
+   "Manhattan结构约束神经辐射场在城市遥感图像中的三维重建 · 黄洋 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240544/"
+  ],
+  "doi:10.11834/jig.221188": [
+   "带深度信息监督的神经辐射场虚拟视点画面合成 · 刘晓楠 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/61664284/lowqualitypdf/带深度信息监督的神经辐射场虚拟视点画面合成.pdf#page=3"
+  ],
+  "doi:10.11834/jig.250032": [
+   "深度—光源方向联合建模的图像重光照 · 李泓臻 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250032/"
+  ],
+  "doi:10.11834/jig.250296": [
+   "帧循环结构的实时神经超采样渲染 · 李琳 · 中国图象图形学报 2026 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/132130993/lowqualitypdf/帧循环结构的实时神经超采样渲染.pdf#page=3"
+  ],
+  "doi:10.11834/jig.250530": [
+   "低光照图像的双分支特征增强与校准网络 · 张奇 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250530/"
+  ],
+  "doi:10.11834/jig.250486": [
+   "光照引导反射分量估计的零监督弱光图像增强 · 包晓安 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250486/"
+  ],
+  "doi:10.11834/jig.240483": [
+   "轻量级实时渲染参数优化方法 · 古亦平 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/79107907/lowqualitypdf/轻量级实时渲染参数优化方法.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230254": [
+   "视觉显著性驱动的全景渲染图非局部降噪 · 韩鲁光 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/55162384/lowqualitypdf/视觉显著性驱动的全景渲染图非局部降噪.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230683": [
+   "数字人脸渲染与外观恢复方法综述 · 郝琮晖 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/67570582/lowqualitypdf/数字人脸渲染与外观恢复方法综述.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230708": [
+   "三维场景注视点渲染深度学习方法综述 · 李英群 · 中国图象图形学报 2024 · 引言 · PDF 第 2 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/74857413/lowqualitypdf/三维场景注视点渲染深度学习方法综述.pdf#page=2"
+  ],
+  "doi:10.11834/jig.230906": [
+   "面向点云几何压缩的隐式编码网络 · 陈佳慧 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230906/"
+  ],
+  "doi:10.11834/jig.250076": [
+   "双阶段双分支模型的三维点云去噪 · 权思文 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250076/"
+  ],
+  "doi:10.11834/jig.250111": [
+   "三维缺陷检测技术研究进展 · 王从容 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250111/"
+  ],
+  "doi:10.11834/jig.250112": [
+   "以运动为中心的孪生网络三维目标跟踪 · 杨宇翔 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250112/"
+  ],
+  "doi:10.11834/jig.250133": [
+   "利用条件扩散模型的多频相位解包裹与三维成像 · 李妍 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250133/"
+  ],
+  "doi:10.11834/jig.250314": [
+   "深度学习三维点云上采样算法综述 · 詹杰 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250314/"
+  ],
+  "doi:10.11834/jig.250355": [
+   "几何优化与交互式标注融合的绝缘子三维表面缺陷检测 · 李润桥 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250355/"
+  ],
+  "doi:10.11834/jig.250625": [
+   "三维点云编码通信进展 · 元辉 · 中国图象图形学报 2026 · 引言 · PDF 第 4 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/146832480/lowqualitypdf/三维点云编码通信进展.pdf#page=4"
+  ],
+  "doi:10.11834/jig.260125": [
+   "先验驱动的多视图聚类：从几何与语义空间到多模态大模型认知前瞻 · 薛旭倩 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.260125/"
+  ],
+  "doi:10.11834/jig.250262": [
+   "SMPL引导的残缺点云人体重建 · 周敏 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250262/"
+  ],
+  "doi:10.11834/jig.250413": [
+   "畸变特征解耦与伪多视角约束的透视图像穿衣人体三维重建 · 杨源旺 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250413/"
+  ],
+  "doi:10.11834/jig.240124": [
+   "面向深度学习的三维点云补全算法综述 · 胡伏原 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/82452649/lowqualitypdf/面向深度学习的三维点云补全算法综述.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230662": [
+   "触觉增强的图卷积点云超分网络 · 张驰 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230662/"
+  ],
+  "doi:10.11834/jig.240060": [
+   "融合多视图一致和互补信息的深度3D模型分类 · 吴晗 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240060/"
+  ],
+  "doi:10.11834/jig.240389": [
+   "深度学习领域单视图三维物体重建研究综述 · 刘草 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240389/"
+  ],
+  "doi:10.11834/jig.240380": [
+   "三维风格化人脸生成与结构化建模 · 胡佳平 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240380/"
+  ],
+  "doi:10.11834/jig.240397": [
+   "一致性约束引导的零样本三维模型分类网络 · 晏浩 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240397/"
+  ],
+  "doi:10.11834/jig.250057": [
+   "2024年度三维视觉前沿趋势与十大进展 · 刘烨斌 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/89301003/lowqualitypdf/2024年度三维视觉前沿趋势与十大进展.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240650": [
+   "三维点云场景语义分割研究进展 · 仇志江 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/79090419/lowqualitypdf/三维点云场景语义分割研究进展.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240636": [
+   "外部迭代分数模型点云去噪方法 · 管雨辰 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240636/"
+  ],
+  "doi:10.11834/jig.240593": [
+   "融合注意力机制与旋转不变特征的大规模点云地点识别 · 郝雯 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240593/"
+  ],
+  "doi:10.11834/jig.240614": [
+   "三维模型视觉显著性检测研究综述 · 丁晓颖 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240614/"
+  ],
+  "doi:10.11834/jig.240550": [
+   "三维点云的配准方法综述 · 万航 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/85427980/lowqualitypdf/三维点云的配准方法综述.pdf#page=3"
+  ],
+  "doi:10.11834/jig.240551": [
+   "基于帧间自适应预测的动态点云压缩 · 钱虞杰 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240551/"
+  ],
+  "doi:10.11834/jig.240762": [
+   "大模型驱动的多模态点云语义分割测试时自适应方法 · 刘雪帆 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240762/"
+  ],
+  "doi:10.11834/jig.250029": [
+   "旋转不变点云网络研究进展 · 王正宝 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250029/"
+  ],
+  "doi:10.11834/jig.240445": [
+   "基于增强注意力的点云语义实例联合分割 · 郝雯 · 中国图象图形学报 2025 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/141702735/lowqualitypdf/基于增强注意力的点云语义实例联合分割.pdf#page=3"
+  ],
+  "doi:10.11834/jig.250037": [
+   "Transformer注意力引导的三维模型最优视图选择与分类方法 · 陈松乐 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250037/"
+  ],
+  "doi:10.11834/jig.221003": [
+   "图像与点云多重信息感知关联的三维多目标跟踪 · 刘祥 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.221003/"
+  ],
+  "doi:10.11834/jig.220943": [
+   "大场景双视角点云特征融合语义分割方法 · 孙刘杰 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/47622205/lowqualitypdf/大场景双视角点云特征融合语义分割方法.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230106": [
+   "几何属性引导的三维语义实例重建 · 万骏辉 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230106/"
+  ],
+  "doi:10.11834/jig.230137": [
+   "结合空间结构卷积和注意力机制的三维点云分类网络 · 武斌 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/48929804/lowqualitypdf/结合空间结构卷积和注意力机制的三维点云分类网络.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230215": [
+   "结合坐标转换和时空信息注入的点云人体行为识别 · 尤凯军 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/55162428/lowqualitypdf/结合坐标转换和时空信息注入的点云人体行为识别.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230084": [
+   "基于多视图自适应3D骨架网络的工业装箱动作识别 · 张学琪 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230084/"
+  ],
+  "doi:10.11834/jig.230291": [
+   "融入变分自编码网络的文本生成三维运动人体 · 李健 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230291/"
+  ],
+  "doi:10.11834/jig.240029": [
+   "“三维视觉—语言”推理技术的前沿研究与最新趋势 · 雷印杰 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240029/"
+  ],
+  "doi:10.11834/jig.240030": [
+   "融合点云与图像的环境目标检测研究进展 · 贾明达 · 中国图象图形学报 2024 · 引言 · PDF 第 2 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/61781170/lowqualitypdf/融合点云与图像的环境目标检测研究进展.pdf#page=2"
+  ],
+  "doi:10.11834/jig.230430": [
+   "结合双边交叉增强与自注意力补偿的点云语义分割 · 朱仲杰 · 中国图象图形学报 2024 · 引言 · PDF 第 3 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/67496364/lowqualitypdf/结合双边交叉增强与自注意力补偿的点云语义分割.pdf#page=3"
+  ],
+  "doi:10.11834/jig.230568": [
+   "融合点云深度信息的3D目标检测与分类 · 周昊 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230568/"
+  ],
+  "doi:10.11834/jig.230712": [
+   "数字室内三维场景构建综述 · 岳亮 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230712/"
+  ],
+  "doi:10.11834/jig.230626": [
+   "多模态信息引导的三维数字人运动生成综述 · 赵宝全 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230626/"
+  ],
+  "doi:10.11834/jig.230646": [
+   "三维穿衣人体重建综述——从传统方法到高保真模型 · 陈鸿鹄 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230646/"
+  ],
+  "doi:10.11834/jig.230623": [
+   "单视角三维人体重建的着装特征学习 · 黄千芃 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230623/"
+  ],
+  "doi:10.11834/jig.230669": [
+   "基于邻域信息和注意力的无参考点云质量评估 · 陈晓雷 · 中国图象图形学报 2024 · 引言 · PDF 第 2 页",
+   "https://www.cjig.cn/rc-pub/front/front-article/download/74857519/lowqualitypdf/基于邻域信息和注意力的无参考点云质量评估.pdf#page=2"
+  ],
+  "doi:10.11834/jig.230502": [
+   "面向三维人体坐标及旋转角估计的注意力融合网络 · 薛峰 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230502/"
+  ],
+  "doi:10.11834/jig.230105": [
+   "点云多尺度编码的单阶段3D目标检测网络 · 韩俊博 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230105/"
+  ],
+  "doi:10.11834/jig.230871": [
+   "边缘特征增强与层次注意力融合的低重叠点云配准 · 杨军 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230871/"
+  ],
+  "doi:10.11834/jig.250290": [
+   "融合事件相机与3DGS的鲁棒场景去模糊重建 · 樊越 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250290/"
+  ],
+  "doi:10.11834/jig.250426": [
+   "求解参数曲面上测地线初值问题的几何方法 · 朱子建 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250426/"
+  ],
+  "doi:10.11834/jig.260103": [
+   "音频驱动的数字人技术进展 · 李卫斌 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.260103/"
+  ],
+  "doi:10.11834/jig.250451": [
+   "分层解耦引导的情感可控VQ-VAE 3D说话人脸生成方法 · 陈胜 · 中国图象图形学报 2026 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.250451/"
+  ],
+  "doi:10.11834/jig.230639": [
+   "数字人风格化、多模态驱动与交互进展 · 潘烨 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230639/"
+  ],
+  "doi:10.11834/jig.240001": [
+   "X线片椎骨语义边缘引导的2D/3D配准方法 · 沈傲 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240001/"
+  ],
+  "doi:10.11834/jig.240260": [
+   "面向单目深度估计的多层次感知条件随机场模型 · 贾迪 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240260/"
+  ],
+  "doi:10.11834/jig.240272": [
+   "融合特征增强与互补的手物姿态估计方法 · 顾思远 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240272/"
+  ],
+  "doi:10.11834/jig.240502": [
+   "融合局部与全局特征的单椎体2D/3D配准网络 · 杨小龙 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240502/"
+  ],
+  "doi:10.11834/jig.240615": [
+   "面向自下而上人体姿态估计的自适应真值热力图生成方法 · 江玲 · 中国图象图形学报 2025 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.240615/"
+  ],
+  "doi:10.11834/jig.230290": [
+   "面向虚拟视点绘制空洞填充的渐进式迭代网络 · 刘家希 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230290/"
+  ],
+  "doi:10.11834/jig.230575": [
+   "面向弱纹理目标立体匹配的Transformer网络 · 贾迪 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230575/"
+  ],
+  "doi:10.11834/jig.230543": [
+   "布料与刚体模型间的空间网格碰撞检测方法 · 靳雁霞 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230543/"
+  ],
+  "doi:10.11834/jig.230730": [
+   "基于深度学习的遮挡人体姿态估计进展综述 · 徐琳皓 · 中国图象图形学报 2024 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.230730/"
+  ],
+  "doi:10.16383/j.aas.c170556": [
+   "逐步求精的多视角点云配准方法 · 徐思雨 · 自动化学报 2019 · 期刊摘要",
+   "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c170556"
+  ],
+  "doi:10.16383/j.aas.c200080": [
+   "基于卦限卷积神经网络的3D点云分析 · 许翔 · 自动化学报 2021 · 期刊摘要",
+   "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c200080"
+  ],
+  "doi:10.16383/j.aas.c250365": [
+   "视觉SLAM运动分割技术综述 · 冯嘉琪 · 自动化学报 2026 · 期刊摘要",
+   "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c250365"
+  ],
+  "doi:10.3724/SP.J.1089.2023-00652": [
+   "基于逆向三维重建模型的嵌入域等几何分析方法 · 曹镇洋 · 计算机辅助设计与图形学学报 2025 · 期刊摘要",
+   "https://www.jcad.cn/cn/article/doi/10.3724/SP.J.1089.2023-00652"
+  ],
+  "doi:10.11834/jig.220047": [
+   "结合密集残差结构和多尺度剪枝的点云压缩网络 · 朱威 · 中国图象图形学报 2023 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.220047/"
+  ],
+  "doi:10.11834/jig.220376": [
+   "深度学习背景下的图像三维重建技术进展综述 · 杨航 · 中国图象图形学报 2023 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.220376/"
+  ],
+  "doi:10.11834/jig.220382": [
+   "结合语义信息与3D点云技术的未知环境地图构建方法 · 马淼 · 中国图象图形学报 2023 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.220382/"
+  ],
+  "doi:10.11834/jig.210556": [
+   "深度学习刚性点云配准前沿进展 · 秦红星 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210556/"
+  ],
+  "doi:10.11834/jig.210243": [
+   "三维点云配准方法研究进展 · 李建微 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210243/"
+  ],
+  "doi:10.11834/jig.200618": [
+   "深度学习单目深度估计研究进展 · 罗会兰 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.200618/"
+  ],
+  "doi:10.11834/jig.210705": [
+   "面向本征图像分解的高质量渲染数据集与非局部卷积网络 · 王玉洁 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210705/"
+  ],
+  "doi:10.11834/jig.210564": [
+   "高效鲁棒三维结构化重建 · 潘珊珊 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210564/"
+  ],
+  "doi:10.11834/jig.200677": [
+   "利用隐式解码器的三维模型簇协同分割 · 杨军 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.200677/"
+  ],
+  "doi:10.11834/jig.210592": [
+   "面向形状特征的多维度多层级点云分析 · 徐嘉利 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210592/"
+  ],
+  "doi:10.11834/jig.210836": [
+   "融合时序特征约束与联合优化的点云3维人体姿态序列估计 · 廖联军 · 中国图象图形学报 2022 · 期刊摘要",
+   "https://www.cjig.cn/zh/article/doi/10.11834/jig.210836/"
+  ],
+  "doi:10.16383/j.aas.2018.c180236": [
+   "深度学习在基于单幅图像的物体三维重建中的应用 · 陈加 · 自动化学报 2019 · 期刊摘要",
+   "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.2018.c180236"
   ]
  },
  "entries": [
@@ -2561,6 +2967,806 @@ summary {cursor:pointer;font-weight:600}
    "en": "We sample [observations] from [reference surfaces] and evaluate [reconstructions] against [reference quantity].",
    "zh": "我们从[参考表面]采样得到[观测]，并以[参考量]为基准评价[重建结果]。",
    "note": "说明参考面、采样噪声和对齐方式。"
+  },
+  {
+   "source": "doi:10.11834/jig.250257",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务定义",
+   "zh": "逆渲染旨在从二维多视图图像中同时恢复场景几何、材质及光照。",
+   "en": "Inverse rendering aims to recover scene geometry, materials, and lighting jointly from multiple 2D views.",
+   "note": "用一句话同时说明逆问题的观测输入和三个待估物理量。"
+  },
+  {
+   "source": "doi:10.11834/jig.250538",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 研究缺口",
+   "zh": "现有方法多依赖复杂外部先验弥补信息缺失，在场景边缘等细节区域重建质量不佳。",
+   "en": "Existing methods often rely on complex external priors to compensate for missing information and reconstruct fine details such as scene boundaries poorly.",
+   "note": "先交代稀疏视图方法如何补偿信息缺失，再点出失效最明显的位置。"
+  },
+  {
+   "source": "doi:10.11834/jig.240589",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 适用边界",
+   "zh": "然而，这种基于微调生成模型的方法，只能全局改变三维资产，不支持细粒度三维编辑。",
+   "en": "However, fine-tuning a generative model in this way changes the entire 3D asset and does not support fine-grained editing.",
+   "note": "用“全局改变”和“细粒度编辑”说明同一种微调策略的能力边界。"
+  },
+  {
+   "source": "doi:10.11834/jig.240505",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 建模假设",
+   "zh": "通常假设场景内光照的强度变化平缓，所以照明的大部分区域具有一定的平滑性。",
+   "en": "Illumination intensity is usually assumed to vary gradually within a scene, so illumination is relatively smooth over most regions.",
+   "note": "从光照强度的变化速度推导平滑性假设，为后文引入正则项铺垫。"
+  },
+  {
+   "source": "doi:10.11834/jig.240598",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 误差来源",
+   "zh": "此外，Aleth-NeRF额外引入的不发光粒子会影响场景真实的几何表达，导致在高频细节上出现模糊。",
+   "en": "In addition, the non-emitting particles introduced by Aleth-NeRF affect the fidelity of the scene geometry, blurring high-frequency details.",
+   "note": "把新增表示、受影响的几何量和可观察到的模糊连成一条因果解释。"
+  },
+  {
+   "source": "doi:10.11834/jig.230643",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 条件限定",
+   "zh": "这两种方法不依赖准确的深度信息，但在输入稀疏的场景下仍然存在监督较弱的问题。",
+   "en": "Neither method requires accurate depth, but supervision remains weak when the input is sparse.",
+   "note": "前文比较局部深度排序蒸馏与借助网格重建、图像微调的方案。先承认两种方法放宽了深度要求，再明确稀疏输入下仍缺少什么监督。"
+  },
+  {
+   "source": "doi:10.11834/jig.250469",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 假设失效",
+   "zh": "更为关键的是，这些退化破坏了多视角几何依赖的光度一致性假设。",
+   "en": "More importantly, these degradations violate the photometric consistency assumption on which multi-view geometry relies.",
+   "note": "把水下退化与多视角算法所依赖的具体假设联系起来。"
+  },
+  {
+   "source": "doi:10.11834/jig.230782",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 失效分析",
+   "zh": "但是，该方法难以捕获多视图特征，对结构复杂、自遮挡的物体的三维重建容易出现模型缺失、形状偏差等问题。",
+   "en": "However, the method struggles to capture multi-view features and can produce incomplete or distorted reconstructions of complex, self-occluding objects.",
+   "note": "从特征提取的局限落到自遮挡物体上可直接检查的两类重建误差。"
+  },
+  {
+   "source": "doi:10.11834/jig.240673",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 机制解释",
+   "zh": "该结构通过八叉树避免过度采样，能够减少贡献度不多的采样点，与NeRF相比能够实现实时渲染图像。",
+   "en": "The structure uses an octree to avoid oversampling and reduce the number of low-contribution samples, enabling real-time rendering compared with NeRF.",
+   "note": "这里的结构是 PlenOctrees。按空间结构、减少的无效计算、渲染速度这一顺序组织解释。"
+  },
+  {
+   "source": "doi:10.11834/jig.230715",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 综述分类",
+   "zh": "正向渲染如今可大致分为3种：基于光栅化的渲染、基于物理的渲染和近年来新兴的神经渲染。",
+   "en": "Forward rendering can now be broadly divided into rasterization-based rendering, physically based rendering, and the more recent neural rendering methods.",
+   "note": "先点明分类对象，再并列三条技术路线，方便逐类展开。"
+  },
+  {
+   "source": "doi:10.11834/jig.240249",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 观测限制",
+   "zh": "然而，受限于光学系统的物理属性和拍摄对象的动态变化，人们往往只能拍摄稀疏的焦栈图像。",
+   "en": "However, the physical properties of optical systems and changes in moving subjects often limit acquisition to sparse focal stacks.",
+   "note": "从成像系统和拍摄对象两方面解释为什么只能获得稀疏输入。"
+  },
+  {
+   "source": "doi:10.11834/jig.240140",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 结果陈述",
+   "zh": "在场景重上色、重光照、阴影与高光的编辑等任务中取得了视角间一致的逼真效果。",
+   "en": "The method produced realistic, view-consistent results in tasks including scene recoloring, relighting, and editing shadows and highlights.",
+   "note": "列出测试过的编辑任务，再用跨视角一致性概括共同的评价维度。"
+  },
+  {
+   "source": "doi:10.11834/jig.240443",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 部署限制",
+   "zh": "然而，这类方法在渲染速度上仍然面临挑战，限制了其实时应用的可能性。",
+   "en": "However, rendering speed remains a challenge for these methods, limiting their prospects for real-time use.",
+   "note": "这里讨论的是基于 NeRF 的 SLAM。把渲染速度直接对应到实时应用的要求。引用时需交代“这类方法”的指代。"
+  },
+  {
+   "source": "doi:10.11834/jig.240544",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 评价维度",
+   "zh": "与现有方法相比，在图像质量与高程重建误差等指标上均有明显提升。",
+   "en": "Compared with existing methods, the approach shows clear gains on measures including image quality and elevation reconstruction error.",
+   "note": "同时观察图像外观和高程误差，提醒读者二维质量与三维精度需要分别评估。"
+  },
+  {
+   "source": "doi:10.11834/jig.221188",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 计算代价",
+   "zh": "该技术的不足是很难对真实场景进行快速建模。",
+   "en": "A limitation of this technique is the difficulty of rapidly modeling real scenes.",
+   "note": "“该技术”指基于模型的虚拟视点绘制。区分“可以建模”和“可以快速建模”，引出耗时这一评测维度。"
+  },
+  {
+   "source": "doi:10.11834/jig.250032",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 失效现象",
+   "zh": "但端到端的重光照方法易产生错误的伪影。",
+   "en": "End-to-end relighting methods, however, are prone to producing artifacts.",
+   "note": "用可见的伪影指出端到端重光照的不足，便于引出后面的对比图。"
+  },
+  {
+   "source": "doi:10.11834/jig.250296",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 复杂度分析",
+   "zh": "现代实时渲染算法的复杂度通常与目标屏幕的像素点个数密切相关，如光线追踪算法。",
+   "en": "The complexity of modern real-time rendering algorithms, such as ray tracing, is generally closely related to the number of pixels on the target screen.",
+   "note": "用目标屏幕的像素数作为自变量说明渲染开销的来源。"
+  },
+  {
+   "source": "doi:10.11834/jig.250530",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 方法设计",
+   "zh": "该网络利用HVI空间的物理解耦特性，将亮度信息与色彩结构信息分离处理。",
+   "en": "The network exploits the physical decoupling in HVI space to process brightness and color structure separately.",
+   "note": "解释选择颜色空间的理由，再写出被分开处理的两个信号。"
+  },
+  {
+   "source": "doi:10.11834/jig.250486",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 提出方法",
+   "zh": "针对这些局限，提出一种基于光照引导反射分量估计的零监督弱光图像增强方法。",
+   "en": "To address these limitations, the authors propose a zero-reference low-light image enhancement method that uses illumination to guide reflectance estimation.",
+   "note": "由前文局限过渡到方案，同时写清监督条件和引导信号。"
+  },
+  {
+   "source": "doi:10.11834/jig.240483",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 失效现象",
+   "zh": "但该模型准确度不高，甚至会出现预测的配置参数超出功耗预算的情况。",
+   "en": "However, the model has limited accuracy and can even predict configurations that exceed the power budget.",
+   "note": "“该模型”指前文介绍的功耗感知渲染预测模型。将预测精度不足具体化为超出功耗预算的配置，指出部署后果。"
+  },
+  {
+   "source": "doi:10.11834/jig.230254",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 机制解释",
+   "zh": "该算法通过追踪光线在场景中的路径来模拟光线与物体的相互作用，从而计算出最终的图像。",
+   "en": "The algorithm traces light paths through the scene to simulate light–object interactions and thereby compute the final image.",
+   "note": "这里介绍的是蒙特卡洛路径追踪。顺着光线路径、光与物体相互作用、生成图像的顺序解释算法。"
+  },
+  {
+   "source": "doi:10.11834/jig.230683",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 综述分类",
+   "zh": "在人脸的正向真实感渲染方面，根据渲染流程的实现方式，分为基于扩散近似的方法和基于蒙特卡洛法的方法。",
+   "en": "For photorealistic forward rendering of faces, approaches are classified by their rendering pipeline into diffusion-approximation and Monte Carlo methods.",
+   "note": "先限定为正向人脸渲染，再交代分类依据及两种方法。"
+  },
+  {
+   "source": "doi:10.11834/jig.230708",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 问题界定",
+   "zh": "显然，要在高分辨率和低延迟的环境下实现实时逼真渲染是一个充满挑战的目标。",
+   "en": "Achieving realistic real-time rendering at high resolution and low latency is clearly a challenging goal.",
+   "note": "同时给出分辨率和延迟两项要求，明确“实时逼真”成立的条件。"
+  },
+  {
+   "source": "doi:10.11834/jig.230906",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 表示选择",
+   "zh": "现有点云几何压缩算法通常将点云转换为八叉树或带潜在特征的稀疏点，从而提高数据结构的存储效率。",
+   "en": "Existing point-cloud geometry codecs typically convert a point cloud into an octree or sparse points with latent features to improve storage efficiency.",
+   "note": "展示点云的两种编码表示，并交代它们共同服务的存储目标。"
+  },
+  {
+   "source": "doi:10.11834/jig.250076",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 流程收束",
+   "zh": "最终，加权融合两阶段解码位移，指导点云去噪。",
+   "en": "Finally, the displacements decoded in the two stages are combined by weighted fusion to guide point-cloud denoising.",
+   "note": "在方法概述末尾说明两个阶段的输出如何汇合，并指出融合结果的用途。"
+  },
+  {
+   "source": "doi:10.11834/jig.250111",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 适用边界",
+   "zh": "传统二维缺陷检测算法在处理复杂表面结构和形状时存在局限性，难以满足高精度、高鲁棒性的检测需求。",
+   "en": "Traditional 2D defect detectors have limitations when handling complex surface structures and shapes and struggle to meet stringent accuracy and robustness requirements.",
+   "note": "把二维检测的局限限定在复杂表面与形状上，并写出受影响的性能要求。"
+  },
+  {
+   "source": "doi:10.11834/jig.250112",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 计算代价",
+   "zh": "然而，该方法为多阶段操作，需额外进行预分割与边界框优化。",
+   "en": "However, this multi-stage method requires additional pre-segmentation and bounding-box optimization.",
+   "note": "“该方法”指前文介绍的以运动为中心的跟踪方案。说明“多阶段”具体多了哪些操作，让流程开销可以逐项比较。"
+  },
+  {
+   "source": "doi:10.11834/jig.250133",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 信息缺口",
+   "zh": "此外，现有方法多依赖单频包裹相位，难以兼顾全局结构与局部细节。",
+   "en": "Moreover, existing methods mostly rely on single-frequency wrapped phase and struggle to preserve both global structure and local detail.",
+   "note": "由单频观测的依赖引出全局结构与局部细节难以兼顾的问题。"
+  },
+  {
+   "source": "doi:10.11834/jig.250314",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务定义",
+   "zh": "点云上采样技术旨在通过智能算法将低分辨率点云数据重建为高密度、均匀分布的三维点云，以恢复物体表面的精细几何结构。",
+   "en": "Point-cloud upsampling aims to reconstruct dense, uniformly distributed 3D points from low-resolution data to recover fine surface geometry.",
+   "note": "把点云上采样定义为从低分辨率输入到稠密均匀输出的变换，并交代几何目的。"
+  },
+  {
+   "source": "doi:10.11834/jig.250355",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 方法概述",
+   "zh": "提出一种基于旋转对称先验的三维缺陷检测方法。",
+   "en": "A 3D defect detection method based on a prior of rotational symmetry is proposed.",
+   "note": "让读者一眼看到几何先验及其服务的检测任务。"
+  },
+  {
+   "source": "doi:10.11834/jig.250625",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 研究动机",
+   "zh": "然而随着时代的发展，高精度三维点云数据的大规模涌现，Draco和PCL的压缩编码效率已难以满足应用需求。",
+   "en": "As high-precision 3D point clouds have become widely available at scale, the coding efficiency of Draco and PCL can no longer meet application needs.",
+   "note": "从采集规模的变化说明已有编码器为什么开始成为瓶颈，并点名比较对象。"
+  },
+  {
+   "source": "doi:10.11834/jig.260125",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 综述定位",
+   "zh": "现有综述多局限于底层算法网络结构的横向归纳，难以揭示该领域在不同技术时代的内在发展逻辑。",
+   "en": "Existing reviews mainly compare low-level network architectures and struggle to explain how the field has evolved across technological eras.",
+   "note": "指出既有综述按什么方式整理材料，解释这种组织方式遗漏的问题。"
+  },
+  {
+   "source": "doi:10.11834/jig.250262",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 误差来源",
+   "zh": "点云非结构化特性使模型难以准确建模几何结构和拓扑关系，导致失真、模糊或偏差。",
+   "en": "The unstructured nature of point clouds makes geometry and topology difficult to model accurately, resulting in distortion, blurring, or bias.",
+   "note": "把无结构输入、难以恢复的几何关系和最终失真联系起来。"
+  },
+  {
+   "source": "doi:10.11834/jig.250413",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务界定",
+   "zh": "单幅透视畸变图像的穿衣人体重建在虚拟试衣、数字人制作等应用中具有重要意义。",
+   "en": "Reconstructing a clothed person from a single image with perspective distortion matters for applications such as virtual try-on and digital human production.",
+   "note": "用单幅输入、透视畸变和穿衣人体三个限制把任务范围写窄。"
+  },
+  {
+   "source": "doi:10.11834/jig.240124",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 任务定义",
+   "zh": "点云补全算法旨在对局部残缺点云数据使用算法模型来预测三维物体或场景的完整形状，进行高质量重建。",
+   "en": "Point-cloud completion aims to predict the complete shape of a 3D object or scene from partially missing point-cloud data for high-quality reconstruction.",
+   "note": "分别说明输入缺失在哪里、预测对象是什么，以及补全的目标。"
+  },
+  {
+   "source": "doi:10.11834/jig.230662",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 信息缺口",
+   "zh": "但是由于原始稀疏点云缺失细节信息，对单一低分辨率点云进行上采样得到的结果往往较差。",
+   "en": "However, because the sparse input lacks detail, upsampling a single low-resolution point cloud often yields poor results.",
+   "note": "将单次上采样的质量问题追溯到原始点云中已经缺失的细节。"
+  },
+  {
+   "source": "doi:10.11834/jig.240060",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 研究缺口",
+   "zh": "然而，这些方法只考虑了多视图之间的一致信息，而忽视了视图与视图之间存在的差异信息。",
+   "en": "However, these methods consider only information shared across views and overlook the differences between them.",
+   "note": "把视图之间的一致信息与差异信息并置，让后续设计的目标更明确。"
+  },
+  {
+   "source": "doi:10.11834/jig.240389",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 前提条件",
+   "zh": "传统单视图三维物体重建方法需要结合几何模板和几何假设以完成特定场景对象的三维重建任务。",
+   "en": "Traditional single-view methods require geometric templates and assumptions to reconstruct objects in specific scenes.",
+   "note": "指出传统单视图重建用哪些外部条件，说明适用场景受到什么限制。"
+  },
+  {
+   "source": "doi:10.11834/jig.240380",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 表示选择",
+   "zh": "此外，显式构建的结构化人脸模型能够更为便捷地用于三维人脸相关下游任务。",
+   "en": "Explicitly constructing a structured face model also makes it easier to use in downstream 3D face tasks.",
+   "note": "介绍显式结构时补上它对下游人脸任务的意义。"
+  },
+  {
+   "source": "doi:10.11834/jig.240397",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 数据限制",
+   "zh": "零样本三维模型分类任务自提出起，始终面临大规模数据集与高质量语义信息的短缺问题。",
+   "en": "Zero-shot 3D model classification has long faced a shortage of large datasets and high-quality semantic information.",
+   "note": "将零样本分类面临的资源短缺分成数据规模和语义质量两项。"
+  },
+  {
+   "source": "doi:10.11834/jig.250057",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 数据需求",
+   "zh": "具身智能的发展高度依赖高质量的3D虚拟仿真数据和人体3D运动数据的捕捉与生成。",
+   "en": "Progress in embodied intelligence relies heavily on high-quality 3D simulation data and on capturing and generating 3D human motion.",
+   "note": "把具身智能所需数据分成虚拟环境与人体运动两类，便于进一步讨论来源。"
+  },
+  {
+   "source": "doi:10.11834/jig.240650",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 任务衔接",
+   "zh": "通过有效的分割，可以显著提升数据处理的效率和精度，为高级应用提供更加结构化的信息输入。",
+   "en": "Effective segmentation can substantially improve processing efficiency and accuracy while providing more structured inputs for higher-level applications.",
+   "note": "说明分割输出以何种形式服务于更高层的任务。"
+  },
+  {
+   "source": "doi:10.11834/jig.240636",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 噪声来源",
+   "zh": "由于传感器质量和环境因素的影响，点云数据可能受到噪声的干扰。",
+   "en": "Point clouds may be corrupted by noise due to sensor quality and environmental factors.",
+   "note": "区分传感器和环境两类噪声来源，用“可能”限定判断。"
+  },
+  {
+   "source": "doi:10.11834/jig.240593",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 研究缺口",
+   "zh": "现有的针对大规模点云的地点识别方法往往忽略了真实驾驶中存在的旋转问题。",
+   "en": "Existing large-scale point-cloud place-recognition methods often overlook rotations encountered in real driving.",
+   "note": "用真实驾驶中会出现的旋转，指出地点识别实验需要覆盖的变化。"
+  },
+  {
+   "source": "doi:10.11834/jig.240614",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 应用范围",
+   "zh": "此外，本文详细介绍视觉显著性检测结果在三维模型缩放、简化、降噪以及质量评价等相关领域的应用。",
+   "en": "The paper also details applications of visual saliency detection to 3D model resizing, simplification, denoising, and quality assessment.",
+   "note": "列出显著性结果可直接用于哪些三维模型处理操作。"
+  },
+  {
+   "source": "doi:10.11834/jig.240550",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 质量与成本",
+   "zh": "基于深度学习的点云配准方法在精度和鲁棒性上有很大优势，但是往往需要大量数据支持且时间消耗更大。",
+   "en": "Deep-learning methods for point-cloud registration offer major advantages in accuracy and robustness but often require large datasets and more time.",
+   "note": "将精度与鲁棒性的收益，同数据需求和时间开销放在一句话中比较。"
+  },
+  {
+   "source": "doi:10.11834/jig.240551",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 问题界定",
+   "zh": "动态点云由于其在三维空间的复杂空间相关性和时间相关性，在动态压缩上面临着巨大挑战。",
+   "en": "Dynamic point-cloud compression is challenging because of the complex spatial and temporal correlations in 3D data.",
+   "note": "把动态压缩的困难分解为空间相关性和时间相关性。"
+  },
+  {
+   "source": "doi:10.11834/jig.240762",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 适应限制",
+   "zh": "然而，传统方法往往难以精确处理点云的空间连续性与局部结构约束，适应效果有限。",
+   "en": "However, traditional methods often struggle to handle spatial continuity and local structure constraints in point clouds precisely, limiting adaptation.",
+   "note": "点明测试时适应受阻的两项几何约束，避免只笼统描述域差异。"
+  },
+  {
+   "source": "doi:10.11834/jig.250029",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 问题聚焦",
+   "zh": "然而三维点云通常表现出复杂的变换对称性，其中旋转是一个具有挑战性且必要的主题。",
+   "en": "Three-dimensional point clouds often exhibit complex transformation symmetries, among which rotation is both challenging and necessary to address.",
+   "note": "先给出一般性的变换对称性，再把讨论收窄到旋转。"
+  },
+  {
+   "source": "doi:10.11834/jig.240445",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 任务分类",
+   "zh": "点云分割可以分为语义分割、实例分割和语义实例联合分割3种类型。",
+   "en": "Point-cloud segmentation comprises three tasks: semantic segmentation, instance segmentation, and joint semantic and instance segmentation.",
+   "note": "按输出是否区分语义类别和具体实例划定三类任务。"
+  },
+  {
+   "source": "doi:10.11834/jig.250037",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 设计动机",
+   "zh": "显然由于冗余和无效视图的存在，每个视图对于分类目标的作用并不相同。",
+   "en": "Because some views are redundant or uninformative, their contributions to classification differ.",
+   "note": "由冗余和无效视图推导不同视图应有不同贡献，为加权选择铺垫。"
+  },
+  {
+   "source": "doi:10.11834/jig.221003",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 实验设计",
+   "zh": "在KITTI和NuScenes两个基准数据集上进行评估并与较先进跟踪方法进行对比。",
+   "en": "Evaluation is conducted on KITTI and NuScenes, with comparisons against advanced tracking methods.",
+   "note": "用一句话交代两个跟踪基准及外部比较对象。"
+  },
+  {
+   "source": "doi:10.11834/jig.220943",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 规模效应",
+   "zh": "但同时，由于数据量大、点云数据情况复杂等原因，大场景点云语义分割任务也更加困难。",
+   "en": "Large-scale point-cloud semantic segmentation is also more difficult because of the volume and complexity of the data.",
+   "note": "说明从小物体扩大到大场景时，数据量和点云复杂程度如何改变任务难度。"
+  },
+  {
+   "source": "doi:10.11834/jig.230106",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 量化比较",
+   "zh": "与性能排名第2的RfD-Net相比，本算法的实例重建指标提升了8%。",
+   "en": "Compared with the second-ranked RfD-Net, the algorithm improves the instance reconstruction metric by 8%.",
+   "note": "给出比较对象、指标类别和改变量；迁移写法时还应补明指标定义。"
+  },
+  {
+   "source": "doi:10.11834/jig.230137",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 信息损失",
+   "zh": "但该网络仅在特征空间中学习局部特征，会不可避免地造成原始坐标信息的丢失。",
+   "en": "However, the network learns local features only in feature space, inevitably losing information from the original coordinates.",
+   "note": "此处讨论的是 DGCNN。写出计算发生在哪个空间，再说明这种选择可能丢掉的原始信息。"
+  },
+  {
+   "source": "doi:10.11834/jig.230215",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 表示分类",
+   "zh": "点云学习可分为基于多视图的、基于体积的和基于点的方法。",
+   "en": "Point-cloud learning methods can be grouped into multi-view, volumetric, and point-based approaches.",
+   "note": "沿输入表示这条线将点云学习分成三条路线。"
+  },
+  {
+   "source": "doi:10.11834/jig.230084",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 场景限制",
+   "zh": "但在复杂的生产车间内，动作识别技术会受到环境遮挡、视角变化以及相似动作识别等干扰。",
+   "en": "In complex workshops, action recognition is hampered by occlusion, viewpoint changes, and the difficulty of distinguishing similar actions.",
+   "note": "把车间环境中的识别困难细化为遮挡、视角变化和动作相似三项。"
+  },
+  {
+   "source": "doi:10.11834/jig.230291",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 输入输出",
+   "zh": "该方法可根据文本描述生成相应体型和动作的三维人体模型。",
+   "en": "The method generates a 3D human model with body shape and motion corresponding to the text description.",
+   "note": "用一句话写清文本能控制三维人体的哪两项属性。"
+  },
+  {
+   "source": "doi:10.11834/jig.240029",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 使用门槛",
+   "zh": "非专业用户难以向计算机传达自己的意图，从而限制了该技术的普及与推广。",
+   "en": "Nonexpert users find it difficult to convey their intentions to the computer, limiting adoption of the technology.",
+   "note": "从非专业用户表达意图的困难，解释三维交互技术的推广障碍。"
+  },
+  {
+   "source": "doi:10.11834/jig.240030",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 流程概括",
+   "zh": "传统的目标检测方法通常涉及针对图像进行特征提取、目标分类和位置回归等步骤。",
+   "en": "Traditional object detection typically involves image feature extraction, object classification, and position regression.",
+   "note": "把传统检测流程拆成三个可分别比较或替换的步骤。"
+  },
+  {
+   "source": "doi:10.11834/jig.230430",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 综述分类",
+   "zh": "根据点云预处理方式不同，早期点云语义分割主要分为基于投影和基于体素化两类方法。",
+   "en": "By preprocessing strategy, early point-cloud semantic segmentation methods fall mainly into projection-based and voxelization-based approaches.",
+   "note": "明确以预处理方式为依据，并把结论范围限定到早期方法。"
+  },
+  {
+   "source": "doi:10.11834/jig.230568",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 流程设计",
+   "zh": "由于点云的非结构化特性，通常将点云进行体素化处理，然后基于体素特征完成3D目标检测任务。",
+   "en": "Because point clouds are unstructured, they are typically voxelized before their voxel features are used for 3D object detection.",
+   "note": "由点云无结构这一输入特性引出体素化，再交代体素特征如何使用。"
+  },
+  {
+   "source": "doi:10.11834/jig.230712",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 相关工作",
+   "zh": "已有一些工作尝试让计算机自动构建场景或是让计算机辅助构建场景。",
+   "en": "Some studies have explored automatic scene construction, while others use computers to assist the construction process.",
+   "note": "以自动构建和辅助构建区分计算机在场景建模中承担的角色。"
+  },
+  {
+   "source": "doi:10.11834/jig.230626",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 评测框架",
+   "zh": "本文还介绍了该领域常见的参数化人体模型、数据集以及评估指标。",
+   "en": "The paper also introduces common parametric human models, datasets, and evaluation metrics in this field.",
+   "note": "在人体现有方法之外，把模型、数据集和评估指标列为并行的综述维度。"
+  },
+  {
+   "source": "doi:10.11834/jig.230646",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 问题界定",
+   "zh": "人体穿衣的多样性和动作的复杂性使得穿衣人体的高保真重建变得极其困难。",
+   "en": "The diversity of clothing and the complexity of human motion make high-fidelity reconstruction of clothed people extremely difficult.",
+   "note": "指出服装变化和人体运动这两个因素为何需要在重建中同时处理。"
+  },
+  {
+   "source": "doi:10.11834/jig.230623",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 实验设计",
+   "zh": "为了验证方法的有效性，在公开的THuman2.0数据集进行对比实验。",
+   "en": "Comparative experiments are conducted on the public THuman2.0 dataset to evaluate the method.",
+   "note": "把对比实验的目的与所用公开数据集写在同一句中。"
+  },
+  {
+   "source": "doi:10.11834/jig.230669",
+   "lang": "zh",
+   "group": "中文原句 · 引言 · 评价难点",
+   "zh": "然而点云的无序性、不规则性以及压缩后纹理信息的缺失使点云质量评估更具挑战性。",
+   "en": "However, the unordered, irregular nature of point clouds and the loss of texture information after compression make quality assessment more challenging.",
+   "note": "并列几何采样特性与压缩造成的纹理缺失，解释为什么质量难以评价。"
+  },
+  {
+   "source": "doi:10.11834/jig.230502",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务动机",
+   "zh": "但是，人体关节旋转角对于一些虚拟现实、计算机动画应用至关重要。",
+   "en": "However, joint rotation angles are essential for some virtual reality and computer animation applications.",
+   "note": "用动画与虚拟现实的需求说明为什么还要估计旋转角。"
+  },
+  {
+   "source": "doi:10.11834/jig.230105",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 模块设计",
+   "zh": "首先，该网络通过可学习的前景点下采样模块来对原始点云进行下采样，以精确地分割出前景点。",
+   "en": "The network first applies a learnable foreground-point downsampling module to the raw point cloud to segment foreground points accurately.",
+   "note": "说明可学习模块处理何种输入，以及下采样服务于哪一步判断。"
+  },
+  {
+   "source": "doi:10.11834/jig.230871",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 质量与成本",
+   "zh": "本文算法通过自底向上的层次化处理方式显著提升了有限重叠场景点云的配准精度，同时降低了推理时间。",
+   "en": "Bottom-up hierarchical processing substantially improves registration accuracy for point clouds with limited overlap while reducing inference time.",
+   "note": "把精度收益限定在低重叠场景，同时报告推理时间的变化方向。"
+  },
+  {
+   "source": "doi:10.11834/jig.250290",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 验证目标",
+   "zh": "实验结果验证了提出的方法在复杂场景下的去模糊能力和改善新视角渲染效果方面的有效性。",
+   "en": "The experiments confirm the effectiveness of the proposed method in deblurring complex scenes and improving novel-view rendering.",
+   "note": "把去模糊和新视角渲染列为两项独立的验证目标。"
+  },
+  {
+   "source": "doi:10.11834/jig.250426",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 质量与成本",
+   "zh": "虽然在一定程度上简化了计算，但在计算精度与计算效率方面仍存在不足。",
+   "en": "Although this simplifies computation to some extent, shortcomings remain in both accuracy and efficiency.",
+   "note": "先承认计算有所简化，再指出精度与效率仍需分别评估。"
+  },
+  {
+   "source": "doi:10.11834/jig.260103",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 综述组织",
+   "zh": "本文提出了一种音频驱动数字人通用技术框架，并从技术演进的视角系统梳理了该领域的最新进展。",
+   "en": "The paper proposes a general framework for audio-driven digital humans and reviews recent advances from the perspective of technological evolution.",
+   "note": "先提出通用框架，再说明用技术演进的顺序组织材料。"
+  },
+  {
+   "source": "doi:10.11834/jig.250451",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 条件输入",
+   "zh": "在生成过程中，语音和文本共同引导人脸生成，从而充分利用多模态信息。",
+   "en": "During generation, speech and text jointly guide face synthesis to make full use of multimodal information.",
+   "note": "交代语音和文本在哪一阶段共同影响人脸生成。"
+  },
+  {
+   "source": "doi:10.11834/jig.230639",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 分类依据",
+   "zh": "此外，算法还根据中间变量的不同可分为基于关键点、三维人脸和光流的方法。",
+   "en": "The algorithms can also be grouped by their intermediate representation into methods based on keypoints, 3D faces, or optical flow.",
+   "note": "用中间表示区分方法，使关键点、三维人脸和光流能在同一维度上比较。"
+  },
+  {
+   "source": "doi:10.11834/jig.240001",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 失效分析",
+   "zh": "由于脊柱关节边缘重叠且术中X线片图像质量较低，故利用物理边缘作为特征进行2D/3D配准精度不高。",
+   "en": "Overlapping spinal joint edges and the low quality of intraoperative radiographs limit the accuracy of 2D/3D registration using physical edges as features.",
+   "note": "从边缘重叠和图像质量两种观测条件解释配准精度受限。"
+  },
+  {
+   "source": "doi:10.11834/jig.240260",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 方法动机",
+   "zh": "引入条件随机场解码机制，以此精细捕捉像素间的空间依赖关系。",
+   "en": "A conditional random field decoding mechanism is introduced to capture spatial dependencies between pixels in detail.",
+   "note": "把解码机制对应到它要捕捉的像素空间依赖。"
+  },
+  {
+   "source": "doi:10.11834/jig.240272",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务范围",
+   "zh": "本文提出的HOFEC模型能够在手物交互场景下同时准确地估计手部姿态与物体姿态。",
+   "en": "The proposed HOFEC model can accurately estimate both hand and object pose in hand–object interaction scenes.",
+   "note": "限定手物交互场景，并明确模型同时估计的两类姿态。"
+  },
+  {
+   "source": "doi:10.11834/jig.240502",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 方法概述",
+   "zh": "针对该问题，提出融合脊柱局部细节特征和全局位置特征的单椎体2D/3D刚性配准网络。",
+   "en": "To address this issue, a network combining local spinal detail and global positional features is proposed for rigid 2D/3D registration of a single vertebra.",
+   "note": "分别写出局部与全局特征代表的内容，并限定为单椎体刚性配准。"
+  },
+  {
+   "source": "doi:10.11834/jig.240615",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 误差来源",
+   "zh": "另外，由于现有方法使用的热力图损失函数未能有效捕捉局部结构的相关性，导致其对关键点位置偏差不敏感。",
+   "en": "Existing heatmap losses also fail to capture local structural correlations effectively, making them insensitive to keypoint position errors.",
+   "note": "将损失函数忽略的局部相关性与关键点位置偏差联系起来。"
+  },
+  {
+   "source": "doi:10.11834/jig.230290",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 设计动机",
+   "zh": "接着通过加权合并方法来融合每次渐进式迭代生成的特征图，保护早期特征不被破坏。",
+   "en": "Feature maps produced at each iteration are then combined by weighted merging to preserve early features.",
+   "note": "解释跨迭代加权融合具体保护了哪一阶段的特征。"
+  },
+  {
+   "source": "doi:10.11834/jig.230575",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 机制解释",
+   "zh": "其次，通过卷积与转置卷积实现重叠式块嵌入，使得所有特征点都尽可能多地捕捉邻近特征，便于细粒度匹配。",
+   "en": "Convolution and transposed convolution then implement overlapping patch embeddings so that feature points capture more neighboring features for fine-grained matching.",
+   "note": "由具体卷积操作写到邻域信息，再落到细粒度匹配。"
+  },
+  {
+   "source": "doi:10.11834/jig.230543",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 计算代价",
+   "zh": "其次对复杂刚体模型使用三角形折叠法进行表面简化，用简化模型代替原复杂模型进行包围盒快速构建。",
+   "en": "Complex rigid surfaces are then simplified by triangle collapse, and the simplified models replace the originals for rapid bounding-box construction.",
+   "note": "解释为何先简化刚体表面，再用替代模型构建包围盒。"
+  },
+  {
+   "source": "doi:10.11834/jig.230730",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 评价条件",
+   "zh": "最后，对各种方法进行了对比和总结，阐明了它们在面对遮挡时性能的优劣。",
+   "en": "Finally, the methods are compared and reviewed to clarify their strengths and weaknesses under occlusion.",
+   "note": "将方法比较放回遮挡这一特定干扰下，避免给出脱离条件的优劣排序。"
+  },
+  {
+   "source": "doi:10.16383/j.aas.c170556",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 迭代过程",
+   "zh": "遍历完全部点云构成一次完整的循环，多次循环后可获得精确的多视角配准结果.",
+   "en": "One complete cycle traverses all point clouds, and repeated cycles can yield accurate multi-view registration.",
+   "note": "先定义一次循环，再说明重复循环与最终配准结果之间的关系。"
+  },
+  {
+   "source": "doi:10.16383/j.aas.c200080",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 验证范围",
+   "zh": "实验结果表明, Octant-CNN在对象分类、部件分割、语义分割和目标检测四个场景中均取得了较好的性能.",
+   "en": "Experiments show that Octant-CNN performs well on object classification, part segmentation, semantic segmentation, and object detection.",
+   "note": "用四个明确的任务交代评测覆盖面，方便读者核对泛化表述。"
+  },
+  {
+   "source": "doi:10.16383/j.aas.c250365",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 误差传播",
+   "zh": "由动态物体引起的特征匹配错误常常导致定位偏差、地图失真以及系统鲁棒性受损.",
+   "en": "Feature mismatches caused by moving objects often lead to localization errors, distorted maps, and reduced system robustness.",
+   "note": "从动态物体引发的匹配错误，追踪到位姿、地图和系统层面的后果。"
+  },
+  {
+   "source": "doi:10.3724/SP.J.1089.2023-00652",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 应用动机",
+   "zh": "逆向工程能够从产品的已有物理模型中重建出CAD模型,从而缩短了产品的二次开发周期.",
+   "en": "Reverse engineering can reconstruct a CAD model from an existing physical product, shortening its redevelopment cycle.",
+   "note": "把物理模型到 CAD 模型的转换与产品二次开发所需时间联系起来。"
+  },
+  {
+   "source": "doi:10.11834/jig.220047",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 资源瓶颈",
+   "zh": "由于点云具有分辨率高的特性，数据传输需要消耗大量的网络带宽和存储资源，严重阻碍了进一步推广。",
+   "en": "High-resolution point clouds require substantial bandwidth and storage for transmission, severely limiting wider adoption.",
+   "note": "说明高分辨率点云为何带来传输与存储的双重开销。"
+  },
+  {
+   "source": "doi:10.11834/jig.220376",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 传统流程",
+   "zh": "传统的三维重建方法通常需要输入大量图像，并进行相机参数估计、密集点云重建、表面重建和纹理映射等多个步骤。",
+   "en": "Traditional 3D reconstruction typically requires many input images and stages including camera parameter estimation, dense point-cloud reconstruction, surface reconstruction, and texture mapping.",
+   "note": "按实际依赖顺序列出传统重建所需的输入和四个处理环节。"
+  },
+  {
+   "source": "doi:10.11834/jig.220382",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 验证层次",
+   "zh": "为验证本文方法的有效性，分别针对所构造的HieSemNet网络和语义SLAM系统进行验证实验。",
+   "en": "Separate experiments evaluate the proposed HieSemNet network and the semantic SLAM system.",
+   "note": "把子网络与完整 SLAM 系统分开验证，避免仅用系统结果解释模块贡献。"
+  },
+  {
+   "source": "doi:10.11834/jig.210556",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 评测条件",
+   "zh": "在合成数据集中，给出了相关方法在部分重叠、实时性和全局配准场景下的对比数据。",
+   "en": "For synthetic datasets, comparative data are reported for partial overlap, real-time operation, and global registration.",
+   "note": "先限定为合成数据，再列出低重叠、实时性与全局配准三个比较场景。"
+  },
+  {
+   "source": "doi:10.11834/jig.210243",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务定义",
+   "zh": "点云配准旨在将多个点云正确配准到同一个坐标系下，形成更完整的点云。",
+   "en": "Point-cloud registration aims to align multiple point clouds in a common coordinate system to form a more complete point cloud.",
+   "note": "用共同坐标系定义配准，并说明合并多个观测最终得到什么。"
+  },
+  {
+   "source": "doi:10.11834/jig.200618",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 质量与成本",
+   "zh": "以单幅图像作为训练数据的模型具有网络结构简单的特点，但泛化性能较差。",
+   "en": "Models trained on single images have simple network architectures but limited generalization.",
+   "note": "把训练数据条件、结构简洁性和泛化局限放在一起比较。"
+  },
+  {
+   "source": "doi:10.11834/jig.210705",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 任务定义",
+   "zh": "本征图像分解是计算视觉和图形学领域的一个基本问题，旨在将图像中场景的纹理和光照成分分离开来。",
+   "en": "Intrinsic image decomposition is a fundamental problem in computational vision and graphics that aims to separate scene texture and illumination in an image.",
+   "note": "以需要分离的纹理和光照两种成分界定本征图像分解。"
+  },
+  {
+   "source": "doi:10.11834/jig.210564",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 局部与全局",
+   "zh": "一是传统的形状检测方法通常只考虑物体的局部特征，无法保证整体结果的准确性。",
+   "en": "First, traditional shape detection methods typically consider only local object features and cannot guarantee overall accuracy.",
+   "note": "指出局部形状检测为何不能单独保证整体结构正确。"
+  },
+  {
+   "source": "doi:10.11834/jig.200677",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 流程收束",
+   "zh": "最后使用max pooling聚合解码器生成的隐式场，以得到模型的协同分割结果。",
+   "en": "Finally, max pooling aggregates the implicit fields produced by the decoder to obtain the model co-segmentation result.",
+   "note": "交代解码器输出如何聚合，并点明最终得到的任务结果。"
+  },
+  {
+   "source": "doi:10.11834/jig.210592",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 对比设计",
+   "zh": "在公开的ModelNet40数据集与ShapeNet数据集上进行测试，并与多种方法进行比较。",
+   "en": "Tests are performed on the public ModelNet40 and ShapeNet datasets, with comparisons against multiple methods.",
+   "note": "列出两个公开基准，让读者知道比较是在哪些数据上完成的。"
+  },
+  {
+   "source": "doi:10.11834/jig.210836",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 量化比较",
+   "zh": "与单任务模型训练相比，多任务网络联合进行人体姿态估计和运动预测的mAP可以提高2%以上。",
+   "en": "Compared with single-task training, joint human pose estimation and motion prediction in a multi-task network can improve mAP by more than 2%.",
+   "note": "指定单任务基线、联合任务和指标，保留“以上”所表达的幅度下界。"
+  },
+  {
+   "source": "doi:10.16383/j.aas.2018.c180236",
+   "lang": "zh",
+   "group": "中文原句 · 摘要 · 综述范围",
+   "zh": "本文对深度学习在基于单幅图像的物体三维重建领域的研究进展及具体应用进行了综述.",
+   "en": "This paper reviews research advances and applications of deep learning for reconstructing 3D objects from a single image.",
+   "note": "把方法范围限定为深度学习，把观测条件限定为单幅图像，再说明综述覆盖进展与应用。"
   }
  ],
  "papers": {
@@ -3463,6 +4669,1106 @@ summary {cursor:pointer;font-weight:600}
    "year": 2022,
    "doi": "10.1145/3550454.3555483",
    "location": "期刊摘要"
+  },
+  "doi:10.11834/jig.250257": {
+   "title": "融合三维高斯泼溅几何增强与高效材质编码的快速物理逆渲染框架",
+   "firstAuthor": "刘铮",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250257",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250257/"
+  },
+  "doi:10.11834/jig.250538": {
+   "title": "边缘簇驱动的高斯泼溅稀疏视图重建细节增强",
+   "firstAuthor": "马栋林",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250538",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250538/"
+  },
+  "doi:10.11834/jig.240589": {
+   "title": "以神经辐射场和三维高斯泼溅为基础的文本指导三维编辑综述",
+   "firstAuthor": "卢丽华",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240589",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240589/"
+  },
+  "doi:10.11834/jig.240505": {
+   "title": "三维高斯泼溅框架下的室内场景多视图本征分解",
+   "firstAuthor": "吕恒烨",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240505",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240505/"
+  },
+  "doi:10.11834/jig.240598": {
+   "title": "面向低光增强的三维高斯泼溅模型",
+   "firstAuthor": "程龙昊",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240598",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240598/"
+  },
+  "doi:10.11834/jig.230643": {
+   "title": "室内稀疏全景图的神经辐射场重建",
+   "firstAuthor": "肖强",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230643",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230643/"
+  },
+  "doi:10.11834/jig.250469": {
+   "title": "水下新视角合成研究综述与展望",
+   "firstAuthor": "袁捷禹",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250469",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250469/"
+  },
+  "doi:10.11834/jig.230782": {
+   "title": "多视图一致性约束的神经隐式表面重建",
+   "firstAuthor": "魏文洁",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.230782",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230782/"
+  },
+  "doi:10.11834/jig.240673": {
+   "title": "融合局部空间信息的新视角合成方法",
+   "firstAuthor": "贾迪",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240673",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240673/"
+  },
+  "doi:10.11834/jig.230715": {
+   "title": "基于物理的可微渲染综述",
+   "firstAuthor": "邢健开",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230715",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230715/"
+  },
+  "doi:10.11834/jig.240249": {
+   "title": "高斯—维纳表示下的稠密焦栈图生成方法",
+   "firstAuthor": "王其腾",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240249",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240249/"
+  },
+  "doi:10.11834/jig.240140": {
+   "title": "利用本征属性分类的神经辐射场视角及语义一致性重建",
+   "firstAuthor": "曾志鸿",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240140",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240140/"
+  },
+  "doi:10.11834/jig.240443": {
+   "title": "SLAM新机遇—高斯溅射技术",
+   "firstAuthor": "谭臻",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240443",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240443/"
+  },
+  "doi:10.11834/jig.240544": {
+   "title": "Manhattan结构约束神经辐射场在城市遥感图像中的三维重建",
+   "firstAuthor": "黄洋",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240544",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240544/"
+  },
+  "doi:10.11834/jig.221188": {
+   "title": "带深度信息监督的神经辐射场虚拟视点画面合成",
+   "firstAuthor": "刘晓楠",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.221188",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.221188/"
+  },
+  "doi:10.11834/jig.250032": {
+   "title": "深度—光源方向联合建模的图像重光照",
+   "firstAuthor": "李泓臻",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250032",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250032/"
+  },
+  "doi:10.11834/jig.250296": {
+   "title": "帧循环结构的实时神经超采样渲染",
+   "firstAuthor": "李琳",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250296",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250296/"
+  },
+  "doi:10.11834/jig.250530": {
+   "title": "低光照图像的双分支特征增强与校准网络",
+   "firstAuthor": "张奇",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250530",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250530/"
+  },
+  "doi:10.11834/jig.250486": {
+   "title": "光照引导反射分量估计的零监督弱光图像增强",
+   "firstAuthor": "包晓安",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250486",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250486/"
+  },
+  "doi:10.11834/jig.240483": {
+   "title": "轻量级实时渲染参数优化方法",
+   "firstAuthor": "古亦平",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240483",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240483/"
+  },
+  "doi:10.11834/jig.230254": {
+   "title": "视觉显著性驱动的全景渲染图非局部降噪",
+   "firstAuthor": "韩鲁光",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230254",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230254/"
+  },
+  "doi:10.11834/jig.230683": {
+   "title": "数字人脸渲染与外观恢复方法综述",
+   "firstAuthor": "郝琮晖",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230683",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230683/"
+  },
+  "doi:10.11834/jig.230708": {
+   "title": "三维场景注视点渲染深度学习方法综述",
+   "firstAuthor": "李英群",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230708",
+   "location": "引言 · PDF 第 2 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230708/"
+  },
+  "doi:10.11834/jig.230906": {
+   "title": "面向点云几何压缩的隐式编码网络",
+   "firstAuthor": "陈佳慧",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230906",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230906/"
+  },
+  "doi:10.11834/jig.250076": {
+   "title": "双阶段双分支模型的三维点云去噪",
+   "firstAuthor": "权思文",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250076",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250076/"
+  },
+  "doi:10.11834/jig.250111": {
+   "title": "三维缺陷检测技术研究进展",
+   "firstAuthor": "王从容",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250111",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250111/"
+  },
+  "doi:10.11834/jig.250112": {
+   "title": "以运动为中心的孪生网络三维目标跟踪",
+   "firstAuthor": "杨宇翔",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250112",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250112/"
+  },
+  "doi:10.11834/jig.250133": {
+   "title": "利用条件扩散模型的多频相位解包裹与三维成像",
+   "firstAuthor": "李妍",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250133",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250133/"
+  },
+  "doi:10.11834/jig.250314": {
+   "title": "深度学习三维点云上采样算法综述",
+   "firstAuthor": "詹杰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250314",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250314/"
+  },
+  "doi:10.11834/jig.250355": {
+   "title": "几何优化与交互式标注融合的绝缘子三维表面缺陷检测",
+   "firstAuthor": "李润桥",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250355",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250355/"
+  },
+  "doi:10.11834/jig.250625": {
+   "title": "三维点云编码通信进展",
+   "firstAuthor": "元辉",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250625",
+   "location": "引言 · PDF 第 4 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250625/"
+  },
+  "doi:10.11834/jig.260125": {
+   "title": "先验驱动的多视图聚类：从几何与语义空间到多模态大模型认知前瞻",
+   "firstAuthor": "薛旭倩",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.260125",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.260125/"
+  },
+  "doi:10.11834/jig.250262": {
+   "title": "SMPL引导的残缺点云人体重建",
+   "firstAuthor": "周敏",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250262",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250262/"
+  },
+  "doi:10.11834/jig.250413": {
+   "title": "畸变特征解耦与伪多视角约束的透视图像穿衣人体三维重建",
+   "firstAuthor": "杨源旺",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250413",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250413/"
+  },
+  "doi:10.11834/jig.240124": {
+   "title": "面向深度学习的三维点云补全算法综述",
+   "firstAuthor": "胡伏原",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240124",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240124/"
+  },
+  "doi:10.11834/jig.230662": {
+   "title": "触觉增强的图卷积点云超分网络",
+   "firstAuthor": "张驰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.230662",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230662/"
+  },
+  "doi:10.11834/jig.240060": {
+   "title": "融合多视图一致和互补信息的深度3D模型分类",
+   "firstAuthor": "吴晗",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240060",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240060/"
+  },
+  "doi:10.11834/jig.240389": {
+   "title": "深度学习领域单视图三维物体重建研究综述",
+   "firstAuthor": "刘草",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240389",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240389/"
+  },
+  "doi:10.11834/jig.240380": {
+   "title": "三维风格化人脸生成与结构化建模",
+   "firstAuthor": "胡佳平",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240380",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240380/"
+  },
+  "doi:10.11834/jig.240397": {
+   "title": "一致性约束引导的零样本三维模型分类网络",
+   "firstAuthor": "晏浩",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240397",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240397/"
+  },
+  "doi:10.11834/jig.250057": {
+   "title": "2024年度三维视觉前沿趋势与十大进展",
+   "firstAuthor": "刘烨斌",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.250057",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250057/"
+  },
+  "doi:10.11834/jig.240650": {
+   "title": "三维点云场景语义分割研究进展",
+   "firstAuthor": "仇志江",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240650",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240650/"
+  },
+  "doi:10.11834/jig.240636": {
+   "title": "外部迭代分数模型点云去噪方法",
+   "firstAuthor": "管雨辰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240636",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240636/"
+  },
+  "doi:10.11834/jig.240593": {
+   "title": "融合注意力机制与旋转不变特征的大规模点云地点识别",
+   "firstAuthor": "郝雯",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240593",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240593/"
+  },
+  "doi:10.11834/jig.240614": {
+   "title": "三维模型视觉显著性检测研究综述",
+   "firstAuthor": "丁晓颖",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240614",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240614/"
+  },
+  "doi:10.11834/jig.240550": {
+   "title": "三维点云的配准方法综述",
+   "firstAuthor": "万航",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240550",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240550/"
+  },
+  "doi:10.11834/jig.240551": {
+   "title": "基于帧间自适应预测的动态点云压缩",
+   "firstAuthor": "钱虞杰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240551",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240551/"
+  },
+  "doi:10.11834/jig.240762": {
+   "title": "大模型驱动的多模态点云语义分割测试时自适应方法",
+   "firstAuthor": "刘雪帆",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240762",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240762/"
+  },
+  "doi:10.11834/jig.250029": {
+   "title": "旋转不变点云网络研究进展",
+   "firstAuthor": "王正宝",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.250029",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250029/"
+  },
+  "doi:10.11834/jig.240445": {
+   "title": "基于增强注意力的点云语义实例联合分割",
+   "firstAuthor": "郝雯",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240445",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240445/"
+  },
+  "doi:10.11834/jig.250037": {
+   "title": "Transformer注意力引导的三维模型最优视图选择与分类方法",
+   "firstAuthor": "陈松乐",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.250037",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250037/"
+  },
+  "doi:10.11834/jig.221003": {
+   "title": "图像与点云多重信息感知关联的三维多目标跟踪",
+   "firstAuthor": "刘祥",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.221003",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.221003/"
+  },
+  "doi:10.11834/jig.220943": {
+   "title": "大场景双视角点云特征融合语义分割方法",
+   "firstAuthor": "孙刘杰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.220943",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.220943/"
+  },
+  "doi:10.11834/jig.230106": {
+   "title": "几何属性引导的三维语义实例重建",
+   "firstAuthor": "万骏辉",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230106",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230106/"
+  },
+  "doi:10.11834/jig.230137": {
+   "title": "结合空间结构卷积和注意力机制的三维点云分类网络",
+   "firstAuthor": "武斌",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230137",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230137/"
+  },
+  "doi:10.11834/jig.230215": {
+   "title": "结合坐标转换和时空信息注入的点云人体行为识别",
+   "firstAuthor": "尤凯军",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230215",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230215/"
+  },
+  "doi:10.11834/jig.230084": {
+   "title": "基于多视图自适应3D骨架网络的工业装箱动作识别",
+   "firstAuthor": "张学琪",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230084",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230084/"
+  },
+  "doi:10.11834/jig.230291": {
+   "title": "融入变分自编码网络的文本生成三维运动人体",
+   "firstAuthor": "李健",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230291",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230291/"
+  },
+  "doi:10.11834/jig.240029": {
+   "title": "“三维视觉—语言”推理技术的前沿研究与最新趋势",
+   "firstAuthor": "雷印杰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.240029",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240029/"
+  },
+  "doi:10.11834/jig.240030": {
+   "title": "融合点云与图像的环境目标检测研究进展",
+   "firstAuthor": "贾明达",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.240030",
+   "location": "引言 · PDF 第 2 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240030/"
+  },
+  "doi:10.11834/jig.230430": {
+   "title": "结合双边交叉增强与自注意力补偿的点云语义分割",
+   "firstAuthor": "朱仲杰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230430",
+   "location": "引言 · PDF 第 3 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230430/"
+  },
+  "doi:10.11834/jig.230568": {
+   "title": "融合点云深度信息的3D目标检测与分类",
+   "firstAuthor": "周昊",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230568",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230568/"
+  },
+  "doi:10.11834/jig.230712": {
+   "title": "数字室内三维场景构建综述",
+   "firstAuthor": "岳亮",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230712",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230712/"
+  },
+  "doi:10.11834/jig.230626": {
+   "title": "多模态信息引导的三维数字人运动生成综述",
+   "firstAuthor": "赵宝全",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230626",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230626/"
+  },
+  "doi:10.11834/jig.230646": {
+   "title": "三维穿衣人体重建综述——从传统方法到高保真模型",
+   "firstAuthor": "陈鸿鹄",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230646",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230646/"
+  },
+  "doi:10.11834/jig.230623": {
+   "title": "单视角三维人体重建的着装特征学习",
+   "firstAuthor": "黄千芃",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230623",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230623/"
+  },
+  "doi:10.11834/jig.230669": {
+   "title": "基于邻域信息和注意力的无参考点云质量评估",
+   "firstAuthor": "陈晓雷",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230669",
+   "location": "引言 · PDF 第 2 页",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230669/"
+  },
+  "doi:10.11834/jig.230502": {
+   "title": "面向三维人体坐标及旋转角估计的注意力融合网络",
+   "firstAuthor": "薛峰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230502",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230502/"
+  },
+  "doi:10.11834/jig.230105": {
+   "title": "点云多尺度编码的单阶段3D目标检测网络",
+   "firstAuthor": "韩俊博",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230105",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230105/"
+  },
+  "doi:10.11834/jig.230871": {
+   "title": "边缘特征增强与层次注意力融合的低重叠点云配准",
+   "firstAuthor": "杨军",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230871",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230871/"
+  },
+  "doi:10.11834/jig.250290": {
+   "title": "融合事件相机与3DGS的鲁棒场景去模糊重建",
+   "firstAuthor": "樊越",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250290",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250290/"
+  },
+  "doi:10.11834/jig.250426": {
+   "title": "求解参数曲面上测地线初值问题的几何方法",
+   "firstAuthor": "朱子建",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250426",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250426/"
+  },
+  "doi:10.11834/jig.260103": {
+   "title": "音频驱动的数字人技术进展",
+   "firstAuthor": "李卫斌",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.260103",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.260103/"
+  },
+  "doi:10.11834/jig.250451": {
+   "title": "分层解耦引导的情感可控VQ-VAE 3D说话人脸生成方法",
+   "firstAuthor": "陈胜",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2026,
+   "doi": "10.11834/jig.250451",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.250451/"
+  },
+  "doi:10.11834/jig.230639": {
+   "title": "数字人风格化、多模态驱动与交互进展",
+   "firstAuthor": "潘烨",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.230639",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230639/"
+  },
+  "doi:10.11834/jig.240001": {
+   "title": "X线片椎骨语义边缘引导的2D/3D配准方法",
+   "firstAuthor": "沈傲",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240001",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240001/"
+  },
+  "doi:10.11834/jig.240260": {
+   "title": "面向单目深度估计的多层次感知条件随机场模型",
+   "firstAuthor": "贾迪",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240260",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240260/"
+  },
+  "doi:10.11834/jig.240272": {
+   "title": "融合特征增强与互补的手物姿态估计方法",
+   "firstAuthor": "顾思远",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240272",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240272/"
+  },
+  "doi:10.11834/jig.240502": {
+   "title": "融合局部与全局特征的单椎体2D/3D配准网络",
+   "firstAuthor": "杨小龙",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240502",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240502/"
+  },
+  "doi:10.11834/jig.240615": {
+   "title": "面向自下而上人体姿态估计的自适应真值热力图生成方法",
+   "firstAuthor": "江玲",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2025,
+   "doi": "10.11834/jig.240615",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.240615/"
+  },
+  "doi:10.11834/jig.230290": {
+   "title": "面向虚拟视点绘制空洞填充的渐进式迭代网络",
+   "firstAuthor": "刘家希",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230290",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230290/"
+  },
+  "doi:10.11834/jig.230575": {
+   "title": "面向弱纹理目标立体匹配的Transformer网络",
+   "firstAuthor": "贾迪",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230575",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230575/"
+  },
+  "doi:10.11834/jig.230543": {
+   "title": "布料与刚体模型间的空间网格碰撞检测方法",
+   "firstAuthor": "靳雁霞",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230543",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230543/"
+  },
+  "doi:10.11834/jig.230730": {
+   "title": "基于深度学习的遮挡人体姿态估计进展综述",
+   "firstAuthor": "徐琳皓",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2024,
+   "doi": "10.11834/jig.230730",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.230730/"
+  },
+  "doi:10.16383/j.aas.c170556": {
+   "title": "逐步求精的多视角点云配准方法",
+   "firstAuthor": "徐思雨",
+   "journal": "自动化学报",
+   "venue": "自动化学报",
+   "year": 2019,
+   "doi": "10.16383/j.aas.c170556",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c170556"
+  },
+  "doi:10.16383/j.aas.c200080": {
+   "title": "基于卦限卷积神经网络的3D点云分析",
+   "firstAuthor": "许翔",
+   "journal": "自动化学报",
+   "venue": "自动化学报",
+   "year": 2021,
+   "doi": "10.16383/j.aas.c200080",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c200080"
+  },
+  "doi:10.16383/j.aas.c250365": {
+   "title": "视觉SLAM运动分割技术综述",
+   "firstAuthor": "冯嘉琪",
+   "journal": "自动化学报",
+   "venue": "自动化学报",
+   "year": 2026,
+   "doi": "10.16383/j.aas.c250365",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c250365"
+  },
+  "doi:10.3724/SP.J.1089.2023-00652": {
+   "title": "基于逆向三维重建模型的嵌入域等几何分析方法",
+   "firstAuthor": "曹镇洋",
+   "journal": "计算机辅助设计与图形学学报",
+   "venue": "计算机辅助设计与图形学学报",
+   "year": 2025,
+   "doi": "10.3724/SP.J.1089.2023-00652",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.jcad.cn/cn/article/doi/10.3724/SP.J.1089.2023-00652"
+  },
+  "doi:10.11834/jig.220047": {
+   "title": "结合密集残差结构和多尺度剪枝的点云压缩网络",
+   "firstAuthor": "朱威",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2023,
+   "doi": "10.11834/jig.220047",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.220047/"
+  },
+  "doi:10.11834/jig.220376": {
+   "title": "深度学习背景下的图像三维重建技术进展综述",
+   "firstAuthor": "杨航",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2023,
+   "doi": "10.11834/jig.220376",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.220376/"
+  },
+  "doi:10.11834/jig.220382": {
+   "title": "结合语义信息与3D点云技术的未知环境地图构建方法",
+   "firstAuthor": "马淼",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2023,
+   "doi": "10.11834/jig.220382",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.220382/"
+  },
+  "doi:10.11834/jig.210556": {
+   "title": "深度学习刚性点云配准前沿进展",
+   "firstAuthor": "秦红星",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210556",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210556/"
+  },
+  "doi:10.11834/jig.210243": {
+   "title": "三维点云配准方法研究进展",
+   "firstAuthor": "李建微",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210243",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210243/"
+  },
+  "doi:10.11834/jig.200618": {
+   "title": "深度学习单目深度估计研究进展",
+   "firstAuthor": "罗会兰",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.200618",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.200618/"
+  },
+  "doi:10.11834/jig.210705": {
+   "title": "面向本征图像分解的高质量渲染数据集与非局部卷积网络",
+   "firstAuthor": "王玉洁",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210705",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210705/"
+  },
+  "doi:10.11834/jig.210564": {
+   "title": "高效鲁棒三维结构化重建",
+   "firstAuthor": "潘珊珊",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210564",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210564/"
+  },
+  "doi:10.11834/jig.200677": {
+   "title": "利用隐式解码器的三维模型簇协同分割",
+   "firstAuthor": "杨军",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.200677",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.200677/"
+  },
+  "doi:10.11834/jig.210592": {
+   "title": "面向形状特征的多维度多层级点云分析",
+   "firstAuthor": "徐嘉利",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210592",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210592/"
+  },
+  "doi:10.11834/jig.210836": {
+   "title": "融合时序特征约束与联合优化的点云3维人体姿态序列估计",
+   "firstAuthor": "廖联军",
+   "journal": "中国图象图形学报",
+   "venue": "中国图象图形学报",
+   "year": 2022,
+   "doi": "10.11834/jig.210836",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.cjig.cn/zh/article/doi/10.11834/jig.210836/"
+  },
+  "doi:10.16383/j.aas.2018.c180236": {
+   "title": "深度学习在基于单幅图像的物体三维重建中的应用",
+   "firstAuthor": "陈加",
+   "journal": "自动化学报",
+   "venue": "自动化学报",
+   "year": 2019,
+   "doi": "10.16383/j.aas.2018.c180236",
+   "location": "期刊摘要",
+   "lang": "zh",
+   "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.2018.c180236"
   }
  },
  "pronunciations": {
@@ -3574,7 +5880,7 @@ summary {cursor:pointer;font-weight:600}
 const {sources, entries, papers, pronunciations} = JSON.parse(document.getElementById('corpus').textContent);
 const el = id => document.getElementById(id);
 const draft = el('draft');
-const type = entry => entry.note ? (entry.group.includes('模板') ? '模板' : '原句') : '术语';
+const type = entry => entry.lang === 'zh' ? '中文原句' : entry.note ? (entry.group.includes('模板') ? '模板' : '原句') : '术语';
 function element(tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -3613,11 +5919,13 @@ for (const venue of journals) {
   el('venue').add(new Option(venue + '（' + n + ' 篇）', venue));
 }
 el('venue').add(new Option('原有补充来源', 'legacy'));
-el('paperSummary').textContent = '本次收录的 ' + paperList.length + ' 篇期刊论文 · 查看出处';
+const chineseCount = paperList.filter(p => p.lang === 'zh').length;
+el('paperSummary').textContent = '英文原句 · ' + (paperList.length - chineseCount) + ' 篇期刊论文出处';
+el('chineseSummary').textContent = '中文原句 · ' + chineseCount + ' 篇期刊论文出处';
 for (const p of [...paperList].sort((a,b) => a.journal.localeCompare(b.journal) || b.year-a.year || a.title.localeCompare(b.title))) {
   const li = document.createElement('li');
-  li.append(sourceLink(p.title, 'https://doi.org/' + p.doi), ' · ' + p.firstAuthor + ' · ' + p.venue + ' ' + p.year);
-  el('papers').append(li);
+  li.append(sourceLink(p.title, p.url || 'https://doi.org/' + p.doi), ' · ' + p.firstAuthor + ' · ' + p.venue + ' ' + p.year);
+  el(p.lang === 'zh' ? 'chinesePapers' : 'papers').append(li);
 }
 let libraryPage = 1;
 const pageSize = 10;
@@ -3655,11 +5963,23 @@ function library() {
     links.className = 'source-links';
     links.append(sourceLink(label,url));
     if (paper && url !== 'https://doi.org/' + paper.doi) links.append(sourceLink('期刊 DOI','https://doi.org/'+paper.doi));
-    const english = document.createElement('strong');
-    english.lang = 'en';
-    english.append(withPronunciation(e.en));
-    card.append(element('small', e.group), document.createElement('br'), english, element('p', e.zh));
-    if (e.note) card.append(element('p', e.note));
+    card.append(element('small', e.group), document.createElement('br'));
+    if (e.lang === 'zh') {
+      const quote = element('strong', e.zh);
+      quote.lang = 'zh-CN';
+      const translation = document.createElement('details');
+      const reading = element('p', '');
+      reading.lang = 'en';
+      reading.append(withPronunciation(e.en));
+      translation.append(element('summary', '参考英译'), reading);
+      card.append(quote, element('p', '写法点评 · ' + e.note), translation);
+    } else {
+      const english = element('strong', '');
+      english.lang = 'en';
+      english.append(withPronunciation(e.en));
+      card.append(english, element('p', e.zh));
+      if (e.note) card.append(element('p', e.note));
+    }
     if (e.aliases?.length) card.append(element('small', e.aliases.join(' / ')));
     card.append(links);
     return card;
@@ -3675,7 +5995,8 @@ el('prev').onclick = () => turnPage(libraryPage-1);
 el('next').onclick = () => turnPage(libraryPage+1);
 el('pageNum').onchange = e => turnPage(Number(e.target.value));
 const dictionary = new Map();
-for (const entry of entries) {
+const englishEntries = entries.filter(entry => entry.lang !== 'zh');
+for (const entry of englishEntries) {
   for (const key of [entry.en,...(entry.aliases || [])]) dictionary.set(fold(key), entry);
 }
 const keys = Array.from(dictionary.keys()).sort((a,b) => b.length - a.length);
@@ -3705,7 +6026,7 @@ function suggest() {
     if (offset && /[A-Za-z0-9_]/.test(before[offset-1])) continue;
     const prefix = fold(before.slice(offset));
     if (prefix.length < 2 || prefix.length > 200) continue;
-    for (const entry of entries) {
+    for (const entry of englishEntries) {
       if (type(entry) === '原句') continue;
       if (![entry.en,...(entry.aliases || [])].some(k => fold(k).startsWith(prefix)) || fold(entry.en) === prefix) continue;
       const button = document.createElement('button');
