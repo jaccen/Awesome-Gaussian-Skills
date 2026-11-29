@@ -126,7 +126,7 @@ Read these files from references/:
 - references/review-integrity.md — Shared evidence and scoped review rules
 - references/core-stance.md — Role, writing process, de-AI rules, citation fact-check, guardrails
 - references/symbols-terminology.md — Mathematical symbols, CG/CAD/3D terminology reference
-- references/writing-patterns-from-top-papers.md — Exemplar patterns from 3DGS/Mip-Splatting/D4RT (concrete writing techniques with direct quotes); load for style calibration on any section
+- [Bilingual writing patterns](references/writing-patterns-from-top-papers.md) — For drafting, revision, translation and 范文学习, use the Chinese and English handbook examples to identify a rhetorical purpose. Compose from the manuscript’s own facts, then check source attribution and claim strength.
 - references/core-paper-writing-paradigm.md — 领域通用论文架构模式（多源证据：10 篇 CVPR 2026 共性 + 3DGS/Mip-Splatting/D4RT 逐句拆解 + 四方向模板；两篇新增样本仅入证据附录）：给“论证链六环 + 五类论文 + 八环节变体矩阵”的不变量与中英双轨模板；任何环节写作、结构规划、中文核心投稿、按范文校准文风时加载
 
 ### On-Demand Load (by detected section)

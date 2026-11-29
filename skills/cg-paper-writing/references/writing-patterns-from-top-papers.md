@@ -1,6 +1,35 @@
 # Writing Patterns from Top Papers (Exemplar-Based)
 
-> Concrete, evidence-grounded writing techniques distilled from three benchmark papers. Unlike the abstract templates in other files, every pattern here is backed by direct quotes from published top-venue papers. Load this alongside any section template for style calibration.
+> Use the bilingual guidance below when drafting, revising, translating or studying CG prose. The three benchmark analyses that follow illustrate paper-level choices. Their quotations are reading material. Build manuscript sentences from the author's evidence.
+
+## 从中英文原句学写摘要与引言
+
+项目双语手册（仓库内 `docs/reading-writing.html`）将中文原句、英文原句、译文和项目自编模板分列。读例句时，先问作者在替读者解决哪个疑问，再记下回答这个问题所需的事实。记录用短语写成，如“已知相机位姿／仅两幅图／要恢复的量／尚未确定的尺度”。起草时合上范文，回到本稿的输入、操作、证据和适用条件。专业术语、指标名和符号沿用领域约定。
+
+| 写作意图 | 中文稿怎样组织 | 英文稿怎样组织 | 对读线索（手册可按 DOI 检索，中文／英文） |
+|---|---|---|---|
+| 定义任务 | 把推理时已知的观测和待求量放在一起。已有地图、相机位姿等条件若改变问题难度，首次定义时就交代。 | Choose a verb that identifies the output, such as *estimate*, *align* or *recover*. Attach the input condition to that operation. | `10.11834/jig.250257` ／ `10.1111/cgf.15256` |
+| 界定已有方法的缺口 | 先说明已有方法在什么条件下可用，随后只改变一个与本文有关的条件，写出读者能辨认的误差。 | Name the earlier method or family explicitly. Put the failing condition next to the observed error so that a claim about sparse views cannot be read as a claim about every scene. | `10.11834/jig.230643` ／ `10.1145/3687759` |
+| 从假设引出设计 | 写清某种物理变化或观测规律为何允许引入约束，再指出约束实际作用于哪个量。 | Give the operator a concrete object. Distinguish an assumption about the scene from an operation that the algorithm actually performs. | `10.11834/jig.240505` ／ `10.1145/3821567` |
+| 组织相关工作 | 选一个会改变方法选择的维度，如输入表示或正向渲染过程。在同一维度内比较各组，再解释本文落在哪里。 | Group prior work by a shared design decision. Use the next sentence to identify the point at which the proposed pipeline diverges. | `10.11834/jig.230715` ／ `10.1145/3731210` |
+| 报告质量与代价 | 把比较对象、固定预算和改变的指标放在同一比较范围内。若一项改善伴随另一项退化，应保留两者的方向。 | State what was held fixed. Give quality and cost their own units, and distinguish a relative change from a percentage-point difference. | `10.11834/jig.230871` ／ `10.1111/cgf.70069` |
+| 控制推论强度 | 系统对比支持整体表现，模块消融才有机会区分原因。写推测时点明还有哪种解释与观察相容。 | Use an observation verb for measured behavior. Introduce an interpretation separately and identify a comparison that could distinguish it from an alternative. | `10.11834/jig.220382` ／ `10.1109/tpami.2026.3712736` |
+
+这些是可选的论证动作。摘要篇幅紧时，优先保留会改变读者判断的条件与结果。引言有空间展开时，给出最接近工作的已知能力和出处，解释剩余问题为何值得解决。做中英双稿时从同一组事实分别起草，再核对否定、比较方向、数值、范围与不确定性；两稿可以采用不同的句界与主语。
+
+### 同一份研究记录的两种写法
+
+以下是虚构的写作练习。材料只有一项离线回放实验：走廊扫描、固定点预算、均匀采样与转角加密两种策略。均匀采样的转角距离误差中位数为 4 cm，加密后为 3 cm；两者在直墙处均为 2 cm。没有延迟测量，也没有单独检验误差变化的原因。
+
+- **中文摘要的结果句**　两种采样策略使用相同数量的点。转角加密将走廊转角处的距离误差中位数从 4 cm 降至 3 cm，直墙处两种策略的误差中位数均为 2 cm。
+- **英文摘要的结果句**　At the same point budget, median distance error at corridor corners was 3 cm with corner-focused sampling and 4 cm with uniform sampling. Both strategies yielded a median of 2 cm along straight walls.
+- **引言中的研究问题**　固定点数时，把更多采样点分给转角，收益会出现在哪些表面区域？英文可从比较设计落笔：*We compare the two allocations separately at corners and along straight walls to determine where sampling density matters under a fixed point budget.*
+
+摘要报告分区域的观测，引言说明为什么要分区域比较。这里的误差是中位数，不能换成每处都改善；固定点数也不能推出运行更快。若材料只有实验计划，就只写问题、比较和预期能区分的结果。
+
+### 写完后对照什么
+
+把草稿里的每个数字、因果动词和适用范围追到本稿材料。借用前人的方法、定义或发现时保留原始引文。再把草稿与启发它的中文原句、英文原句及译文对照：如果仍沿用了独特措辞、比喻或整串分句顺序，删去那一句，只看自己的事实记录重新组织。换近义词、替换方法名或跨语言直译都会保留原句骨架。相同的标准术语本身无需刻意改写。
 
 ## Benchmark Papers
 
@@ -22,7 +51,7 @@ Every benchmark paper claims quality AND efficiency simultaneously, where prior 
 - The teaser figure annotates each competitor with its fatal weakness: "InstantNGP (9.2 fps), Train: 7min, PSNR: 22.1" vs "Ours (135 fps), Train: 6 min, PSNR: 23.6" — speed of the fastest, quality of the best.
 - D4RT abstract: "a simple yet powerful feedforward model designed to efficiently solve this task" — simplicity AND power, efficiency AND capability in one phrase.
 
-How to apply: identify the accepted trade-off in your sub-field (quality vs speed, generality vs precision, accuracy vs memory), then frame your contribution as breaking it. One sentence must state both sides with numbers.
+How to apply: identify the trade-off the experiment measures. Report both outcomes under the tested budget, including any loss. A claim of improvement on both axes needs evidence on both.
 
 ### Pattern 2: Diagnose Before Cure
 
@@ -34,7 +63,7 @@ How to apply: before describing your method, show the failure mode at mechanism 
 
 3DGS does not improve NeRF's sampling or caching — it eliminates the structural cost entirely: "contrary to widely accepted opinion – a continuous representation is not strictly necessary to allow fast and high-quality radiance field training."
 
-How to apply: when possible, frame your contribution as removing a cost the field assumed was unavoidable (not as optimizing it). Sidestep beats optimize. Sentence pattern: "Contrary to common belief / widely accepted opinion, X is not strictly necessary for Y."
+How to apply: identify the operation the baseline pays for. Explain which design choice removes the operation and where any remaining cost moves. Claims about a field-wide belief need separate support.
 
 ### Pattern 4: Theory Import
 
@@ -64,7 +93,7 @@ How to apply: if existing benchmarks hide your contribution's strength, define a
 
 D4RT frames its contribution as a paradigm shift, not an incremental improvement: prior work either stitches multiple task-specific models together or fails on dynamic objects — D4RT replaces the pipeline with "a unified transformer architecture" that "jointly infers depth, spatio-temporal correspondence, and full camera parameters."
 
-How to apply: name the incumbent paradigm (multi-module pipeline, per-scene optimization, task-specific heads), then frame your work as the unified replacement. Sentence pattern: "Instead of [incumbent architecture with its structural cost], we [unified mechanism]."
+How to apply: trace which stages of the prior pipeline share inputs or duplicate computation. Identify what the new architecture shares and which stages still require separate processing.
 
 ### Pattern 9: Desired-Properties Enumeration
 
@@ -93,7 +122,7 @@ How to apply: report your efficiency result at application-meaningful operating 
 
 ### Abstract
 - All three follow: task importance (1 sentence) → incumbent limitation (1-2 sentences) → our approach (1-2 sentences) → results with numbers (1-2 sentences).
-- Quantified claims are mandatory: 3DGS states real-time rendering with quality equal to the best prior method; D4RT states the unified architecture and its joint outputs. No benchmark paper ships an abstract without numbers.
+- For a quantitative claim, report a measured comparison with its conditions. For a proposed experiment, state the question and evaluation design.
 
 ### Introduction
 - 3DGS: ends the opening paragraph with the trade-off statement, then the contribution paragraph lists exactly 3 contributions matching the 3 method components.
@@ -135,6 +164,6 @@ How to apply: report your efficiency result at application-meaningful operating 
    - 与用户目标 venue 和论文类型匹配的高引用论文
 2. **分析前先验证（关键坑点）**：下载 PDF 后必须打开确认首页标题与预期论文一致。曾发生 arXiv ID 一位之差（2311.16481 实为 D-SCL 论文，正确的 Mip-Splatting 是 2311.16493）导致错误论文在缓存中存放数月未被发现。验证链：arXiv ID → 标题 → 作者，三者对齐后才可提取文本。
 3. **提取与结构映射**：用 pymupdf/fitz 提取全文（对双栏 PDF 有效），先映射章节骨架（摘要 / 引言 / 相关工作 / 方法 / 实验 / 局限 / 结论）并记录行号，再逐节精读。
-4. **带证据提炼模式**：每个模式必须包含 (a) 模式名 (b) 论文原文直接引用 (c) "how to apply" 应用指引。没有原文引用的模式是推测，不是校准。
+4. **记录可复核的出处**：记下论文标识、章节、表达所起的作用，以及迁移它需要的证据。手册已收录的例句可用 DOI 和段落定位；技能中保存提炼后的写法和独立示范。
 5. **重点记录论文的自我定位手法**：teaser 图策略、trade-off 框定、贡献列表结构、limitations 诚实度——这些跨章节手法是最高价值的提取物。
 6. **更新本文件与路由**：新标杆论文加入上方 Benchmark Papers 表；保持每个模式可对照源 PDF 的 arXiv ID 证伪。
