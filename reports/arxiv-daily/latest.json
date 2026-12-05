@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-04",
-  "retrieved_at": "2026-12-04T10:56:28.071465+00:00",
+  "date": "2026-12-05",
+  "retrieved_at": "2026-12-05T03:22:13.073113+00:00",
   "status": "complete",
   "window_days": 3,
   "known_arxiv_ids": 1057,
-  "count": 30,
+  "count": 25,
   "queries": [
     {
-      "query": "all:\"gaussian splatting\" AND submittedDate:[202612011056 TO 202612041056]",
+      "query": "all:\"gaussian splatting\" AND submittedDate:[202612020322 TO 202612050322]",
       "status": "complete",
       "pages": 1,
-      "fetched": 29
+      "fetched": 25
     },
     {
-      "query": "all:3dgs AND submittedDate:[202612011056 TO 202612041056]",
+      "query": "all:3dgs AND submittedDate:[202612020322 TO 202612050322]",
       "status": "complete",
       "pages": 1,
-      "fetched": 14
+      "fetched": 11
     }
   ],
   "papers": [
@@ -274,57 +274,6 @@
       "title": "SplatSlopes: A Real2Sim2Real RGB-D Test-Time Training Framework for Humanoid Locomotion on Challenging Terrain",
       "abstract": "We aim to enable humanoid robot locomotion policies trained in simulation to generalize to unseen, real-world environments by overcoming domain shift, also known as closing the sim2real gap. A growing area of research focuses on doing so through test-time training via Real2Sim2Real environment generation. This paradigm is relatively unexplored for photorealistic RGB-based test-time training of RL locomotion policies. Most state-of-the-art Real2Sim2Real frameworks for humanoid locomotion are either limited to depth and proprioception or do not use RGB information to its full potential. In this paper, we demonstrate that 3D Gaussian Splatting can be utilized effectively to generate novel views for RGB-based test-time training and can inform terrain properties. To test the limits of our framework, we finetune and evaluate state-of-the-art humanoid locomotion policies in challenging outdoor terrain with varying geometry and terrain type. Finetuning in our environments leads to more robust locomotion, adaptation to specific scenes without catastrophic forgetting, higher generalization to out of distribution velocities up to $2.0\\,\\mathrm{m\\,s^{-1}}$ and a 23 percentage point increase in success rate on average across a variety of policies, embodiments and environments. Finetuned policies are validated and deployed on a humanoid platform.",
       "published": "2026-12-02",
-      "categories": [
-        "cs.RO"
-      ],
-      "primary": "cs.RO"
-    },
-    {
-      "id": "2612.02961",
-      "title": "ExRaGS: Explaining Radar Observations with Gaussian Splatting for Scene Reconstruction and Synthesis",
-      "abstract": "Scene reconstruction and novel view synthesis enable realistic sensor simulation for autonomous driving, where radar is particularly valuable for its robustness in adverse weather. However, building a reusable radar scene representation is challenging because raw measurements entangle static scene geometry with imaging effects, including motion distortion and structured artifacts. We introduce ExRaGS, an end-to-end Gaussian splatting framework that explains radar observations through a unified forward model of direct-return formation and structured artifact generation. Our differentiable beamwise Gaussian rasterizer accounts for intra-scan motion and FMCW range shifts, allowing a shared scene geometry to explain direct returns across varying acquisition conditions. Within each beam, we model receiver saturation and repeated echoes from the same projected Gaussians via artifact propensities, linking artifact patterns to persistent scene sources rather than absorbing them into the underlying geometry. On Boreas and Oxford Radar RobotCar, ExRaGS achieves state-of-the-art performance in both held-out view synthesis and geometric reconstruction, and improves PSNR by $2.17$ and $2.28\\,\\text{dB}$ over RadarSplat, respectively, when revisiting scenes without further optimization. Evaluations on our real-world recordings further validate consistent scene-level map reuse across distinct trajectories and driving speeds.",
-      "published": "2026-12-02",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.02831",
-      "title": "3D reconstruction and phenotyping of plants in field conditions using drone-based and 360-degree panoramic imaging",
-      "abstract": "Neural 3D reconstruction methods are usually compared by the quality of their rendered images rather than by the quality of the reconstructed geometry, from which plant traits are measured. Plant studies of neural reconstruction have also mostly been conducted indoors. We therefore compared the reconstructed geometry and canopy traits of field-grown soybean and mungbean plants across three imaging platforms and four neural reconstruction methods. The plants were imaged at three different time-points using a handheld smartphone, a drone, and a 360-degree camera on a ground robot, and were reconstructed using Nerfacto, Instant-NGP, 3D Gaussian Splatting (3DGS), and 2D Gaussian Splatting (2DGS). We used the close-range handheld reconstructions as a reference for the geometry of the drone and 360-degree reconstructions. We also measured the canopy height and projected canopy area of individual plants from the reconstructions. Rendered image quality was a poor indicator of geometric agreement and trait stability. The drone 3DGS reconstructions had high image quality but contained floating geometry above the canopy which affected trait measurements, whereas the Nerfacto reconstructions agreed best with the handheld reference despite their low image quality. The 360-degree robot gave canopy areas close to those from the drone, but not reliable heights. This study shows that neural reconstruction methods for plant phenotyping should therefore be compared by geometric agreement and trait reliability along with rendered image quality. Overall, we found that 2DGS combined high image quality with stable trait measurements, and that drone imaging with 2DGS or Nerfacto is a practical platform for measuring plant traits in the field.",
-      "published": "2026-12-01",
-      "categories": [
-        "cs.CV",
-        "cs.GR"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.02454",
-      "title": "GaussianDiT: 3D Gaussian Scene Generation with Spatial Latent Diffusion",
-      "abstract": "Structured latent diffusion can now generate high fidelity single 3D object Gaussians, while practical scene-level counterparts remain limited in scope and fidelity. We present GaussianDiT, a framework for fast generation of indoor 3D Gaussian scenes via diffusion. We first learn a compact and structured full scene Gaussian encoder by leveraging a pretrained 3DGS foundation model in our generative architecture. We thus construct the GaussianVAE with a hierarchical adaptive decoder that can produce varying number of Gaussian primitives in hierarchically decoded cells. Consequently, the number of latents remains limited, and generation becomes tractable with a single flow transformer. Despite this simple design, we enable several generative applications with improved performance and a large speedup. On a corpus of more than 7,000 indoor scenes, GaussianDiT improves geometric coverage from 40.6% to 64.1% over the autoregressive baseline and yields better completions. Compared to the state-of-the-art GaussianGPT, sampling a scene takes roughly two seconds, which is 458x faster.",
-      "published": "2026-12-01",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.02267",
-      "title": "VersoGS: Editing the Hidden Side of a 3D Gaussian Scene from a Single Image",
-      "abstract": "3D Gaussian Splatting (3DGS) scenes render in real time and are now edited as assets, most directly by editing one rendered view in a 2D image editor. However, one edited view shows only part of the edit. The view hides the far side of the object and does not show whether identical objects elsewhere in the scene should change. Most existing single-image editors fit the scene to views derived from the edit and do not reach hidden surfaces, whereas methods that spread the edit by appearance reach hidden surfaces but also recolor the background. Even so, the view also marks where the edit stops, because every pixel that the user saw and kept unchanged shows a surface that the edit does not reach. We present VersoGS, a feed-forward model that compares every Gaussian with the Gaussians under changed and unchanged pixels and predicts its new color in three stages. The edit scope selects the Gaussians of the edited object, including its hidden side. The color transfer carries a local color map from the changed pixels to these Gaussians. An optional instance propagation extends the edit to hidden copies only when no visible copy keeps its color. Once a scene is encoded, an edit from any view takes about two seconds, without optimization or rendering. On VersoBench, a new benchmark with ground truth for hidden surfaces, VersoGS raises the peak signal-to-noise ratio inside the edited region by 3.7 dB over the best of ten baselines that take a single edited view. On repeated objects, the instance propagation lowers the color error on hidden copies by a third and changes only 2% of the background.",
-      "published": "2026-12-01",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.01678",
-      "title": "LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation",
-      "abstract": "Whole-body humanoid loco-manipulation is crucial and challenging for general-purpose embodied intelligence, requiring the integration of locomotion, dexterous manipulation, and adaptive posture control. However, existing datasets and benchmarks offer limited coverage of these coordinated behaviors or narrow task suites, hindering systematic assessment of humanoid capabilities. We introduce LocoMan, a large-scale dataset and benchmark comprising 121 tasks across six capability categories, emphasizing active lower-body engagement, coordinated manipulation, and long-horizon execution. With immersive whole-body teleoperation, we collect 14,510 human demonstration trajectories involving 301 objects and totaling 42.37 hours of motion. LocoMan is further enriched with diverse visual observations through hybrid rendering across 384 3D Gaussian Splatting scenes and domain randomization. We systematically design and benchmark four downstream evaluation tasks: humanoid policy capability assessment, high- and low-level policy integration, sim-to-real transfer, and unseen-task generalization. Extensive evaluation on representative policies reveals persistent challenges for whole-body coordination, long-horizon execution, and policy-controller compatibility. Real-world evaluation on established corresponding simulated and physical tasks demonstrates zero-shot sim-to-real transfer. The evaluated policies also achieve modest success on unseen tasks involving novel objects and goal combinations. Our benchmark and dataset provide a unified resource for learning whole-body skills and systematically assessing humanoid capabilities and generalization.",
-      "published": "2026-12-01",
       "categories": [
         "cs.RO"
       ],
