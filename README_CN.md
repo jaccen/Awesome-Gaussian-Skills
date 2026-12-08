@@ -10,6 +10,7 @@
 [双语读写手册](docs/reading-writing.html) · [11 月 28 日论文收录明细](reports/arxiv-daily/2026-11-28.md)
 
 **你不需要翻 20 个仓库找 3DGS 论文。这是你唯一需要的那个。**
+
 关于Agent的也有一个开源工程：https://github.com/jaccen/Awesome-Agent-Engineering
 ---
 
