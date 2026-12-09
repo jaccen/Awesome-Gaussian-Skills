@@ -1,25 +1,109 @@
 {
-  "date": "2026-12-08",
-  "retrieved_at": "2026-12-08T07:25:55.512015+00:00",
+  "date": "2026-12-09",
+  "retrieved_at": "2026-12-09T06:29:03.417723+00:00",
   "status": "complete",
   "window_days": 3,
   "known_arxiv_ids": 1057,
-  "count": 18,
+  "count": 21,
   "queries": [
     {
-      "query": "all:\"gaussian splatting\" AND submittedDate:[202612050725 TO 202612080725]",
+      "query": "all:\"gaussian splatting\" AND submittedDate:[202612060629 TO 202612090629]",
       "status": "complete",
       "pages": 1,
-      "fetched": 18
+      "fetched": 21
     },
     {
-      "query": "all:3dgs AND submittedDate:[202612050725 TO 202612080725]",
+      "query": "all:3dgs AND submittedDate:[202612060629 TO 202612090629]",
       "status": "complete",
       "pages": 1,
-      "fetched": 10
+      "fetched": 9
     }
   ],
   "papers": [
+    {
+      "id": "2612.13496",
+      "title": "Sample&Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions",
+      "abstract": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to hallucinations, and those that use the input views locate details by image matching or near a single depth per pixel, which can be unreliable where the reconstruction is inaccurate. Our key insight is that even there, the Gaussians tell us where to look in the input views: along each target ray, their compositing weights define a distribution over candidate depths that carries more information than any single depth. Building on this, we introduce Sample&Fuse, a single-pass, feed-forward enhancer that (1) samples the input views at several depths drawn from this distribution and (2) learns, for each target pixel, how to fuse the sampled colors with the render. Sample&Fuse achieves the highest PSNR among evaluated enhancers on the same renders. A single network trained on renders from one feed-forward model improves unseen backbones without retraining, reducing LPIPS by 38% on average at six input views. It transfers zero-shot to new datasets and 4K renders.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.12859",
+      "title": "Truth from Dreams: Reconciling Generated and Real Views for Monocular Dynamic Gaussian Splatting",
+      "abstract": "Monocular dynamic reconstruction is severely ill-posed, as each dynamic region is observed from a single viewpoint per time step. Camera-controlled video generation can fill in missing views, but its hallucinations can corrupt reconstruction. Therefore, we present Truth from Dreams, a framework that uses generated videos as pseudo observations for monocular dynamic Gaussian Splatting. We place virtual cameras around the dynamic content within a bounded angular deviation from the input views, and generate novel-view videos sequentially. A shared 4D point cloud conditions each generation step and is progressively expanded with generated pixels selected using geometric confidence and view-level consistency. During reconstruction, a learnable real-view visibility scales each Gaussian's opacity only in input views, absorbing conflicts between input and generated supervision while preserving observed textures. Experiments on DyCheck and N3DV show improved reconstruction quality, especially under large viewpoint deviations. Further experiments with different dynamic Gaussian Splatting frameworks and video generation models demonstrate the generality of our approach.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.12850",
+      "title": "XR and AI for Sustainable Building Renovation: An Integrated Measure-Model-Make Approach",
+      "abstract": "Sustainable renovation of existing buildings requires the integration of heterogeneous geometric, thermal, and sensor data with expert knowledge and physical renovation processes. This paper presents an approach combining Extended Reality (XR) and Artificial Intelligence (AI), structured around the stages Measure, Model, and Make. Multimodal building data are integrated into a digital twin that combines point clouds, meshes, computer-aided design (CAD) models, Gaussian splats, and spatial measurements. An immersive interface enables experts to inspect these representations, navigate building-scale environments, visualize temporal data, and perform spatial planning tasks. We report on a current Virtual Reality (VR) demonstrator for constrained placement of a virtual thermal transmittance (U-value) measurement device. The system projects the device onto wall surfaces and evaluates geometric support against measured building geometry. We further outline a planned mixed-initiative workflow in which an AI assistant generates and ranks candidate measurement plans, while deterministic functions verify explicit geometric and data-dependent constraints. Experts review, modify, and approve the proposed plans in XR. The approach is intended to connect diagnostic measurement, AI-assisted planning, and the later planning of robotic renovation processes within a shared spatial environment.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.HC",
+        "cs.AI",
+        "cs.RO"
+      ],
+      "primary": "cs.HC"
+    },
+    {
+      "id": "2612.12680",
+      "title": "GS-Filter: Neural Filtering for Anti-Aliased 3D Gaussian Splatting",
+      "abstract": "3D Gaussian Splatting (3DGS) has revolutionized 3D reconstruction and real-time rendering. However, it remains prone to prominent needle-like artifacts when the sampling frequency shifts, particularly during changes in focal length or camera distance. While existing solutions mitigate such artifacts by imposing constraints on Gaussians' scale during optimization, they often lead to over-blurring and a loss of fine-grained details. To address this, we propose GS-Filter, a lightweight, screen-space neural filter for 3DGS, which is not only plug-and-play but also orthogonal to existing 3DGS anti-aliasing frameworks. Inspired by post-processing techniques (e.g., denoising and anti-aliasing) in real-time rendering, GS-Filter employs a small U-Net backbone to learn the residuals between 3DGS's rendered images and reference images. To fully exploit the neural filtering capability, we introduce an entropy map as an auxiliary input to characterize the anisotropy of the Gaussians. Furthermore, the entropy map serves as a weight mask within the loss function, enabling the model to effectively identify and target salient artifacts. Through these designs, GS-Filter successfully learns to suppress 3DGS's needle-like artifacts while recovering high-fidelity features. To train the network, we construct a large-scale synthetic dataset encompassing diverse scenarios with inadequate geometric and textural reconstruction. Benchmark evaluations demonstrate improved rendering quality, with neural filtering taking approximately 1.5~ms at $800\\times800$ and 2.9~ms at $1920\\times1080$ on an NVIDIA RTX 4090 GPU.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.GR",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "primary": "cs.GR"
+    },
+    {
+      "id": "2612.12569",
+      "title": "Toward Accurate and Generalized Multi-View 3D Object Removal with Diffusion",
+      "abstract": "Multi-view 3D object removal relies on inpainted views with varying reliability. Existing methods either propagate unreliable pseudo-supervision or discard useful observations through binary selection, resulting in inconsistent geometry and degraded cross-view reconstruction quality. In this work, we make an early attempt to propose a novel diffusion-based generative framework capable of learning continuous confidence distributions over inpainted regions, improving cross-view reliability and consistency. Concretely, we initialize view confidence from lightweight 3D Gaussian Splatting and employ NeRF to identify multiple trustworthy confidence distributions. These distributions are distilled into a generative conditional diffusion model; this leads to confidence refinement even on unseen scenes, thus enabling accurate and generalized multi-view object removal. To overcome the challenge of limited high-quality data, we further introduce a synthetic data generation engine for constructing a controlled multi-view object removal dataset that proves vital for improving removal performance. Experiments on synthetic and captured benchmarks demonstrate strong generalization to unseen scenes, with our method consistently outperforming the strongest competing approach on all three datasets and reducing Masked FID and warping error by an average of 20.3% and 20.5%, respectively. Our code and dataset will be released.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.12538",
+      "title": "DCGS: Diffusion-Prior-Guided Controllable Style Transfer for 3D Gaussian Splatting",
+      "abstract": "3D Gaussian Splatting (3DGS) enables efficient, high-fidelity scene representation, creating new opportunities for interactive 3D content editing and artistic creation. However, high-quality and controllable style transfer for 3DGS remains challenging. Existing approaches often use context-agnostic style supervision or image-level masks for local control. Because these signals do not explicitly align style regions with 3D scene semantics, they can yield mismatched style patterns, structural distortions, and style leakage into nearby regions. To address this, we propose DCGS, a diffusion-prior-guided framework for controllable 3DGS style transfer, supporting both global and local stylization. DCGS combines geometry-aware refinement, primitive-level semantic anchoring, and context-aware style matching. It first stabilizes the reconstructed 3DGS by suppressing abnormally broad, low-opacity Gaussian primitives, then lifts user-specified 2D masks into editable Gaussian regions for local control. Finally, a two-stage process uses diffusion priors for color initialization and style optimization, improving stylization quality. Experiments show that, compared with existing NeRF-based and 3DGS-based style transfer methods, DCGS produces faithful artistic textures, maintains stable geometry, reduces semantic mismatches and boundary leakage, and supports flexible local control.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.12248",
+      "title": "Grassmannian Splatting 2: A Needle Tracker Based on $\\Gr(2,4)$ Geometric Rendering",
+      "abstract": "We consider the problem of tracking a needle in two-dimensional B-mode ultrasound imaging and we present a tracker whose state is the three-dimensional pose and velocity of the needle and whose model is purely geometric. A straight shaft moving at constant velocity sweeps out an affine $2$-plane in spacetime, and is therefore exactly one primitive of $\\Gr(2,4)$ Gaussian splatting; its insertion speed is the off-diagonal entry of the covariance on that plane. The expected frame is obtained from the primitive in closed form by two Schur complements, the first on time and the second on the imaging plane. The second is singular for a shaft lying in the plane; it is made well posed by two measured lengths, the radius of the needle and the elevational width of the beam, and it yields a visibility scalar that predicts the brightness of a shaft as it leaves the plane. The needle is tracked by fitting this rendering to each frame, and no component of the model is trained. On B-mode frames from an independent three-dimensional full-wave simulation ($k$-Wave; six insertion regimes, three seeds) the predicted visibility follows the measured brightness of the shaft. Where the tip leaves the slice, and when the needle is lost from view, the tracker has a lower tip error than a 2-D line detector, and it recovers the insertion speed to within about ten per cent. When the needle stays in the imaging plane the detector is slightly more accurate, and at steep insertion the tracker fails, by a mechanism that we identify and remove. No real data are used; the evaluation is on simulated frames only.",
+      "published": "2026-12-08",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.12136",
+      "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
+      "abstract": "With the recent advancement of 4D Gaussian Splatting (4DGS) reconstruction, autonomous driving policies are increasingly trained and evaluated in reconstructed simulation worlds. However, these reconstructions rely on clean, curated data from dedicated autonomous driving datasets, which limits their scale. In-the-wild driving videos are abundant on the web, but they carry no annotations and are obstructed by occluders, reflections and watermarks. To bridge this gap, we present Amodal Gaussian Transformer (AGT), a feed-forward model for amodal 4D reconstruction. It reconstructs the full 4D scene from obstructed driving videos, including the parts that camera-attached occluders hide. As the camera moves, other frames observe part of each occluded region, and no input frame observes the rest. AGT therefore reconstructs the observed part from the input frames in a single forward pass and fills only the unobserved part with generative completion. To train and evaluate the model, we build AmodalDrive, a dataset synthesized from dashcam videos and curated driving datasets. Trained only on the Waymo part of AmodalDrive, AGT outperforms prior feed-forward and per-scene optimization methods by 3 dB in PSNR on its test split. It also transfers to other datasets without fine-tuning and to real in-the-wild driving videos. In closed-loop simulation, scenes reconstructed by AGT are more consistent with a clean reference world than those of the baseline method.",
+      "published": "2026-12-07",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
     {
       "id": "2612.11546",
       "title": "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
@@ -148,59 +232,6 @@
       "title": "CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction",
       "abstract": "Single-particle cryo-EM reconstructs 3D macromolecular structures from noisy 2D projection images. Homogeneous and heterogeneous reconstruction are conventionally treated as separate problems, each addressed by specialized models. We present CryoSHARP, a unified Gaussian-splatting framework for both settings. We represent the specimen with a discrete codebook of independent Gaussian mixtures, each optimized only on the particles assigned to it. Gaussians are allocated according to residual evidence: those whose residual gradients agree across disjoint image subsets are split, and a deferred relocation step repositions Gaussians located in the solvent region. On four real EMPIAR datasets, CryoSHARP improves on CryoSplat at every Gaussian budget, and on the CryoBench heterogeneity benchmarks it ranks first or second on every dataset.",
       "published": "2026-12-06",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.09231",
-      "title": "OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling",
-      "abstract": "The physical world is spatially three-dimensional, yet existing large-scale multimodal models are often built mostly around 1D, 2D and 2.5D modalities. To move toward a more complete and actionable understanding of physical reality, methods that natively model and generate across 1D, 2D, and 3D modalities are desirable. We present OmniDiMM, an any-to-any foundation model trained on diverse 3D including meshes, Gaussian splats, voxels, and NeRFs; 2D such as images; and 1D modalities like text. We develop tokenizers for diverse 3D modalities, such as triplanes of NeRF weights, UDFs, and 3DGS, that convert them into discrete tokens, which enables multimodal masked modeling for joint training. Out of the box, OmniDiMM can directly perform standard tasks such as novel-view image synthesis and 3D generation from images, where it matches or outperforms existing specialized methods. As an any-to-any model, it can also convert between different 3D representations, such as NeRF weights and UDFs, and generate various 3D modalities from 2D inputs, including DINOv2 features and surface normals. Joint training across 3D modalities also leads to improved transfer performance on downstream tasks such as grasping, classification, and object pose prediction. We scale to 1T tokens across 1M objects and a 1B-parameter model. Pretrained models, training code, and the multimodal dataset are available on the project page at https://omnidimm.epfl.ch/",
-      "published": "2026-12-05",
-      "categories": [
-        "cs.CV",
-        "cs.LG"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.09004",
-      "title": "3DGS Compression Framework: A Tutorial for the curious",
-      "abstract": "3DGSComp is a small, readable codec built to teach how 3D Gaussian Splatting (3DGS) scenes are compressed, using simple, well-known building blocks rather than state-of-the-art tools. The framework is developed as part of an effort for tutoring compression of 3D data. To this end, a simple framework is set. The pipeline applies per-channel affine quantization with attribute-specific bit depths, an optional smallest-three quaternion transform, and per-channel static rANS entropy coding. The framework demonstrates how the bitstream in a real codec may form. Hence, the output is a NAL-unit bitstream modelled on the high-level syntax of video codecs: typed, size-prefixed units that a decoder can skip, which keeps the format forward-compatible. Because our purpose is educational, the codec is deliberately simple and hardware-friendly: integer-only entropy decoding, a fixed 32-bit rANS state, and independent channels. You could find the source code regarding this tutorial at https://github.com/hrtavakoli/3DGSComp",
-      "published": "2026-12-05",
-      "categories": [
-        "eess.IV",
-        "cs.MM",
-        "eess.SP"
-      ],
-      "primary": "eess.IV"
-    },
-    {
-      "id": "2612.08949",
-      "title": "SplatStamp: Multi-View Visible Watermarking for Feed-Forward 3D Gaussian Splatting",
-      "abstract": "Adding a source watermark as an image overlay is straightforward, but the overlay is not automatically carried over when the underlying 3D asset is shared and rendered outside original pipelines. This motivates incorporating the watermarking process into the 3D representation itself, yet keeping it legible across views while preserving the surrounding scene appearance remains challenging. When introduced through sparse reconstruction inputs, its visual form may become distorted or indistinct in novel views, while enhancing its visibility can introduce artifacts into the surrounding scene. We introduce SplatStamp, a test-time framework that embeds source watermarks as letter-based stamps in Gaussian representations produced by frozen feed-forward 3D Gaussian Splatting (3DGS) models. Our method optimizes bounded perturbations to sparse input images without updating the reconstruction model. We construct supervision targets by compositing the desired stamp onto original renderings and develop a region-aware marking objective to balance stamp reproduction and scene fidelity. Joint optimization across views encourages the stamp to remain recognizable while limiting changes to the surrounding scene. Experimental results on RealEstate10K and ACID datasets show readable stamps across various views and marking locations, with preserved appearance.",
-      "published": "2026-12-05",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.08858",
-      "title": "EgoLayout: Towards a Structured Human-Understandable Scene Representation from Egocentric Views",
-      "abstract": "When a robot communicates its understanding of a scene to a person, both need a shared reference for where objects are and which way they face. Text descriptions and images can leave users to infer the overall arrangement, while detailed 3D reconstructions can require visual search to locate relevant objects. We present EgoLayout, a compact, object-centric representation that makes positions and headings explicit in a shared egocentric frame. It encodes object positions as integer coordinates on a $5\\times5\\times5$ grid and represents horizontal headings using eight directions spaced $45^\\circ$ apart. In a within-participant study with 16 participants, users reconstructed scene layouts from EgoLayout, text descriptions, multiview images, or 3D Gaussian splatting. With EgoLayout, participants achieved 96.93% spatial relation accuracy, compared with 65.24%--71.68% across the three alternatives. They also reported lower mental demand than with text or images and completed the task faster than with text. To examine whether vision-language models can generate EgoLayout, we introduce EgoLayout-Bench, which evaluates spatial attribute recovery for 7,240 specified objects across 1,584 scenes from two or three egocentric images per scene. Evaluations of ten models show that recovering positions and headings remains challenging. The study demonstrates the value of making object positions and headings explicit for human spatial understanding and highlights the need for more reliable layout generation in embodied human--robot interaction. Our project page is available at https://egolayout.github.io/.",
-      "published": "2026-12-05",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.08790",
-      "title": "PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting",
-      "abstract": "To plan safely or manipulate moving objects, robots and embodied agents must anticipate how a 3D scene will evolve over the next few moments---predicting both where objects move and how they look from new viewpoints before those moments occur. Yet most dynamic 3D Gaussian Splatting (3DGS) models only interpolate between known frames; once forced to forecast unseen future motion without future images, existing predictors fail in opposite ways. Local neural ODEs amplify handheld camera jitter until objects tear apart, while linear extrapolators smooth away sharp limb turns or blow up under shiny reflections. We propose PhotoKoopman-ODE, which pairs a rendering-calibrated, eigenvalue-capped global Koopman branch (ModalPhotoCalib, with blur rollback and $|λ| \\le ρ_{\\max} < 1$) with a stabilized local neural ODE and a past-only adaptive gate (CausalPhotoGate). Across 22 scenes from four causal forecasting benchmarks ($t < 0.8 \\to t \\ge 0.8$), analytical 3D ground truth, and causal pose audits, PhotoKoopman-ODE leads D-NeRF (28.13 dB / 0.0322 LPIPS, +1.06 dB over ODE-GS, 22.3% lower Oracle-ref. 3D error) and HyperNeRF-VRIG (18.38 dB), prevents ODE-GS collapse on NeRF-DS (+2.20 dB) and HyperNeRF-Interp (+2.28 dB, best 0.296 LPIPS), and accelerates online inference by 4.12x (6.10x on broom2) by running the local ODE on only the top 10% active Gaussians.",
-      "published": "2026-12-05",
       "categories": [
         "cs.CV"
       ],
