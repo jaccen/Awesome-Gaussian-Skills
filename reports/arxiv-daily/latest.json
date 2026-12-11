@@ -1,25 +1,138 @@
 {
-  "date": "2026-12-10",
-  "retrieved_at": "2026-12-10T10:11:18.504306+00:00",
+  "date": "2026-12-11",
+  "retrieved_at": "2026-12-11T11:24:48.012892+00:00",
   "status": "complete",
   "window_days": 3,
   "known_arxiv_ids": 1057,
-  "count": 24,
+  "count": 21,
   "queries": [
     {
-      "query": "all:\"gaussian splatting\" AND submittedDate:[202612071011 TO 202612101011]",
+      "query": "all:\"gaussian splatting\" AND submittedDate:[202612081124 TO 202612111124]",
       "status": "complete",
       "pages": 1,
-      "fetched": 23
+      "fetched": 19
     },
     {
-      "query": "all:3dgs AND submittedDate:[202612071011 TO 202612101011]",
+      "query": "all:3dgs AND submittedDate:[202612081124 TO 202612111124]",
       "status": "complete",
       "pages": 1,
-      "fetched": 9
+      "fetched": 8
     }
   ],
   "papers": [
+    {
+      "id": "2612.17335",
+      "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+      "abstract": "Streaming feed-forward 3D Gaussian Splatting (3DGS) processes a stream of input images, enabling scalable reconstruction of long sequences and scene updates as new observations arrive. However, existing methods predict pixel-aligned Gaussians and therefore generate redundant Gaussians in overlapping regions, which make the representation heavy and expensive, accumulate misalignment across chunks, and interfere with one another, corrupting the renderings of other chunks. In this paper, we present ReMemSplat (Retrieval from Token Memory for Gaussian Splatting), which extends query-based feed-forward 3DGS with two memories from which each chunk retrieves information of previous chunks, by rendering and by token selection. Since reconstructed regions need not be generated again, ReMemSplat retrieves previous Gaussians from a 3D Gaussian spatial memory by rendering them into the current views, and initializes queries only in newly observed or poorly reconstructed regions. To better recover these regions, the decoder retrieves relevant tokens from a token memory retrieval. A streaming token refiner further retrieves the existing tokens affected by the current chunk and refines them with the new ones, preventing each chunk from degrading the renderings of the others. Across five datasets, ReMemSplat outperforms offline and streaming baselines, scales to sequence lengths at which offline methods run out of memory, and supports continual scene updates.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.17181",
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "abstract": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.GR"
+      ],
+      "primary": "cs.GR"
+    },
+    {
+      "id": "2612.16999",
+      "title": "Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision",
+      "abstract": "Video diffusion transformers (DiTs), trained on large-scale video data, have been shown to encode rich 3D spatial priors. We show that this latent understanding can be made explicit for novel view synthesis through two lightweight interventions: (1) parallel camera attention adapters that inject relative camera geometry directly into attention through camera-aware positional encoding. (2) a sparse correspondence loss that uses sparse SIFT correspondences verified by known-camera epipolar geometry to directly supervise adapter query-key projections with an InfoNCE objective. Adding only 2.7% trainable parameters to a frozen 1.3B-parameter video DiT, our method generates a variable number of geometrically consistent novel views (up to 20) at arbitrary camera angles from one or more input images in a single end-to-end pass. On the SeVA benchmark, we outperform all prior methods on two of three evaluation splits, achieving up to 28.1 dB PSNR, while being significantly more parameter-efficient than dedicated NVS models. We further show that generated views are geometrically coherent enough for downstream 3D Gaussian Splatting reconstruction, producing 3D scene representations from a single photograph.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16948",
+      "title": "MoG: Exploring Efficient 3D Gaussian Splatting with Mixture of Gaussians via Dynamic Routing",
+      "abstract": "3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high visual quality, but its large number of Gaussians leads to substantial GPU memory consumption and rendering cost. Existing pruning methods typically produce a static set of Gaussians, despite the fact that a Gaussian's contribution can vary significantly across views. In this paper, we propose MoG, a view-adaptive routing framework that dynamically selects Gaussians during rendering. MoG augments each Gaussian with a lightweight 16-byte routing attribute and uses a straight-through estimator to update routing parameters even for suppressed Gaussians, allowing their selection to be revised during training. Experiments show that MoG reduces the average active Gaussians per view by 63% while preserving or even slightly improving rendering quality. Coupled with a memory-efficient runtime design, MoG reduces peak GPU memory usage by 60% compared to vanilla 3DGS, enabling high-quality real-time rendering on resource-constrained hardware.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16913",
+      "title": "SculptGS: Sculpting Gaussian Scene Edits into Refined Meshes",
+      "abstract": "3D scene editing enables users to modify existing 3D content through instructions, providing a convenient way to create 3D assets. Reconstructing edited scenes into refined meshes can further enhance visual realism in game asset creation and shape fidelity in 3D printing. However, existing 2D-prior-guided editing methods fail to translate appearance-level fine details into explicit surface geometry, making it difficult to convert edited Gaussian scenes into refined meshes. To address this limitation, we propose SculptGS, a Gaussian Splatting-based 3D scene editing framework that accurately sculpts local details from the edited appearance into refined meshes. SculptGS first edits the Gaussian scene, leveraging high-fidelity rendering to produce rich visual details, and reconstructs a coarse mesh from the edited scene. Building upon this coarse mesh, we design MegaSculpt to preserve the overall structure while translating local appearance details into vertex displacements, yielding a refined mesh consistent with the edited appearance. We further introduce Gaussian Edit Consensus (GEC) to adaptively modulate Gaussian parameter updates via multi-view supervision reliability, providing more reliable visual guidance for MegaSculpt to sculpt local details. Experimental results demonstrate that SculptGS achieves improvements of 9.3\\% and 28.0\\% in edited appearance quality and mesh quality, respectively, over the corresponding second-best methods, validating the superiority of our approach. Code: https://github.com/fbzahwy/SculptGS",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16838",
+      "title": "TimeResGS: Temporally Resamplable 4D Gaussian Splatting for Volumetric Video",
+      "abstract": "3D reconstruction becomes valuable as a renderable asset by enabling continuous novel-view rendering beyond the captured cameras. For dynamic scenes, this capability should also extend along time, enabling rendering at arbitrary sub-frame moments for high-frame-rate playback, slow motion, and interactive control of volumetric videos. We present TimeResGS, a temporally resamplable 4D Gaussian representation for continuous novel-time and novel-view rendering. Our insight is that reliable temporal resampling requires each Gaussian to persist across multiple neighboring observations and capture complex, continuous motion between them. For motion, instead of representing the entire sequence by deforming a single canonical state or assigning each Gaussian primitive a velocity, we introduce multiple local canonical anchors over time and warp them to query sub-frame times using a time-conditioned motion field, enabling nonlinear motion between frames. For temporal visibility, we introduce a Beta-kernel opacity formulation that adaptively modulates each primitive's contribution within a temporal interval. This flexible profile allows each primitive to maintain sufficient temporal coverage while fading rapidly near the interval boundaries, reducing temporal trailing. Extensive experiments on multiple benchmarks show TimeResGS outperforms prior works, producing plausible sub-frame motion, sharper details, and stronger temporal and multi-view consistency.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16687",
+      "title": "Lifting 2D Stylizers to 3D: Plug-and-Play Style Transfer for Gaussian Splatting",
+      "abstract": "We present StyleLift3D, a plug-and-play feed-forward framework for transferring expressive 2D stylization to existing 3D Gaussian Splatting scenes. Existing methods typically require per-scene optimization or reconstruct a new stylized representation, while independently stylized multi-view images provide inconsistent supervision across viewpoints. StyleLift3D instead lifts such 2D style cues directly into a coherent 3D representation in a single forward pass. Our framework combines three components: Geometry-Aligned Style Lifting aligns multi-view style features with the content scene; Octree-Local Style Fusion establishes fine-grained style-content correspondence through scalable local cross-attention; and Structure-Preserving Gaussian Decoding predicts residual appearance and bounded geometry updates, with optional dynamic splitting for additional capacity. By performing style fusion directly in 3D, StyleLift3D preserves scene structure while maintaining consistent stylization across novel viewpoints. Experiments on diverse scenes, styles, and 2D stylizers demonstrate improved content fidelity, favorable overall user-study preference, efficient single-forward lifting, and plug-and-play compatibility with multiple 2D stylizers, compared with the evaluated optimization-based and feed-forward baselines. The code will be made publicly available upon acceptance.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16541",
+      "title": "LEO-Gaussian: Structure-First Lagrangian-Eulerian Radiative Gaussian Splatting for Continuous-Time Tomographic Reconstruction",
+      "abstract": "Dynamic tomographic reconstruction from sparse projections is highly ill-posed: expressive deformation fields can match measurements while drifting anatomically over time. We propose LEO-Gaussian, a structure-first Lagrangian-Eulerian radiative Gaussian model that allocates center correction and localized covariance residuals through channel-wise splitting. Rather than introducing anchors or factorized fields as new components, our contribution is a channel-semantic allocation for sparse projection inversion: center corrections are weighted toward a low-rank anchor scaffold, while a dense Eulerian field retains complementary log-scale strain and conservative rotation updates. Controlled experiments attribute accuracy primarily to this weighting and anchors primarily to coherent optimization and efficiency. A local Jacobian analysis motivates suppressing redundant transport and stiff rotation. Across public 4D CT benchmarks, LEO-Gaussian improves fidelity, temporal coherence, and runtime over strong neural-field and radiative-Gaussian baselines. Held-out-view, multi-case HFEN/TRE/ROI, noise/jitter, initialization, and real biplane studies further demonstrate local anatomical fidelity, robustness, and reliable unseen-view prediction under clinically practical acquisition constraints. Code is available at https://github.com/loveberryc/LEO-Gaussian.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16406",
+      "title": "WorldWithin: Native 3D Scene Generation in World Space with Video Diffusion Priors",
+      "abstract": "Conventional camera-conditioned video diffusion models generate view-space video latents rather than a persistent world-space scene, requiring post-hoc lifting or reconstruction to obtain an explicit 3D asset. We present WorldWithin, a native 3D scene generator in world space with video diffusion priors. It maintains learnable scene registers alongside video tokens under shared text, image, and camera conditions. Registers interact with one another and integrate multiview video states, while directed self-attention preserves the original video path. An anchor-local decoder maps the resulting scene states to a unified 3D Gaussian scene. Joint learning of video and scene states first uses structured initialization to establish register-to-scene correspondence, then refines geometry and appearance through novel-view differentiable rendering with depth regularization. Scene distillation with video diffusion scoring then reduces the joint video and scene generator to four sampling steps. The video diffusion scorer supplies distribution-matching signals to both direct video latents and latents rendered from the generated 3DGS. WorldWithin achieves strong 3D and photometric consistency for both T2V and I2V, including on single-image-conditioned WorldScore-Static, while producing a scene that can be repeatedly rendered along new camera trajectories.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.16209",
+      "title": "Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting",
+      "abstract": "We propose Splat2View, which models viewpoint utility in a reconstructed 3D Gaussian Splatting (3DGS) scene as a continuous Viewpoint Utility Field (VUF). VUF combines view-dependent rendering reliability and object representativeness, extending 3DGS into a viewability-aware representation. Given an optimized 3DGS and a target specification, Splat2View infers the VUF in a feed-forward manner without requiring the training images or camera poses used for reconstruction. TraceNet predicts training-time observation traces from optimized Gaussian attributes to estimate rendering reliability, while IconNet distills the viewpoint preference of a vision--language model into a directional Gaussian representation to estimate object representativeness. Once constructed, the VUF can be queried efficiently across viewpoints without repeated RGB rendering or image-based model evaluation. Across our evaluation benchmarks, Splat2View achieves a better balance between rendering quality and object representativeness than geometric and image-based methods for optimal view selection, while maintaining competitive visual quality with substantially lower memory cost than image-based methods for camera trajectory generation. Human evaluation further shows strong agreement between VUF-selected viewpoints and user preferences. These results demonstrate that the VUF effectively models viewpoint utility by integrating rendering reliability and object representativeness, and can serve as a reusable viewpoint representation for diverse camera optimization problems.",
+      "published": "2026-12-10",
+      "categories": [
+        "cs.CV",
+        "cs.GR"
+      ],
+      "primary": "cs.CV"
+    },
+    {
+      "id": "2612.15805",
+      "title": "UDH: Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting",
+      "abstract": "Reconstructing accurate geometry with Gaussian Splatting from sparse views remains challenging: limited multi-view supervision allows floaters and misplaced Gaussians to explain the training images, trapping photometric loss in local minima. We introduce UDH, Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting, which periodically generates and selects reliable target depths to guide geometric optimization. UDH learns per-Gaussian uncertainty from inconsistencies measured over nearby virtual-camera renderings, aggregating supervision across all training views. Central to escaping local minima are two uncertainty-guided randomized selection processes: sampling target pixels for depth update and selecting reliable splats to propose depth and normal hypotheses along their viewing rays. Experiments on Tanks and Temples and DTU datasets demonstrate improved surface reconstruction.",
+      "published": "2026-12-09",
+      "categories": [
+        "cs.CV"
+      ],
+      "primary": "cs.CV"
+    },
     {
       "id": "2612.15426",
       "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
@@ -119,153 +232,6 @@
       "title": "Sample&Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions",
       "abstract": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to hallucinations, and those that use the input views locate details by image matching or near a single depth per pixel, which can be unreliable where the reconstruction is inaccurate. Our key insight is that even there, the Gaussians tell us where to look in the input views: along each target ray, their compositing weights define a distribution over candidate depths that carries more information than any single depth. Building on this, we introduce Sample&Fuse, a single-pass, feed-forward enhancer that (1) samples the input views at several depths drawn from this distribution and (2) learns, for each target pixel, how to fuse the sampled colors with the render. Sample&Fuse achieves the highest PSNR among evaluated enhancers on the same renders. A single network trained on renders from one feed-forward model improves unseen backbones without retraining, reducing LPIPS by 38% on average at six input views. It transfers zero-shot to new datasets and 4K renders.",
       "published": "2026-12-08",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.12859",
-      "title": "Truth from Dreams: Reconciling Generated and Real Views for Monocular Dynamic Gaussian Splatting",
-      "abstract": "Monocular dynamic reconstruction is severely ill-posed, as each dynamic region is observed from a single viewpoint per time step. Camera-controlled video generation can fill in missing views, but its hallucinations can corrupt reconstruction. Therefore, we present Truth from Dreams, a framework that uses generated videos as pseudo observations for monocular dynamic Gaussian Splatting. We place virtual cameras around the dynamic content within a bounded angular deviation from the input views, and generate novel-view videos sequentially. A shared 4D point cloud conditions each generation step and is progressively expanded with generated pixels selected using geometric confidence and view-level consistency. During reconstruction, a learnable real-view visibility scales each Gaussian's opacity only in input views, absorbing conflicts between input and generated supervision while preserving observed textures. Experiments on DyCheck and N3DV show improved reconstruction quality, especially under large viewpoint deviations. Further experiments with different dynamic Gaussian Splatting frameworks and video generation models demonstrate the generality of our approach.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.12850",
-      "title": "XR and AI for Sustainable Building Renovation: An Integrated Measure-Model-Make Approach",
-      "abstract": "Sustainable renovation of existing buildings requires the integration of heterogeneous geometric, thermal, and sensor data with expert knowledge and physical renovation processes. This paper presents an approach combining Extended Reality (XR) and Artificial Intelligence (AI), structured around the stages Measure, Model, and Make. Multimodal building data are integrated into a digital twin that combines point clouds, meshes, computer-aided design (CAD) models, Gaussian splats, and spatial measurements. An immersive interface enables experts to inspect these representations, navigate building-scale environments, visualize temporal data, and perform spatial planning tasks. We report on a current Virtual Reality (VR) demonstrator for constrained placement of a virtual thermal transmittance (U-value) measurement device. The system projects the device onto wall surfaces and evaluates geometric support against measured building geometry. We further outline a planned mixed-initiative workflow in which an AI assistant generates and ranks candidate measurement plans, while deterministic functions verify explicit geometric and data-dependent constraints. Experts review, modify, and approve the proposed plans in XR. The approach is intended to connect diagnostic measurement, AI-assisted planning, and the later planning of robotic renovation processes within a shared spatial environment.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.HC",
-        "cs.AI",
-        "cs.RO"
-      ],
-      "primary": "cs.HC"
-    },
-    {
-      "id": "2612.12680",
-      "title": "GS-Filter: Neural Filtering for Anti-Aliased 3D Gaussian Splatting",
-      "abstract": "3D Gaussian Splatting (3DGS) has revolutionized 3D reconstruction and real-time rendering. However, it remains prone to prominent needle-like artifacts when the sampling frequency shifts, particularly during changes in focal length or camera distance. While existing solutions mitigate such artifacts by imposing constraints on Gaussians' scale during optimization, they often lead to over-blurring and a loss of fine-grained details. To address this, we propose GS-Filter, a lightweight, screen-space neural filter for 3DGS, which is not only plug-and-play but also orthogonal to existing 3DGS anti-aliasing frameworks. Inspired by post-processing techniques (e.g., denoising and anti-aliasing) in real-time rendering, GS-Filter employs a small U-Net backbone to learn the residuals between 3DGS's rendered images and reference images. To fully exploit the neural filtering capability, we introduce an entropy map as an auxiliary input to characterize the anisotropy of the Gaussians. Furthermore, the entropy map serves as a weight mask within the loss function, enabling the model to effectively identify and target salient artifacts. Through these designs, GS-Filter successfully learns to suppress 3DGS's needle-like artifacts while recovering high-fidelity features. To train the network, we construct a large-scale synthetic dataset encompassing diverse scenarios with inadequate geometric and textural reconstruction. Benchmark evaluations demonstrate improved rendering quality, with neural filtering taking approximately 1.5~ms at $800\\times800$ and 2.9~ms at $1920\\times1080$ on an NVIDIA RTX 4090 GPU.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.GR",
-        "cs.AI",
-        "cs.CV"
-      ],
-      "primary": "cs.GR"
-    },
-    {
-      "id": "2612.12569",
-      "title": "Toward Accurate and Generalized Multi-View 3D Object Removal with Diffusion",
-      "abstract": "Multi-view 3D object removal relies on inpainted views with varying reliability. Existing methods either propagate unreliable pseudo-supervision or discard useful observations through binary selection, resulting in inconsistent geometry and degraded cross-view reconstruction quality. In this work, we make an early attempt to propose a novel diffusion-based generative framework capable of learning continuous confidence distributions over inpainted regions, improving cross-view reliability and consistency. Concretely, we initialize view confidence from lightweight 3D Gaussian Splatting and employ NeRF to identify multiple trustworthy confidence distributions. These distributions are distilled into a generative conditional diffusion model; this leads to confidence refinement even on unseen scenes, thus enabling accurate and generalized multi-view object removal. To overcome the challenge of limited high-quality data, we further introduce a synthetic data generation engine for constructing a controlled multi-view object removal dataset that proves vital for improving removal performance. Experiments on synthetic and captured benchmarks demonstrate strong generalization to unseen scenes, with our method consistently outperforming the strongest competing approach on all three datasets and reducing Masked FID and warping error by an average of 20.3% and 20.5%, respectively. Our code and dataset will be released.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.12538",
-      "title": "DCGS: Diffusion-Prior-Guided Controllable Style Transfer for 3D Gaussian Splatting",
-      "abstract": "3D Gaussian Splatting (3DGS) enables efficient, high-fidelity scene representation, creating new opportunities for interactive 3D content editing and artistic creation. However, high-quality and controllable style transfer for 3DGS remains challenging. Existing approaches often use context-agnostic style supervision or image-level masks for local control. Because these signals do not explicitly align style regions with 3D scene semantics, they can yield mismatched style patterns, structural distortions, and style leakage into nearby regions. To address this, we propose DCGS, a diffusion-prior-guided framework for controllable 3DGS style transfer, supporting both global and local stylization. DCGS combines geometry-aware refinement, primitive-level semantic anchoring, and context-aware style matching. It first stabilizes the reconstructed 3DGS by suppressing abnormally broad, low-opacity Gaussian primitives, then lifts user-specified 2D masks into editable Gaussian regions for local control. Finally, a two-stage process uses diffusion priors for color initialization and style optimization, improving stylization quality. Experiments show that, compared with existing NeRF-based and 3DGS-based style transfer methods, DCGS produces faithful artistic textures, maintains stable geometry, reduces semantic mismatches and boundary leakage, and supports flexible local control.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.12248",
-      "title": "Grassmannian Splatting 2: A Needle Tracker Based on $\\Gr(2,4)$ Geometric Rendering",
-      "abstract": "We consider the problem of tracking a needle in two-dimensional B-mode ultrasound imaging and we present a tracker whose state is the three-dimensional pose and velocity of the needle and whose model is purely geometric. A straight shaft moving at constant velocity sweeps out an affine $2$-plane in spacetime, and is therefore exactly one primitive of $\\Gr(2,4)$ Gaussian splatting; its insertion speed is the off-diagonal entry of the covariance on that plane. The expected frame is obtained from the primitive in closed form by two Schur complements, the first on time and the second on the imaging plane. The second is singular for a shaft lying in the plane; it is made well posed by two measured lengths, the radius of the needle and the elevational width of the beam, and it yields a visibility scalar that predicts the brightness of a shaft as it leaves the plane. The needle is tracked by fitting this rendering to each frame, and no component of the model is trained. On B-mode frames from an independent three-dimensional full-wave simulation ($k$-Wave; six insertion regimes, three seeds) the predicted visibility follows the measured brightness of the shaft. Where the tip leaves the slice, and when the needle is lost from view, the tracker has a lower tip error than a 2-D line detector, and it recovers the insertion speed to within about ten per cent. When the needle stays in the imaging plane the detector is slightly more accurate, and at steep insertion the tracker fails, by a mechanism that we identify and remove. No real data are used; the evaluation is on simulated frames only.",
-      "published": "2026-12-08",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.12136",
-      "title": "AGT: Amodal 4D Reconstruction from Obstructed Driving Videos",
-      "abstract": "With the recent advancement of 4D Gaussian Splatting (4DGS) reconstruction, autonomous driving policies are increasingly trained and evaluated in reconstructed simulation worlds. However, these reconstructions rely on clean, curated data from dedicated autonomous driving datasets, which limits their scale. In-the-wild driving videos are abundant on the web, but they carry no annotations and are obstructed by occluders, reflections and watermarks. To bridge this gap, we present Amodal Gaussian Transformer (AGT), a feed-forward model for amodal 4D reconstruction. It reconstructs the full 4D scene from obstructed driving videos, including the parts that camera-attached occluders hide. As the camera moves, other frames observe part of each occluded region, and no input frame observes the rest. AGT therefore reconstructs the observed part from the input frames in a single forward pass and fills only the unobserved part with generative completion. To train and evaluate the model, we build AmodalDrive, a dataset synthesized from dashcam videos and curated driving datasets. Trained only on the Waymo part of AmodalDrive, AGT outperforms prior feed-forward and per-scene optimization methods by 3 dB in PSNR on its test split. It also transfers to other datasets without fine-tuning and to real in-the-wild driving videos. In closed-loop simulation, scenes reconstructed by AGT are more consistent with a clean reference world than those of the baseline method.",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.11546",
-      "title": "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
-      "abstract": "Dynamic three-dimensional (3D) reconstruction from colonoscopy video can support mucosal coverage assessment, retrospective review, and navigation. This is difficult because the wall deforms and folds within a narrow lumen. Existing dynamic 3D Gaussian Splatting methods predict deformation per Gaussian and regularize it over Euclidean neighborhoods, which is costly and couples opposite walls. We present ColonGraph, a dynamic Gaussian Splatting method that shares tissue motion along the colon surface through a sparse deformation graph. It links Gaussians by surface orientation and shared node support and lifts these links to a geodesic control-node graph. A shared network predicts motion at these nodes, message passing coordinates them, and learned blending transfers it to the Gaussians. Adaptive local nodes and bounded residuals recover fine deformation, and a time-conditioned appearance branch absorbs moving-light color changes. On DynamicColon, C3VDv2, and EndoMapper, ColonGraph achieved the highest peak signal-to-noise ratio and structural similarity and reduced the DynamicColon Chamfer distance by 76\\% relative to ColonSplat, the strongest baseline. It also trained in less than half the time of ColonSplat, rendered at 72 frames per second on average, and used 1.76~GiB of peak training memory. These results show that sharing motion through a sparse surface-aware graph can improve rendering and geometric accuracy without the cost of per-Gaussian deformation fields. The code and video are available at https://github.com/pairs-lab/colonGS",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.CV",
-        "cs.RO"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.11498",
-      "title": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
-      "abstract": "Humanoid robots need to coordinate locomotion, posture, and dexterous hand actions in human environments, yet collecting demonstrations by teleoperation is costly and hard to scale across embodiments. Simulation is a scalable alternative, but existing humanoid benchmarks assemble scenes from modeled assets rather than real deployment spaces, lack visual and geometric fidelity, focus on rigid and articulated objects, and rarely support cross-embodiment or cross-scene evaluation. To address these challenges, we propose Humanoid World, a comprehensive sim-to-real benchmark for whole-body loco-manipulation and dexterous manipulation. Specifically, we reconstruct 50 scenes from real-world homes, hotels, restaurants, and offices with LiDAR and 3D Gaussian Splatting, and a coding agent builds 1K physically validated assets spanning rigid, articulated, deformable, granular, and liquid interactions. A coding agent also generates demonstrations in these scenes, physically verifying each stage and reusing validated skills across tasks and embodiments. The benchmark provides 100 tasks for multiple humanoids, including 40 foundational interaction, 20 dexterous manipulation, and 40 long-horizon compositional tasks, and supports within-scene, cross-scene, and sim-to-real evaluation. On Humanoid World, representative imitation-learning policies, vision-language-action models, and world action models struggle with long-horizon execution and dexterous manipulation and achieve limited success in unseen scenes. On the real Unitree G1, policies trained in simulation transfer zero-shot to foundational interaction tasks, whereas long-horizon compositional tasks require few-shot fine-tuning on real demonstrations for deployment.",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.RO"
-      ],
-      "primary": "cs.RO"
-    },
-    {
-      "id": "2612.11255",
-      "title": "RGB SLAM with Deep Flow Priors and Per-Pixel Planar Gaussian Representations",
-      "abstract": "RGB SLAM aims to jointly estimate scene geometry and camera poses from an RGB image sequence. The problem becomes even more challenging with a growing demand for novel view synthesis in VR and AR. Recent methods map scenes and estimate camera poses with 3D Gaussian functions by minimizing rendering errors through 3D Gaussian Splatting (3DGS). However, the performance in image rendering and camera pose estimation is still limited due to issues including the lack of depth information, inadequate Gaussians under limited memory, and poor robustness in indoor or outdoor environments. To resolve these issues, we propose an RGB SLAM method. Our key idea is to employ a pretrained flow prior to estimate depth maps and camera poses during tracking, and learn per-pixel planar Gaussian functions for high-fidelity rendering in mapping. We leverage depth maps estimated with the flow prior to bridge tracking and mapping, which are highly parallelized for better efficiency. We report numerical and visual comparisons on widely used benchmarks to evaluate performance and validate our design choices. Extensive evaluations show great advantages over state-of-the-art methods in accuracy and robustness. Project page: https://machineperceptionlab.github.io/FlowPlanar-SLAM-Project .",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.10951",
-      "title": "VoLoDSplat: Voxel-based Hierarchical Feed-forward Gaussian Splatting",
-      "abstract": "Feed-forward Gaussian Splatting has significantly enhanced reconstruction efficiency by predicting Gaussian primitives in a single pass.However, deploying these models in unbounded, urban-scale environments exposes a critical depth-resolution dilemma: uniform spatial voxelization either causes severe sampling aliasing in distant views or incurs prohibitive memory overhead and rendering bottlenecks due to an overwhelming number of redundant primitives. To break this bottleneck, we present VoLoDSplat, the first voxel-based feed-forward framework that natively generates a hierarchical Level-of-Detail (LoD) representation without per-scene optimization. Our core insight is an information-theoretic densification strategy: rather than indiscriminately processing the entire volume, the network dynamically gates spatial densification by evaluating localized feature variance, allocating computational resources strictly to regions with intricate geometric structures. Coupled with a localized cross-level aggregation mechanism, VoLoDSplat intrinsically resolves cross-level spatial conflicts in a single pass. Extensive evaluations on indoor and large-scale outdoor datasets demonstrate that VoLoDSplat successfully transitions feed-forward reconstruction from bounded scenes to on-the-fly, industrial-grade urban simulations, achieving state-of-the-art photometric quality and supports high-fidelity real-time rendering. Code and data for this paper are at https://github.com/pulangk97/VoLoDSplat.",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.10940",
-      "title": "OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination",
-      "abstract": "Achieving generalizable humanoid loco-manipulation across diverse workspaces remains constrained by the scarcity of high-quality robot interaction data and limited onboard observations. Existing methods, often relying on costly real-world data collection and predominantly egocentric observations, struggle to acquire data efficiently and fail to handle body-aware spatial reasoning. This paper proposes OneExo, a real-to-sim-to-real framework that enables scalable humanoid whole-body trajectory synthesis and body-anchored exocentric representation learning through a shared digital twin, using only a single real-world manipulation-only demonstration per task. By integrating 3D Gaussian Splatting with physics simulation, OneExo allows Coarse-Fine Loco-Manipulation Synthesis to efficiently generate global locomotion trajectories while densely augmenting object-centric interactions, with closed-loop whole-body tracking and visual constraints preserving execution fidelity and task observability. To enhance egocentric perception with whole-body spatial context, we introduce Body-Anchored Cross-View Alignment that embeds rendered whole-body poses as visual queries to aggregate body-relevant scene features. Guided by privileged exocentric supervision from the digital twin, the model learns to imagine exocentric robot-scene representations while relying solely on onboard observations and proprioception at deployment. Across four tasks, OneExo synthesizes over 3,200 demonstrations. Fine-tuned solely on this synthetic dataset, GR00T-N1.7 transfers zero-shot to physical Unitree G1 humanoids, outperforming policies trained on limited real-world data by 17.5%. Moreover, integrating BACA into VLA policies consistently boosts average task success across both simulation and real-world evaluations.",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.RO",
-        "cs.AI"
-      ],
-      "primary": "cs.RO"
-    },
-    {
-      "id": "2612.10864",
-      "title": "DMVA-GS: Depth-guided Generalizable 3D Gaussian Splatting with Multi-scale Voxel Attention Fusion",
-      "abstract": "Existing generalizable 3D Gaussian Splatting (3DGS) methods still face several critical challenges: 1) Inaccurate depth estimation often leads to geometric reconstruction errors. 2) The lack of explicit cross-view consistency introduces ambiguities during feature aggregation. 3) The number of Gaussians increases with the number of input views, resulting in overfitting and further limiting generalization performance. To address these limitations, we propose DMVA-GS, a novel multi-scale 3DGS feed-forward inference network. We first enhance the model's robustness in depth prediction by introducing external supervision and by designing a coarse-to-fine prediction network and an improved cost volume. Then, we incorporate geometric consistency constraints via reprojection to strengthen the geometric awareness of our network. In addition, we propose a voxelized representation and a novel voxel attention mechanism that aggregates Gaussians within each voxel, enabling strong control over Gaussian density and mitigating the over-growth problem. Experimental results on the RealEstate10K, ACID, DTU, Real Forward-Facing, NeRF Synthetic, and Tanks and Temples datasets demonstrate that DMVA-GS achieves state-of-the-art performance in cross-dataset generalization. Code is available at https://github.com/XTU-PR-LAB/DMVA-GS.",
-      "published": "2026-12-07",
-      "categories": [
-        "cs.CV"
-      ],
-      "primary": "cs.CV"
-    },
-    {
-      "id": "2612.10824",
-      "title": "PMVSplat: Pyramidal Multi-View Stereo-Based Generalizable 3D Gaussian Splatting",
-      "abstract": "Generalizable 3D Gaussian splatting (3DGS) methods have demonstrated remarkable performance in novel view synthesis, achieving fast rendering speed and high image quality without requiring per-scene optimization. However, their performance degrades significantly when applied to scenes containing large textureless regions, due to ambiguities arising from similar color distributions. To address this limitation, we propose PMVSplat, a pyramidal multi-view stereo (MVS)-based generalizable 3D Gaussian splatting framework that synthesizes novel views in a coarse-to-fine manner. Specifically, multi-scale cost volumes are constructed to formulate multi-resolution 3DGS representations, which are used to render novel views at different scales. To effectively transfer prior knowledge from coarse to fine scales, an online knowledge distillation strategy is introduced to constrain the feature distribution at finer scales to be consistent with that at coarser scales. Furthermore, to enable scale-invariant feature matching, PMVSplat performs cross-scale feature matching during cost volume construction. Experimental results on six mainstream datasets demonstrate the superior generalization capability of the proposed method across diverse scenes. Code is available at https://github.com/XTU-PR-LAB/PMVSplat.",
-      "published": "2026-12-07",
       "categories": [
         "cs.CV"
       ],
