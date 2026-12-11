@@ -124,6 +124,8 @@ MCP 服务器提供 **34 个工具** —— 21 个核心（`import_scene`、`set
 
 **[📖 在线阅读 →](https://jaccen.github.io/Awesome-Gaussian-Skills/spatial-embodied-intelligence.html)**
 
+如果你的视觉 Agent 需要操作浏览器、桌面应用或本地文件，可以参考 [GUI Agent 评测选型](https://github.com/jaccen/Awesome-Agent-Engineering/blob/main/docs/gui-agent-benchmarks-cn.md)。
+
 <div align="center">
 
 <img src="assets/book-intro.png" width="100%" alt="空间与具身智能书籍 — 封面与章节概览">

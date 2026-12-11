@@ -123,6 +123,8 @@ The MCP server exposes **34 tools** — 21 core (`import_scene`, `set_camera`, `
 
 **[📖 Read the Book →](https://jaccen.github.io/Awesome-Gaussian-Skills/spatial-embodied-intelligence.html)**
 
+For evaluations of visual agents in browser and desktop workflows, see the [GUI agent benchmark guide](https://github.com/jaccen/Awesome-Agent-Engineering/blob/main/docs/gui-agent-benchmarks.md).
+
 <div align="center">
 
 <img src="assets/book-intro.png" width="100%" alt="Spatial & Embodied Intelligence Book —Cover & Chapter Overview">
