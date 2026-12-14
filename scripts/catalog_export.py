@@ -86,7 +86,8 @@ def export(root=ROOT, check=False):
     for row in methods:
         writer.writerow([row['name'], row.get('arxiv_id', ''), row.get('venue', ''), row.get('year') or '',
                          row['category'], row.get('desc', ''), row.get('code_url', '')])
-    ab_lines = ['const ABSTRACTS = {']
+    # methods.html owns ABSTRACTS and lazily merges this separate data object.
+    ab_lines = ['const _ABSTRACTS_DATA = {']
     for row in methods:
         ab = abstracts.get(row['name'], {'abstractEn': '', 'abstractCn': ''}).copy()
         metadata = cache.get(row.get('arxiv_id', ''), {})

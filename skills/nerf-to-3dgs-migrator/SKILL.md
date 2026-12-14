@@ -324,7 +324,7 @@ Key changes to the training loop:
 
 ## Knowledge Base
 
-This skill references a knowledge base of 1164 methods across 26 categories (updated for v0.9.15 cycle).
+This skill references a knowledge base of 1292 methods across 26 categories (2026-12-14 snapshot).
 
 ## Rules
 
