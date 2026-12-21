@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-14",
+ "generated_at": "2026-12-21",
  "generator": "scripts/catalog_export.py",
- "count": 1292,
+ "count": 1356,
  "category_count": 26,
  "categories": {
-  "Surface & Rendering": 84,
+  "Surface & Rendering": 88,
   "CAD & Reverse Engineering": 24,
-  "Embodied AI & Robotics": 58,
-  "SLAM": 68,
+  "Embodied AI & Robotics": 60,
+  "SLAM": 71,
   "Security": 17,
-  "Foundation": 27,
-  "Language & Semantic": 59,
-  "Dynamic & 4D": 120,
-  "Human & Avatar": 53,
-  "Optimization": 62,
-  "Robustness": 31,
-  "Simulation": 16,
-  "Cross-Domain": 111,
-  "World Models & Spatial Intelligence": 20,
-  "Acceleration": 44,
-  "Feed-Forward": 118,
-  "Autonomous Driving": 40,
-  "HDR & Relighting": 36,
-  "Editing": 58,
-  "Generation": 51,
+  "Foundation": 28,
+  "Language & Semantic": 60,
+  "Dynamic & 4D": 130,
+  "Human & Avatar": 55,
+  "Optimization": 64,
+  "Robustness": 33,
+  "Simulation": 17,
+  "Cross-Domain": 122,
+  "World Models & Spatial Intelligence": 24,
+  "Acceleration": 47,
+  "Feed-Forward": 122,
+  "Autonomous Driving": 44,
+  "HDR & Relighting": 37,
+  "Editing": 60,
+  "Generation": 52,
   "Super Agents & Agentic AI": 23,
-  "Compression & Streaming": 74,
+  "Compression & Streaming": 78,
   "Sparse-View": 35,
-  "Large-Scale": 27,
+  "Large-Scale": 29,
   "AIGC Content Creation": 23,
   "Ontology & Knowledge Representation": 13
  },
@@ -82,7 +82,7 @@
    "venue": "arXiv",
    "year": 2026,
    "category": "Surface & Rendering",
-   "desc": "We present 3D Surface Splatting (3DSS), the first differentiable surface splatting renderer for physically-based inverse rendering from multi-view images. Our central insight is that the surface se...",
+   "desc": "Groups surfels by overlap along the depth axis and composites layers using coverage derived from elliptical weighted average kernels.",
    "code_url": "",
    "sources": [
     "csv",
@@ -90,8 +90,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:25.151217+00:00",
-    "source_url": "https://arxiv.org/abs/2605.05876",
+    "checked_at": "2026-12-21T09:10:17.580799+00:00",
+    "source_url": "https://arxiv.org/abs/2605.05876v4",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -336,7 +336,7 @@
    "venue": "arXiv",
    "year": 2026,
    "category": "Surface & Rendering",
-   "desc": "3D shape completion with DINOv2-distilled semantic priors + state space model",
+   "desc": "Distills multiview DINO features into voxel-aligned semantic priors for completing partially observed 3D shapes.",
    "code_url": "",
    "sources": [
     "csv",
@@ -344,8 +344,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:45.483569+00:00",
-    "source_url": "https://arxiv.org/abs/2605.26949",
+    "checked_at": "2026-12-21T09:10:17.580799+00:00",
+    "source_url": "https://arxiv.org/abs/2605.26949v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -418,12 +418,12 @@
    "title": "Elastic Triangle Splatting"
   },
   {
-   "name": "G2ARD-GS",
+   "name": "GARD-GS",
    "arxiv_id": "2608.05704",
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Surface & Rendering",
-   "desc": "Geometry-guided distillation method that converts a dense Gaussian prior instantiated either as a training-free point-cloud lift or a trained GS model into a compact, reusable representation",
+   "desc": "Fits Gaussians to local point-cloud neighborhoods, merges them before training and distills their appearance in one optimization stage.",
    "code_url": "",
    "sources": [
     "csv",
@@ -431,13 +431,17 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.05704",
+    "checked_at": "2026-12-21T09:10:17.580799+00:00",
+    "source_url": "https://arxiv.org/abs/2608.05704v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "G$^2$ARD-GS: Geometry-Guided Anchor-Regularized Gaussian Splatting Distillation"
+   "title": "GARD-GS: Geometry-Guided Anchor-Regularized Distillation from Point Clouds to Gaussian Splatting",
+   "aliases": [
+    "G2ARD-GS",
+    "G$^2$ARD-GS: Geometry-Guided Anchor-Regularized Gaussian Splatting Distillation"
+   ]
   },
   {
    "name": "G2SR",
@@ -511,7 +515,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Surface & Rendering",
-   "desc": "Predicts representations of held-out Gaussian token blocks from visible context",
+   "desc": "Predicts a distribution over latent representations of masked Gaussian regions, using the variance to model uncertainty.",
    "code_url": "",
    "sources": [
     "csv",
@@ -519,13 +523,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:40.853026+00:00",
-    "source_url": "https://arxiv.org/abs/2608.15651",
+    "checked_at": "2026-12-21T09:10:17.580799+00:00",
+    "source_url": "https://arxiv.org/abs/2608.15651v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "Gaussian-JEPA: Joint-Embedding Predictive Learning for 3D Gaussian Splats"
+   "title": "Gaussian-JEPA: Probabilistic Latent Prediction for Self-Supervised Learning on 3D Gaussian Splats",
+   "aliases": [
+    "Gaussian-JEPA: Joint-Embedding Predictive Learning for 3D Gaussian Splats"
+   ]
   },
   {
    "name": "GaussianRenderFormer",
@@ -559,8 +566,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.05124",
+    "checked_at": "2026-12-21T09:10:17.580799+00:00",
+    "source_url": "https://arxiv.org/abs/2606.05124v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -1818,8 +1825,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:54.218727+00:00",
-    "source_url": "https://arxiv.org/abs/2609.18473",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2609.18473v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -1862,8 +1869,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.01891",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2606.01891v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -1906,8 +1913,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.04842",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2608.04842v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -1950,8 +1957,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.05058",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2606.05058v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -2157,7 +2164,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Embodied AI & Robotics",
-   "desc": "Fast quadrotor flight requires safe obstacle avoidance under tight onboard compute limits",
+   "desc": "Uses collision-cone barrier functions and actuator-aware quadrotor dynamics to filter flight commands in Gaussian scenes.",
    "code_url": "",
    "sources": [
     "csv",
@@ -2165,8 +2172,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:22.747627+00:00",
-    "source_url": "https://arxiv.org/abs/2607.01200",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2607.01200v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -2470,8 +2477,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:25.151217+00:00",
-    "source_url": "https://arxiv.org/abs/2605.00408",
+    "checked_at": "2026-12-21T09:10:03.559744+00:00",
+    "source_url": "https://arxiv.org/abs/2605.00408v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -2684,8 +2691,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.13143",
+    "checked_at": "2026-12-21T09:09:56.435552+00:00",
+    "source_url": "https://arxiv.org/abs/2608.13143v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -2815,8 +2822,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:06.723888+00:00",
-    "source_url": "https://arxiv.org/abs/2602.09153",
+    "checked_at": "2026-12-21T09:09:56.435552+00:00",
+    "source_url": "https://arxiv.org/abs/2602.09153v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -3720,8 +3727,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:30.783002+00:00",
-    "source_url": "https://arxiv.org/abs/2605.10760",
+    "checked_at": "2026-12-21T09:09:51.325434+00:00",
+    "source_url": "https://arxiv.org/abs/2605.10760v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -4047,8 +4054,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:25.151217+00:00",
-    "source_url": "https://arxiv.org/abs/2605.07351",
+    "checked_at": "2026-12-21T09:09:51.325434+00:00",
+    "source_url": "https://arxiv.org/abs/2605.07351v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -4441,8 +4448,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:45.483569+00:00",
-    "source_url": "https://arxiv.org/abs/2605.29583",
+    "checked_at": "2026-12-21T09:09:51.325434+00:00",
+    "source_url": "https://arxiv.org/abs/2605.29583v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -5013,7 +5020,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Foundation",
-   "desc": "Topological GS for high-dimensional data embedding; ARAP prior + tangent space alignment via Procrustes; topology-aware loss",
+   "desc": "Fits a Gaussian to each projected sample using neighborhood geometry in the original high-dimensional space to constrain its center, shape and orientation.",
    "code_url": "",
    "sources": [
     "csv",
@@ -5021,13 +5028,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.17011",
+    "checked_at": "2026-12-21T09:09:45.373018+00:00",
+    "source_url": "https://arxiv.org/abs/2605.17011v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "Topo-GS: Continuous Volumetric Embedding of High-Dimensional Data via Topological Gaussian Splatting"
+   "title": "Topo-GS: Continuous Rendering of 3D Projections with Neighborhood-Fitted Gaussians",
+   "aliases": [
+    "Topo-GS: Continuous Volumetric Embedding of High-Dimensional Data via Topological Gaussian Splatting"
+   ]
   },
   {
    "name": "UniTriSplat",
@@ -5241,8 +5251,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T15:22:30.525330+00:00",
-    "source_url": "https://arxiv.org/abs/2308.04079",
+    "checked_at": "2026-12-21T09:09:45.373018+00:00",
+    "source_url": "https://arxiv.org/abs/2308.04079v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -5653,8 +5663,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.10057",
+    "checked_at": "2026-12-21T09:09:39.792858+00:00",
+    "source_url": "https://arxiv.org/abs/2608.10057v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -5718,8 +5728,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:54.218727+00:00",
-    "source_url": "https://arxiv.org/abs/2609.18898",
+    "checked_at": "2026-12-21T09:09:39.792858+00:00",
+    "source_url": "https://arxiv.org/abs/2609.18898v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -5732,7 +5742,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Language & Semantic",
-   "desc": "Dual-opacity primitives decoupling visual existence from instance occupancy for object-aware 3DGS",
+   "desc": "Separates instance opacity from visual opacity and uses multiview mask consensus to correct discrete Gaussian instance labels.",
    "code_url": "",
    "sources": [
     "csv",
@@ -5740,13 +5750,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.20044",
+    "checked_at": "2026-12-21T09:09:39.792858+00:00",
+    "source_url": "https://arxiv.org/abs/2605.20044v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "OP2GS: Object-Aware 3D Gaussian Splatting with Dual-Opacity Primitives"
+   "title": "OP2GS: Feature-Free Gaussian Splatting with Dual Opacity for 3D Instance Segmentation",
+   "aliases": [
+    "OP2GS: Object-Aware 3D Gaussian Splatting with Dual-Opacity Primitives"
+   ]
   },
   {
    "name": "OpenGaFF",
@@ -6147,8 +6160,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:06.723888+00:00",
-    "source_url": "https://arxiv.org/abs/2603.09632",
+    "checked_at": "2026-12-21T09:09:39.792858+00:00",
+    "source_url": "https://arxiv.org/abs/2603.09632v6",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -7217,8 +7230,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:30.783002+00:00",
-    "source_url": "https://arxiv.org/abs/2605.11427",
+    "checked_at": "2026-12-21T09:09:34.698162+00:00",
+    "source_url": "https://arxiv.org/abs/2605.11427v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -8125,7 +8138,7 @@
    "venue": "NeurIPS 2024",
    "year": 2024,
    "category": "Dynamic & 4D",
-   "desc": "HDR-specific GS luminance encoding + fast tonemapping for 1000x HDR view synthesis",
+   "desc": "Fits HDR color with spherical harmonics and uses a learned tone mapper and parallel rasterization to generate HDR and exposure-conditioned LDR views.",
    "code_url": "https://github.com/caiyuanhao1998/HDR-GS",
    "sources": [
     "csv",
@@ -8133,8 +8146,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:32:35.926386+00:00",
-    "source_url": "https://arxiv.org/abs/2405.15125",
+    "checked_at": "2026-12-21T09:09:28.863562+00:00",
+    "source_url": "https://arxiv.org/abs/2405.15125v5",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -8155,8 +8168,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:32:54.606357+00:00",
-    "source_url": "https://arxiv.org/abs/2411.07541",
+    "checked_at": "2026-12-21T09:09:28.863562+00:00",
+    "source_url": "https://arxiv.org/abs/2411.07541v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -8498,7 +8511,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Human & Avatar",
-   "desc": "Part-aware articulated mesh field with restricted Delaunay remeshing + bidirectional vertex-wise motion consistency",
+   "desc": "Reconstructs articulated objects as connected triangle meshes with part-specific rigid motion inferred from multiview observations of two states.",
    "code_url": "",
    "sources": [
     "csv",
@@ -8506,8 +8519,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:30.783002+00:00",
-    "source_url": "https://arxiv.org/abs/2605.16582",
+    "checked_at": "2026-12-21T09:09:23.772131+00:00",
+    "source_url": "https://arxiv.org/abs/2605.16582v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -8698,8 +8711,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.01726",
+    "checked_at": "2026-12-21T09:09:23.772131+00:00",
+    "source_url": "https://arxiv.org/abs/2608.01726v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -9591,8 +9604,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:25.151217+00:00",
-    "source_url": "https://arxiv.org/abs/2605.06876",
+    "checked_at": "2026-12-21T09:09:18.559257+00:00",
+    "source_url": "https://arxiv.org/abs/2605.06876v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -9939,8 +9952,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:06.723888+00:00",
-    "source_url": "https://arxiv.org/abs/2511.04283",
+    "checked_at": "2026-12-21T09:09:18.559257+00:00",
+    "source_url": "https://arxiv.org/abs/2511.04283v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -10342,12 +10355,12 @@
    "title": "Faster 3D Gaussian Splatting Convergence via Structure-Aware Densification"
   },
   {
-   "name": "TangoGS",
+   "name": "TailorGS",
    "arxiv_id": "2609.31248",
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Optimization",
-   "desc": "Compact Gaussian Splatting across scene scales; capture-derived learning allowance from total pixels after discounting re-observing views + training-quality guided density control; matches best baseline LeGS PSNR with 48% fewer Gaussians on 13 benchmarks, SOTA on 8 large captures",
+   "desc": "Discounts overlapping observations to set a scene-specific growth cap, then uses coverage-weighted self-distillation to select Gaussians for refinement.",
    "code_url": "",
    "sources": [
     "csv",
@@ -10355,13 +10368,17 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:54.218727+00:00",
-    "source_url": "https://arxiv.org/abs/2609.31248",
+    "checked_at": "2026-12-21T09:09:13.357728+00:00",
+    "source_url": "https://arxiv.org/abs/2609.31248v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "Gauss What You Need: Compact Gaussian Splatting Across Scene Scales"
+   "title": "TailorGS: Made-to-Measure Density Control for 3D Gaussian Splatting",
+   "aliases": [
+    "TangoGS",
+    "Gauss What You Need: Compact Gaussian Splatting Across Scene Scales"
+   ]
   },
   {
    "name": "TruncGradGS",
@@ -10892,7 +10909,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Robustness",
-   "desc": "RAW-domain Gaussian splatting seeing through smoke; separates participating medium and ISP in RAW domain",
+   "desc": "Models spatially varying scattered light in linear RAW images to recover a Gaussian scene and synthesize views through indoor smoke.",
    "code_url": "https://github.com/I2WM/FujinSplat",
    "sources": [
     "csv",
@@ -10900,13 +10917,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:47.408061+00:00",
-    "source_url": "https://arxiv.org/abs/2609.06017",
+    "checked_at": "2026-12-21T09:09:13.357728+00:00",
+    "source_url": "https://arxiv.org/abs/2609.06017v4",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "FujinSplat: Seeing Through Smoke with RAW-Domain Gaussian Splatting"
+   "title": "FujinSplat: Seeing Through Smoke with RAW-Domain Novel-View Synthesis",
+   "aliases": [
+    "FujinSplat: Seeing Through Smoke with RAW-Domain Gaussian Splatting"
+   ]
   },
   {
    "name": "GlowGS",
@@ -10936,7 +10956,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Robustness",
-   "desc": "Formulates the combination of these priors as spatial evidence allocation",
+   "desc": "Couples event-guided image restoration with Gaussian reconstruction, using consistency between overlapping views to train both without sharp target images.",
    "code_url": "",
    "sources": [
     "csv",
@@ -10944,13 +10964,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:27.875734+00:00",
-    "source_url": "https://arxiv.org/abs/2607.14990",
+    "checked_at": "2026-12-21T09:09:13.357728+00:00",
+    "source_url": "https://arxiv.org/abs/2607.14990v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "JADE-GS: Joint Allocation of Deblurring Evidence for Event-Assisted 3D Gaussian Splatting"
+   "title": "JADE-GS: Jointly Adaptive Deblurring Evidence via Scene-Conditioned Admission for Event-Assisted 3D Gaussian Splatting",
+   "aliases": [
+    "JADE-GS: Joint Allocation of Deblurring Evidence for Event-Assisted 3D Gaussian Splatting"
+   ]
   },
   {
    "name": "Mind the Gap",
@@ -11485,8 +11508,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.03994",
+    "checked_at": "2026-12-21T09:09:08.139750+00:00",
+    "source_url": "https://arxiv.org/abs/2606.03994v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -11605,7 +11628,7 @@
    "venue": "arXiv",
    "year": 2026,
    "category": "Cross-Domain",
-   "desc": "First aesthetic assessment framework for 3DGS scenes; Aesthetic3D dataset + Aes3DGSNet that predicts scores directly from Gaussian primitives",
+   "desc": "Trains Aes3DGSNet on aesthetic annotations to predict scene-level scores from Gaussian primitives without rendering additional views.",
    "code_url": "",
    "sources": [
     "csv",
@@ -11613,8 +11636,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:25.151217+00:00",
-    "source_url": "https://arxiv.org/abs/2605.05155",
+    "checked_at": "2026-12-21T09:09:08.139750+00:00",
+    "source_url": "https://arxiv.org/abs/2605.05155v5",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -12370,7 +12393,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Cross-Domain",
-   "desc": "Octree-contextual Gaussian splatting framework that explicitly models the order of bounce jointly over Tx/Rx positions and carrier frequencies",
+   "desc": "Anchors Gaussian scattering nodes on an octree and uses tree attention to predict order-specific contributions to multipath propagation.",
    "code_url": "",
    "sources": [
     "csv",
@@ -12378,13 +12401,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.22961",
+    "checked_at": "2026-12-21T09:09:03.045498+00:00",
+    "source_url": "https://arxiv.org/abs/2605.22961v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "OctCGS: Octree-Contextual Gaussian Splatting with Explicit Multi-Order Propagation Modeling for Channel Knowledge Map Construction"
+   "title": "Octree-Context Gaussian Splatting with Multi-Order Propagation for Channel Knowledge Maps",
+   "aliases": [
+    "OctCGS: Octree-Contextual Gaussian Splatting with Explicit Multi-Order Propagation Modeling for Channel Knowledge Map Construction"
+   ]
   },
   {
    "name": "OpenSpatial",
@@ -12615,8 +12641,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.06690",
+    "checked_at": "2026-12-21T09:09:03.045498+00:00",
+    "source_url": "https://arxiv.org/abs/2606.06690v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -12637,8 +12663,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.24290",
+    "checked_at": "2026-12-21T09:09:03.045498+00:00",
+    "source_url": "https://arxiv.org/abs/2605.24290v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -13075,8 +13101,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.07760",
+    "checked_at": "2026-12-21T09:09:03.045498+00:00",
+    "source_url": "https://arxiv.org/abs/2608.07760v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -13530,8 +13556,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.01950",
+    "checked_at": "2026-12-21T09:08:57.913075+00:00",
+    "source_url": "https://arxiv.org/abs/2606.01950v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -13932,8 +13958,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.03120",
+    "checked_at": "2026-12-21T09:08:57.913075+00:00",
+    "source_url": "https://arxiv.org/abs/2606.03120v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14209,8 +14235,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:47.408061+00:00",
-    "source_url": "https://arxiv.org/abs/2609.03613",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2609.03613v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14231,8 +14257,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:59.695792+00:00",
-    "source_url": "https://arxiv.org/abs/2610.09343",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2610.09343v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14297,8 +14323,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:32:54.606357+00:00",
-    "source_url": "https://arxiv.org/abs/2412.00578",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2412.00578v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14428,8 +14454,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.19949",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2605.19949v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14748,8 +14774,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.02191",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2608.02191v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -14936,7 +14962,7 @@
    "venue": "arXiv",
    "year": 2026,
    "category": "Feed-Forward",
-   "desc": "Self-evolving feed-forward models via LoRA without 3D GT",
+   "desc": "Aggregates reconstructions from multiple reference frames and view subsets into a teacher for test-time pose and depth adaptation.",
    "code_url": "https://github.com/hiteacherIamhumble/Free-Geometry",
    "sources": [
     "csv",
@@ -14944,13 +14970,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:14.060913+00:00",
-    "source_url": "https://arxiv.org/abs/2604.14048",
+    "checked_at": "2026-12-21T09:08:50.854342+00:00",
+    "source_url": "https://arxiv.org/abs/2604.14048v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "Free Geometry: Refining 3D Reconstruction from Longer Versions of Itself"
+   "title": "Free Geometry: Refining 3D Reconstruction from Stronger Versions of Itself",
+   "aliases": [
+    "Free Geometry: Refining 3D Reconstruction from Longer Versions of Itself"
+   ]
   },
   {
    "name": "GADA",
@@ -15182,8 +15211,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:22.747627+00:00",
-    "source_url": "https://arxiv.org/abs/2607.11500",
+    "checked_at": "2026-12-21T09:08:44.870056+00:00",
+    "source_url": "https://arxiv.org/abs/2607.11500v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -15270,8 +15299,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:27.875734+00:00",
-    "source_url": "https://arxiv.org/abs/2607.14203",
+    "checked_at": "2026-12-21T09:08:44.870056+00:00",
+    "source_url": "https://arxiv.org/abs/2607.14203v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -15379,8 +15408,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.22190",
+    "checked_at": "2026-12-21T09:08:44.870056+00:00",
+    "source_url": "https://arxiv.org/abs/2605.22190v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -16800,7 +16829,7 @@
    "venue": "arXiv",
    "year": 2026,
    "category": "Autonomous Driving",
-   "desc": "Sparse 3D queries in world space with spatial-temporal fusion + scene graphs for feedforward driving reconstruction",
+   "desc": "Fuses multiview observations at sparse 3D queries and organizes moving instances in a scene graph for driving reconstruction.",
    "code_url": "",
    "sources": [
     "csv",
@@ -16808,8 +16837,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:30.783002+00:00",
-    "source_url": "https://arxiv.org/abs/2605.11594",
+    "checked_at": "2026-12-21T09:11:07.450748+00:00",
+    "source_url": "https://arxiv.org/abs/2605.11594v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -17321,7 +17350,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "HDR & Relighting",
-   "desc": "3D Gaussian Lookup Table for continuous color transformation; replaces grid-based 3D LUT with learnable Gaussian primitives; compact conditional generator CGLUT for multi-style LUT blending; supports localized editing without global retraining",
+   "desc": "Represents color transforms with localized Gaussians in RGB space to support targeted color edits and smooth style blending.",
    "code_url": "",
    "sources": [
     "csv",
@@ -17329,8 +17358,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.19889",
+    "checked_at": "2026-12-21T09:08:14.758412+00:00",
+    "source_url": "https://arxiv.org/abs/2605.19889v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -17893,8 +17922,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:05.766719+00:00",
-    "source_url": "https://arxiv.org/abs/2606.27584",
+    "checked_at": "2026-12-21T09:08:14.758412+00:00",
+    "source_url": "https://arxiv.org/abs/2606.27584v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -18396,8 +18425,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.01493",
+    "checked_at": "2026-12-21T09:08:09.069728+00:00",
+    "source_url": "https://arxiv.org/abs/2606.01493v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -19160,8 +19189,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:05.766719+00:00",
-    "source_url": "https://arxiv.org/abs/2606.24874",
+    "checked_at": "2026-12-21T09:08:03.958779+00:00",
+    "source_url": "https://arxiv.org/abs/2606.24874v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -19182,8 +19211,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:37.858414+00:00",
-    "source_url": "https://arxiv.org/abs/2605.18252",
+    "checked_at": "2026-12-21T09:08:03.958779+00:00",
+    "source_url": "https://arxiv.org/abs/2605.18252v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -19458,7 +19487,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Generation",
-   "desc": "Multi-agent orchestration for single-image 3D scene generation; three-stage pipeline: scene initialization + environment construction + multi-agent refinement; geometry-aware layout predictor from point maps; planner agent dispatches specialist agents for localized revisions",
+   "desc": "Uses geometric constraints to propose indoor scene layouts and selective agent decisions to resolve ambiguous object masks and placements.",
    "code_url": "",
    "sources": [
     "csv",
@@ -19466,13 +19495,17 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.08402",
+    "checked_at": "2026-12-21T09:08:03.958779+00:00",
+    "source_url": "https://arxiv.org/abs/2606.08402v4",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
-    "numerical_results": "not-audited"
+    "numerical_results": "not-audited",
+    "project_url": "https://jhkim0759.github.io/projects/SceneConductor"
    },
-   "title": "SceneConductor: 3D Scene Generation from a Single Image with Multi-Agent Orchestration"
+   "title": "Don't Ask Agents to Do Everything: Selective Agentic Reasoning for Single-Image 3D Indoor Scene Generation",
+   "aliases": [
+    "SceneConductor: 3D Scene Generation from a Single Image with Multi-Agent Orchestration"
+   ]
   },
   {
    "name": "SceneFrom3D",
@@ -19626,12 +19659,12 @@
    }
   },
   {
-   "name": "X-Splat: Gaussian Splatting for 3D CBCT Generation from Single Panoramic Radiograph",
+   "name": "X-Splat: Geometry-Constrained Gaussian Splatting for 3D CBCT Generation from a Single Panoramic X-Ray",
    "arxiv_id": "2607.02099",
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Generation",
-   "desc": "First Gaussian Splatting framework for generating CBCT-like 3D dental volumes from a single PXR",
+   "desc": "Constrains anisotropic Gaussians to move along acquisition rays and voxelizes them to generate a CBCT-like dental volume from a panoramic radiograph.",
    "code_url": "",
    "sources": [
     "csv",
@@ -19639,15 +19672,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:22.747627+00:00",
-    "source_url": "https://arxiv.org/abs/2607.02099",
+    "checked_at": "2026-12-21T09:08:03.958779+00:00",
+    "source_url": "https://arxiv.org/abs/2607.02099v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "X-Splat: Gaussian Splatting for 3D CBCT Generation from Single Panoramic Radiograph",
+   "title": "X-Splat: Geometry-Constrained Gaussian Splatting for 3D CBCT Generation from a Single Panoramic X-Ray",
    "aliases": [
-    "X-Splat"
+    "X-Splat",
+    "X-Splat: Gaussian Splatting for 3D CBCT Generation from Single Panoramic Radiograph"
    ]
   },
   {
@@ -20453,8 +20487,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:45.483569+00:00",
-    "source_url": "https://arxiv.org/abs/2605.25563",
+    "checked_at": "2026-12-21T09:07:58.897962+00:00",
+    "source_url": "https://arxiv.org/abs/2605.25563v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -20616,7 +20650,7 @@
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "Compression & Streaming",
-   "desc": "Dynamic-Static Decomposition via feed-forward GS encoder + optical flow; static regions skip redundant computation; 10 min training; no COLMAP required",
+   "desc": "Learns geometry before motion, freezes and caches static Gaussians, and regularizes the rendering cost of dynamic primitives.",
    "code_url": "",
    "sources": [
     "csv",
@@ -20624,13 +20658,16 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:33:45.483569+00:00",
-    "source_url": "https://arxiv.org/abs/2605.30863",
+    "checked_at": "2026-12-21T09:07:58.897962+00:00",
+    "source_url": "https://arxiv.org/abs/2605.30863v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "DSD-GS: Dynamic-Static Decomposition of Gaussian Splatting for Efficient and High-Fidelity Dynamic Scene Reconstruction"
+   "title": "DSD-GS: Snapshot Dynamic-Static Decomposition of Gaussian Splatting for Efficient Dynamic Scene Reconstruction and Fast Rendering",
+   "aliases": [
+    "DSD-GS: Dynamic-Static Decomposition of Gaussian Splatting for Efficient and High-Fidelity Dynamic Scene Reconstruction"
+   ]
   },
   {
    "name": "DSGS",
@@ -21469,8 +21506,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.02346",
+    "checked_at": "2026-12-21T09:07:51.465973+00:00",
+    "source_url": "https://arxiv.org/abs/2606.02346v1",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -21491,8 +21528,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.05102",
+    "checked_at": "2026-12-21T09:07:51.465973+00:00",
+    "source_url": "https://arxiv.org/abs/2606.05102v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -21665,8 +21702,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T15:22:30.525330+00:00",
-    "source_url": "https://arxiv.org/abs/2311.17245",
+    "checked_at": "2026-12-21T09:07:51.465973+00:00",
+    "source_url": "https://arxiv.org/abs/2311.17245v6",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -22437,12 +22474,12 @@
    "title": "City-Mesh3R: Simulation-Ready City-Scale 3D Mesh Reconstruction from Multi-View Images"
   },
   {
-   "name": "EvoGS",
+   "name": "LiftGS",
    "arxiv_id": "2606.07179",
    "venue": "arXiv",
    "year": 2026,
    "category": "Large-Scale",
-   "desc": "First continuous-layering 3DGS representation for dynamic large-scale scenes",
+   "desc": "Streams a coarse Gaussian set followed by a tree of wavelet-inspired refinements that replace each parent with two children.",
    "code_url": "",
    "sources": [
     "csv",
@@ -22450,13 +22487,17 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:00.269184+00:00",
-    "source_url": "https://arxiv.org/abs/2606.07179",
+    "checked_at": "2026-12-21T09:07:46.234962+00:00",
+    "source_url": "https://arxiv.org/abs/2606.07179v2",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "EvoGS: Constructing Continuous-Layered Gaussian Splatting with Evolution Tree for Scalable 3D Streaming"
+   "title": "Lifting 3D Gaussians: A Wavelet Multiresolution Representation for Scalable Gaussian Splatting Streaming",
+   "aliases": [
+    "EvoGS",
+    "EvoGS: Constructing Continuous-Layered Gaussian Splatting with Evolution Tree for Scalable 3D Streaming"
+   ]
   },
   {
    "name": "GS4City",
@@ -22822,8 +22863,8 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:22.747627+00:00",
-    "source_url": "https://arxiv.org/abs/2607.03819",
+    "checked_at": "2026-12-21T09:07:46.234962+00:00",
+    "source_url": "https://arxiv.org/abs/2607.03819v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
@@ -22941,12 +22982,12 @@
    "title": "PSGS: Text-driven Panorama Sliding Scene Generation via Gaussian Splatting"
   },
   {
-   "name": "UniWorld-View",
+   "name": "UniView",
    "arxiv_id": "2608.04701",
    "venue": "arXiv 2026",
    "year": 2026,
    "category": "AIGC Content Creation",
-   "desc": "Large-baseline novel view synthesis from casually captured monocular media via video diffusion models for immersive content creation.",
+   "desc": "Guides video diffusion with occlusion-aware point-cloud projections and source appearance to synthesize views across large camera baselines.",
    "code_url": "",
    "sources": [
     "csv",
@@ -22954,13 +22995,17 @@
    ],
    "evidence": {
     "metadata": "checked",
-    "checked_at": "2026-10-21T14:34:35.437379+00:00",
-    "source_url": "https://arxiv.org/abs/2608.04701",
+    "checked_at": "2026-12-21T09:07:40.376552+00:00",
+    "source_url": "https://arxiv.org/abs/2608.04701v3",
     "venue": "not-independently-checked",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
    },
-   "title": "UniWorld-View: Large-Baseline View Synthesis via Video Diffusion Models"
+   "title": "UniView: Large-Baseline View Synthesis via Video Diffusion Models",
+   "aliases": [
+    "UniWorld-View",
+    "UniWorld-View: Large-Baseline View Synthesis via Video Diffusion Models"
+   ]
   },
   {
    "name": "VirSqueezer",
@@ -27777,6 +27822,1323 @@
     "checked_at": "2026-12-14T15:12:26.036218+00:00",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "UHR-GS",
+   "arxiv_id": "2612.30578",
+   "title": "UHR-GS: Which Gaussians to Add in 3D Gaussian Splatting from Ultra-High Resolution Aerial Images",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Optimization",
+   "desc": "Ranks densification candidates for ultra-high-resolution aerial images by the additional error reduction each offers given the Gaussians already selected.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30578v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "GraftGS",
+   "arxiv_id": "2612.30480",
+   "title": "GraftGS: Grafting Gaussians by Shape Inheritance and Color Harmonization for 3D Scene Inpainting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Editing",
+   "desc": "Transfers shape priors from retained Gaussians to missing regions, then fixes geometry and regularizes color increments over a surface graph for scene inpainting.",
+   "code_url": "https://github.com/Jaketec-git/GraftGS",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30480v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://jaketec-git.github.io/GraftGS/"
+   }
+  },
+  {
+   "name": "Higher Order Gaussian Splatting",
+   "arxiv_id": "2612.30342",
+   "title": "Higher Order Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Foundation",
+   "desc": "Multiplies Gaussian kernels by stacks of Hermite polynomials to represent blobs, edges and lines in image and volume super-resolution.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30342v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   },
+   "aliases": [
+    "HOGS"
+   ]
+  },
+  {
+   "name": "VanishGS",
+   "arxiv_id": "2612.30187",
+   "title": "VanishGS: Dual-Path Modeling of Primitive Disappearance for Pruning 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Ranks Gaussians for post-training pruning by estimating rendering distortion along opacity decay and geometric collapse directions with a Gauss–Newton approximation.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30187v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Flash4DGS",
+   "arxiv_id": "2612.30011",
+   "title": "Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Activates candidate four-dimensional spherical harmonic bands only when their joint update reduces rendering loss on both disjoint sets of held-out observations.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30011v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SliceGaussian",
+   "arxiv_id": "2612.29604",
+   "title": "SliceGaussian: A Two-Phase Gaussian Optimisation Framework for Slice-Based Volumetric Reconstruction in Electron Microscopy",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Initializes anisotropic Gaussians from volumetric frequencies and structure in electron microscopy slices, then alternates fixed-population fitting with directional subdivision.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29604v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "ActionMeshV2",
+   "arxiv_id": "2612.29558",
+   "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Separates shape identity from motion nodes sampled at Gaussian centers and decodes a Gaussian set for each predicted pose.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29558v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://actionmeshv2.rsabathier.com",
+    "method_source": "https://arxiv.org/pdf/2612.29558v1#page=6"
+   }
+  },
+  {
+   "name": "InstantGS",
+   "arxiv_id": "2612.29510",
+   "title": "InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Acceleration",
+   "desc": "Uses accumulated training statistics to create and prune Gaussians and combines multi-view rasterization with reduced GPU synchronization and memory traffic.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29510v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://jonggul2.github.io/instantgs/"
+   }
+  },
+  {
+   "name": "EndoChrono",
+   "arxiv_id": "2612.29123",
+   "title": "EndoChrono: Time-Anchored Gaussians for Sequential 4D Reconstruction From Endoscopic Video",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Anchors surface Gaussians to their creation times and downweights nonrigid motion when estimating camera poses for sequential reconstruction from endoscopic RGB-D video.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29123v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SceneRoll",
+   "arxiv_id": "2612.29054",
+   "title": "SceneRoll: Stable Unbounded 3D Gaussian Scene Generation with Diffusion Forcing",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Generation",
+   "desc": "Varies noise across latent tokens so a moving diffusion window can revise overlapping parts of a Gaussian scene while extending it.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29054v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://leokeber.github.io/projects/SceneRoll/"
+   }
+  },
+  {
+   "name": "MP-TVGS",
+   "arxiv_id": "2612.29009",
+   "title": "Multi-Part Triplane-based Gaussian Splatting for Efficient Articulable Object Modeling",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Learns anchors and triplane features in canonical space and applies part-wise forward kinematics to model articulated objects with revolute and prismatic joints.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.29009v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Panode",
+   "arxiv_id": "2612.28675",
+   "title": "Panode: World Exploration via Incremental Panoramic Node Generation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Lifts generated RGB-D panoramas into a Gaussian scene, refines recent nodes in a sliding window and plans the next exploration viewpoint.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.28675v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Graft",
+   "arxiv_id": "2612.28181",
+   "title": "Graft: Scaling Gaussian Splatting Training through Gradient Factorization",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Acceleration",
+   "desc": "Factorizes per-view appearance gradients, fuses gradient reconstruction with host optimizer updates and overlaps those updates with GPU backpropagation.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.28181v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "DetailTune4D",
+   "arxiv_id": "2612.27945",
+   "title": "DetailTune4D: A Plug-in for Refining Local Detail in Dynamic Gaussian Models",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Uses trajectories from a pretrained dynamic Gaussian model to coordinate attribute updates among similarly moving primitives and allows asymmetric deformation within selected Gaussians.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.27945v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://lllianggg.github.io/detailtune4d-project/"
+   }
+  },
+  {
+   "name": "RigiTree",
+   "arxiv_id": "2612.27727",
+   "title": "RigiTree: Pose-Free 4D Reconstruction of Dynamic Urban Scenes from a Moving Camera Rig",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Autonomous Driving",
+   "desc": "Uses a shared camera-rig trajectory, cross-camera object tracks and ego-motion compensation to reconstruct urban scenes as 4D Gaussians.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.27727v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "NanoRelive",
+   "arxiv_id": "2612.27224",
+   "title": "NanoRelive: Interactive Video Replay in Real Time",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Surface & Rendering",
+   "desc": "Constructs an editable Gaussian proxy from predicted geometry and combines its renderings with compact scene tokens to guide one-step synthesis for interactive video replay.",
+   "code_url": "https://github.com/fanegg/NanoRelive",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.27224v2",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://fanegg.github.io/nanorelive-page/"
+   }
+  },
+  {
+   "name": "GXSplat",
+   "arxiv_id": "2612.27041",
+   "title": "GXSplat: High performance GPU accelerated 3DGS-based X-ray imaging",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Exploits order-independent X-ray attenuation to remove depth sorting in cone-beam CT projection, coalesces Gaussian–tile key generation and uses approximate AccuTile culling.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.27041v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Ω-GS",
+   "arxiv_id": "2612.26984",
+   "title": "Ω-GS: Learned Directional Culling for 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Acceleration",
+   "desc": "Learns a first-order spherical harmonic gate per Gaussian to skip primitives outside their viewing cones before projection.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26984v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   },
+   "aliases": [
+    "Omega-GS"
+   ]
+  },
+  {
+   "name": "MoWorld-1.5",
+   "arxiv_id": "2612.27264",
+   "title": "MoWorld-1.5: A Reconstruction-Native World Model for Navigable 3D Worlds",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Expands observations through planned exploration and geometric memory, then uses MoSpace to correct outliers and reconstruct a navigable Gaussian scene.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.27264v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "RASplat",
+   "arxiv_id": "2612.26485",
+   "title": "RASplat: Reliability-Aware Gaussian Splatting for Generalizable Human Novel View Synthesis",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Human & Avatar",
+   "desc": "Derives geometric reliability from multiple depth candidates and cross-view consistency and fuses it with 3D geometry to predict human Gaussian attributes.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26485v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "CoFields",
+   "arxiv_id": "2612.26390",
+   "title": "CoFields: Learning Continuous Co-Membership Fields for 3D Instance Segmentation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Language & Semantic",
+   "desc": "Learns Gaussian basis functions connecting pairs of spatial neighborhoods from multiview masks to predict whether two 3D locations belong to the same instance.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26390v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "PanoWorld 2.0",
+   "arxiv_id": "2612.26339",
+   "title": "PanoWorld 2.0: Closing the Loop for Whole-House Reconstruction and Generation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Anchors multiscale features at Gaussian centers to infer room structure from sparse panoramas and uses the editable layout to condition further generation.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26339v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "IPG",
+   "arxiv_id": "2612.26308",
+   "title": "Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Parameterizes Gaussians by their integrals and evaluates their Fourier transforms directly at non-Cartesian MRI samples with a compact coil sensitivity model.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26308v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "name_source": "https://arxiv.org/pdf/2612.26308v1#page=8"
+   },
+   "aliases": [
+    "Integral-Parameterized Gaussians"
+   ]
+  },
+  {
+   "name": "PuzzleGS",
+   "arxiv_id": "2612.26152",
+   "title": "PuzzleGS: Learning Editable Texture Atlases from Object-Centric 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Editing",
+   "desc": "Learns a bidirectional mapping between fixed Gaussian geometry and a shared texture atlas, separating editable albedo from shading and view-dependent residuals.",
+   "code_url": "https://github.com/chengkunli96/PuzzleGS",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.26152v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://chengkunli96.github.io/PuzzleGS/"
+   }
+  },
+  {
+   "name": "ReSurf-Endo",
+   "arxiv_id": "2612.25685",
+   "title": "ReSurf-Endo: Relightable 2D Gaussian Splatting with Progressive Normal Refinement and Cross-Surfel Coupling for Endoscopy",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "HDR & Relighting",
+   "desc": "Progressively refines shading normals on 2D Gaussian surfels and resamples visible surface features in screen space to condition diffuse shading for endoscopic relighting.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25685v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "DeltaTwin-GS",
+   "arxiv_id": "2612.25479",
+   "title": "DeltaTwin-GS for Rate-Constrained Updates to 3D Gaussian Digital Twins",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Ranks groups of Gaussian edits by expected error reduction per byte while accounting for possible changes to unaffected regions.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25479v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "MoMo",
+   "arxiv_id": "2612.25425",
+   "title": "MoMo: Incremental Motion Modeling for Efficient Monocular 4D Gaussian Reconstruction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Starts with one shared motion basis and adds bases where track residuals remain high during monocular dynamic Gaussian reconstruction.",
+   "code_url": "https://github.com/lulu-yunze/MoMo",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25425v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://momo-4d.github.io"
+   }
+  },
+  {
+   "name": "AutoCOLMAP",
+   "arxiv_id": "2612.25372",
+   "title": "AutoCOLMAP: An Agentic Harness for Tuning SfM in 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Optimization",
+   "desc": "Uses capture statistics and metadata to initialize a language agent’s search over COLMAP settings, scoring candidates on held-out views after short 3DGS training runs.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25372v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "MapSplat",
+   "arxiv_id": "2612.25145",
+   "title": "MapSplat: Feed-Forward Geometry Beyond Visible Surfaces",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Feed-Forward",
+   "desc": "Adds a Gaussian prediction head to a multiview geometry model and supervises rendered depths in input and nearby views to infer partially occluded surfaces.",
+   "code_url": "https://github.com/meharkhurana03/mapsplat",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25145v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://meharkhurana03.github.io/mapsplat"
+   }
+  },
+  {
+   "name": "JODY",
+   "arxiv_id": "2612.24861",
+   "title": "JODY: Joint Dynamic Actor Graph and Scene Reconstruction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Jointly reconstructs dynamic Gaussian scenes and actor graphs, using renderings to verify track associations, refine trajectories and recover missing actor states.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.24861v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "PNFSurf",
+   "arxiv_id": "2612.24706",
+   "title": "PNFSurf: Gaussian Surface Reconstruction Guided by Projective Normal Fields",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Surface & Rendering",
+   "desc": "Alternates Gaussian optimization with inference of a projective normal field constrained by neighborhood geometry, visibility and rendered depth.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.24706v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://elezou.github.io/PNFSurf/"
+   }
+  },
+  {
+   "name": "GaMEnhancer",
+   "arxiv_id": "2612.24557",
+   "title": "GaMEnhancer: Efficient Diffusion-Based Continuous Space-Time Video Super-Resolution with Content-Adaptive Gaussian Modeling",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Decodes shared diffusion latents into temporally continuous 2D Gaussians with content-adaptive center placement and time-conditioned feature alignment for video super-resolution.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.24557v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://w-shuoyan.github.io/GaMEnhancer/"
+   }
+  },
+  {
+   "name": "Embodied-AD",
+   "arxiv_id": "2612.24290",
+   "title": "Embodied-AD: Industrial Anomaly Detection through Robotic View Acquisition",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Embodied AI & Robotics",
+   "desc": "Renders aligned defect-free references from Gaussian templates to condition anomaly detection and guide robotic viewpoint selection.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.24290v2",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "StepGauss",
+   "arxiv_id": "2612.24275",
+   "title": "StepGauss: Reconstructing Evolving 3D Scenes from Egocentric Videos",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Pairs a deformable foreground with background Gaussians whose opacity changes at shared adaptive time boundaries while geometry and color remain fixed.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.24275v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "FlexAvatar++",
+   "arxiv_id": "2612.23969",
+   "title": "FlexAvatar++: Reconstructing Animatable Gaussian Head Avatars from a Single Image",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Human & Avatar",
+   "desc": "Synthesizes views with a shared expression from one portrait, reconstructs a static Gaussian head in UV space and predicts expression residuals to animate it.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.23969v2",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://pengc02.github.io/flexavatarpp/"
+   }
+  },
+  {
+   "name": "LargeGS",
+   "arxiv_id": "2612.23870",
+   "title": "LargeGS: Efficient Gaussian Splatting Training for Large-Scale UAV Scene Reconstruction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Large-Scale",
+   "desc": "Sizes rendering buffers and schedules appearance transfers by view, factorizes spherical harmonic gradients and tracks attribute inheritance during aerial scene refinement.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.23870v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Tomori",
+   "arxiv_id": "2612.23843",
+   "title": "Tomori: Constraining Sparse-view Tomography with Geometry-preserving Gaussian Refinement",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Anchors fine Gaussian primitives to coarse parents in sparse-view CT and refines them against projections of increasing bandwidth while enforcing cross-scale geometric consistency.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.23843v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "PivotSplat",
+   "arxiv_id": "2612.23577",
+   "title": "PivotSplat: Geometrically Accurate Feed-Forward Gaussian Splatting from Dense Views",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Feed-Forward",
+   "desc": "Merges similar 3D tokens across dense, unposed views and decodes Gaussians with separate geometry and appearance branches.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.23577v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "TV-GS",
+   "arxiv_id": "2612.23454",
+   "title": "TV-GS: Triplane Video-based Dynamic 3D Gaussian Splatting Representation for 2D Video Coding",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Encodes time-varying neural Gaussian features as triplane videos for standard video codecs and decodes attributes relative to spatial anchors.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.23454v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "HGS-Former",
+   "arxiv_id": "2612.22742",
+   "title": "HGS-Former: Hodge-Filtered Simplicial Reasoning and 2D Gaussian Splatting for Single-Image Deraining",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Renders a rain prior from anisotropic 2D Gaussians and uses Hodge decomposition on their simplicial complex to guide single-image deraining.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22742v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "FoldGI",
+   "arxiv_id": "2612.22691",
+   "title": "FoldGI: Folding Iterative Optimization into Feedforward Prediction and Learned Refinement for Fast 2D Gaussian Image Representation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Feed-Forward",
+   "desc": "Predicts 2D Gaussians on a regular grid and trains a learned optimizer to reproduce multiple teacher updates from image residuals and Gaussian parameter gradients.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22691v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "MambaSplat-4D",
+   "arxiv_id": "2612.22444",
+   "title": "MambaSplat-4D: Rotation-Invariant 4D Classification of Gaussian Splatting Sequences",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Converts equivariant features of Gaussian primitives to rotation-invariant scalars and models the resulting sequences with Mamba for classification.",
+   "code_url": "https://github.com/lumiad-bv/MambaSplat-4D",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22444v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "DAMN-GS",
+   "arxiv_id": "2612.22321",
+   "title": "DAMN-GS: Decoupled Appearance and Motion for Non-rigid Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Groups Gaussians under deformable rectangles that share a rigid motion query and use four corner controls for local warping.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22321v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://mahtaabdn.github.io/damn-gs-page/"
+   }
+  },
+  {
+   "name": "PoseSpecGS",
+   "arxiv_id": "2612.22300",
+   "title": "PoseSpecGS: Pose-Aligned Multimodal Gaussian Splatting with Spectrum-Response Rendering",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Refines auxiliary camera poses against an RGB reconstruction and renders each modality through learned responses to shared Gaussian spectral features.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22300v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://zju3dv.github.io/PoseSpecGS/"
+   }
+  },
+  {
+   "name": "GaLaDrive",
+   "arxiv_id": "2612.22137",
+   "title": "GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Autonomous Driving",
+   "desc": "Fuses camera views into a 3D semantic Gaussian scene, compresses it with an autoencoder and passes predictive context from a world expert to a driving action expert through attention.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.22137v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "RefSift-GS",
+   "arxiv_id": "2612.21736",
+   "title": "RefSift-GS: Reference Sifting in 3D Gaussian Splatting for Novel View Synthesis Under Challenging Illumination",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Robustness",
+   "desc": "Combines pixel reliability with per-Gaussian trust across views to downweight mismatched reference content under challenging illumination.",
+   "code_url": "https://github.com/Tsinghua9/RefSift-GS",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21736v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "GSIP-QA",
+   "arxiv_id": "2612.21627",
+   "title": "GSIP-QA: Gaussian Structural Information Perception for No-Reference 3D Gaussian Splatting Quality Assessment",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Robustness",
+   "desc": "Combines features from rendered views and Gaussian attributes with local chain and closure geometry to estimate perceptual quality without a reference.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21627v2",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "RCGOcc",
+   "arxiv_id": "2612.21626",
+   "title": "RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Autonomous Driving",
+   "desc": "Splits Gaussians according to object scale, fuses splatted features across voxel resolutions and merges motion-aligned primitives for radar-camera occupancy prediction.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21626v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "Fast4DGS",
+   "arxiv_id": "2612.21437",
+   "title": "Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Solves small blockwise Newton systems for each dynamic Gaussian and uses high-error image tiles to guide spatiotemporal supervision and density control.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21437v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "CC-GS",
+   "arxiv_id": "2612.21286",
+   "title": "CC-GS: Low-Memory 3D Gaussian Splatting Training via CPU-GPU Block-Wise Context Compositing",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Large-Scale",
+   "desc": "Caches the color and residual transmittance of other visible blocks so that each block can be optimized separately under a full-image loss.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21286v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SensitiveSplat",
+   "arxiv_id": "2612.21270",
+   "title": "SensitiveSplat: Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self Distillation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Feed-Forward",
+   "desc": "Ranks feed-forward Gaussians by rendering sensitivity and uses self-distillation to support adjustable primitive budgets without per-scene fitting.",
+   "code_url": "https://github.com/BadrinathS/SensitiveSplat_Code",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.21270v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://badrinaths.github.io/SensitiveSplat/"
+   }
+  },
+  {
+   "name": "PlatoGRT",
+   "arxiv_id": "2612.20292",
+   "title": "Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Surface & Rendering",
+   "desc": "Uses two-bounce LiDAR and Gaussian ray tracing to guide novel-view diffusion, then refines the geometry and texture using the generated views.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.20292v1",
+    "checked_at": "2026-12-21T08:47:53.571777+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://platogrt.github.io"
+   },
+   "aliases": [
+    "Plato Gaussian Ray Tracing"
+   ]
+  },
+  {
+   "name": "ROS-EVS",
+   "arxiv_id": "2612.20007",
+   "title": "ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Autonomous Driving",
+   "desc": "Combines complementary Gaussian initialization and selective depth calibration with boundary-preserving surfaces and target-view visibility reasoning for off-trajectory driving views.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.20007v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "AnyGSLoc",
+   "arxiv_id": "2612.19983",
+   "title": "AnyGSLoc: Primitive-Decoupled Visual Localization from Prebuilt Gaussian Scenes",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "SLAM",
+   "desc": "Triangulates verified feature tracks across rendered Gaussian views and selects landmarks by reliability, view coverage and pose information for localization without online rendering.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.19983v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "ObsGS-Loc",
+   "arxiv_id": "2612.19778",
+   "title": "Observation-Supported Geometry for Visual Localization with 3D Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "SLAM",
+   "desc": "Groups feature observations by Gaussian rendering contributions and robustly estimates landmark coordinates across views before refining the camera pose.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.19778v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "LapDiGS",
+   "arxiv_id": "2612.19636",
+   "title": "LapDiGS: Real-Time Anatomy-Consistent Laparoscopic Simulation via Video Diffusion and Relightable Gaussian Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Simulation",
+   "desc": "Fits relightable tissue Gaussians to multiview observations generated by video diffusion and binds the primitives to deforming simulator meshes.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.19636v1",
+    "checked_at": "2026-12-21T08:47:48.721778+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "name_source": "https://arxiv.org/pdf/2612.19636v1#page=1"
+   }
+  },
+  {
+   "name": "AnchorWorld",
+   "arxiv_id": "2612.18458",
+   "title": "AnchorWorld: Spatially Controllable 3D World Generation via Optimal Transport",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "World Models & Spatial Intelligence",
+   "desc": "Aligns spatial text prompts by optimal transport and reconciles Gaussian predictions across overlapping windows by matching voxel and slot indices and redistributing opacity.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.18458v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "ObsOcc",
+   "arxiv_id": "2612.18211",
+   "title": "ObsOcc: Observation-Structured Gaussian Occupancy for Embodied Scenes",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Embodied AI & Robotics",
+   "desc": "Decodes Gaussian queries along camera rays, voxelizes each frame and accumulates semantic evidence along observed paths and endpoints with Dirichlet updates for streaming occupancy mapping.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.18211v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "VITRO",
+   "arxiv_id": "2612.17345",
+   "title": "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Surface & Rendering",
+   "desc": "Traces refracted rays through closed containers, models the object and interior medium separately and uses a refracted visual hull plus diffusion-guided updates to suppress haze.",
+   "code_url": "https://github.com/Sytwu/VITRO",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.17345v1",
+    "checked_at": "2026-12-21T08:51:39.060644+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://sytwu.github.io/VITRO/"
+   }
+  },
+  {
+   "name": "FlowSeed",
+   "arxiv_id": "2612.07130",
+   "title": "FlowSeed: Continuous-Time Contrast-Enhanced CT Synthesis via Organ-Aware Gaussian-Weighted Residual Splatting",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Uses organ-conditioned temporal modulation and a slice-aware Gaussian decoder to render contrast changes relative to a non-contrast CT volume.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.07130v1",
+    "checked_at": "2026-12-21T09:10:30.060500+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "AcouSplat",
+   "arxiv_id": "2612.03694",
+   "title": "AcouSplat: Feed-Forward Acoustic Gaussian Fields for Novel-View Binaural Synthesis",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Predicts depth-anchored acoustic Gaussians and aggregates them at new listener poses to condition a binaural transfer-function decoder.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.03694v1",
+    "checked_at": "2026-12-21T09:10:30.060500+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://cyberiada.github.io/AcouSplat/"
+   }
+  },
+  {
+   "name": "InRaST",
+   "arxiv_id": "2612.10725",
+   "title": "InRaST: Accelerating Gaussian-Splatting SLAM with In-Rasteriser Second-Order Tracking",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "SLAM",
+   "desc": "Accumulates pose normal equations within the rasterizer and uses coarse-to-fine Levenberg–Marquardt updates for tracking with surfels or 3D Gaussians.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.10725v1",
+    "checked_at": "2026-12-21T09:10:30.060500+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://haichuan.evenrobot.com/blog/inrast/",
+    "name_source": "https://arxiv.org/pdf/2612.10725v1#page=1"
+   }
+  },
+  {
+   "name": "Transient Gaussian Field",
+   "arxiv_id": "2612.30769",
+   "title": "Non-line-of-sight imaging via transient Gaussian field",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Cross-Domain",
+   "desc": "Couples a continuous Gaussian field with transient volume rendering to reconstruct hidden scenes from indirect light measurements.",
+   "code_url": "",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.30769v1",
+    "checked_at": "2026-12-21T09:00:43.272838+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited"
+   }
+  },
+  {
+   "name": "SCP-GS",
+   "arxiv_id": "2612.25493",
+   "title": "Panoramic 3D Gaussian Splatting Compression via Spherical RD-Guided SH Reallocation",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Compression & Streaming",
+   "desc": "Weights distortion by spherical footprint and reallocates spherical harmonic bands through reversible swaps for panoramic Gaussian compression.",
+   "code_url": "https://github.com/PPMYfly/SCP-GS",
+   "sources": [
+    "arxiv-daily-reviewed"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "source_url": "https://arxiv.org/abs/2612.25493v1",
+    "checked_at": "2026-12-21T08:54:18.101443+00:00",
+    "technical_claims": "requires-located-primary-evidence",
+    "numerical_results": "not-audited",
+    "project_url": "https://ppmyfly.github.io/SCP-GS-Project/",
+    "name_source": "https://ppmyfly.github.io/SCP-GS-Project/"
    }
   }
  ]

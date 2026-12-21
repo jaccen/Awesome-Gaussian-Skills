@@ -5,9 +5,9 @@
 
 # Awesome Gaussian Skills
 
-### The Most Comprehensive 3D Gaussian Splatting Catalog — 1292 methods, 26 Categories, Interactive Explorer
+### 3D Gaussian Splatting Research Catalog — 1356 methods, 26 Categories, Interactive Explorer
 
-[Bilingual reading and writing handbook](docs/reading-writing.html) · [December 14 review of 181 papers](changelog/2026-12-14.md)
+[Bilingual reading and writing handbook](docs/reading-writing.html) · [December 21 review of 98 candidates · 64 new entries](changelog/2026-12-21.md)
 
 **You shouldn't search 20 repos for 3DGS papers. This is the only one you need.**
 
@@ -26,7 +26,7 @@
 
 [![Stars](https://img.shields.io/github/stars/jaccen/Awesome-Gaussian-Skills?style=for-the-badge&logo=github&color=FFD600)](https://github.com/jaccen/Awesome-Gaussian-Skills/stargazers)
 [![Live Demo](https://img.shields.io/badge/Interactive_Explorer-Online-4caf50.svg)](https://jaccen.github.io/Awesome-Gaussian-Skills/)
-[![Methods](https://img.shields.io/badge/Methods-1292-9cf.svg)](references/3dgs-methods-overview.md)
+[![Methods](https://img.shields.io/badge/Methods-1356-9cf.svg)](references/3dgs-methods-overview.md)
 [![Skills](https://img.shields.io/badge/AI_Skills-18-green.svg)](skills/)
 [![Bug Patterns](https://img.shields.io/badge/Bug_Patterns-104-red.svg)](skills/3dgs-code-reviewer/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -45,7 +45,7 @@
 - [Integrations](#integrations)
 - [Online Book](#-online-book-spatial--embodied-intelligence)
 - [What's New (Oct 2026)](#whats-new-oct-2026)
-- [Knowledge Base](#knowledge-base-1292-methods-26-categories)
+- [Knowledge Base](#knowledge-base-1356-methods-26-categories)
 - [⭐ Featured Skill: cg-paper-writing](#-featured-skill-cg-paper-writing--full-lifecycle-paper-writing-engine)
 - [18 AI-Powered Skills](#18-ai-powered-skills)
 - [Visualization Samples](#visualization-samples)
@@ -81,7 +81,7 @@ Other awesome lists give you paper titles. **We give you paper titles + an AI to
 
 **[Try the Interactive Method Explorer →](https://jaccen.github.io/Awesome-Gaussian-Skills/)**
 
-Search 1292 Methods instantly, filter by category, sort by citations, click any method card for details.
+Search 1356 Methods instantly, filter by category, sort by citations, click any method card for details.
 
 ## Quick Start
 
@@ -136,7 +136,7 @@ For evaluations of visual agents in browser and desktop workflows, see the [GUI 
 > **Embodied Agent = Spatial Representation × Perception × Planning × Action**
 
 <details>
-<summary><b>What's inside — 13 chapters + hands-on prelude & capture SOP, every method name anchored to this repo's real data (1292 Methods, 26 categories, 18 skills), zero fabrication</b></summary>
+<summary><b>What's inside — 13 chapters + hands-on prelude & capture SOP, every method name anchored to this repo's real data (1356 Methods, 26 categories, 18 skills), zero fabrication</b></summary>
 
 | # | Chapter | Focus |
 |---|---------|-------|
@@ -157,7 +157,7 @@ For evaluations of visual agents in browser and desktop workflows, see the [GUI 
 | CH 12 | Capture-to-delivery: the end-to-end pipeline | Ten-stage tool selection & pitfalls, formats & coordinate systems, cost/duration estimates, project failure modes |
 | CH 13 | Industry playbooks: six verticals | Museums & tourism, e-commerce, industrial inspection, AD simulation, embodied robots, surveying & mapping |
 | 附 | Appendix | Datasets, evaluation metrics, delivery-metric conversion & acceptance-report templates |
-| 实 | Practice index: from book to engineering | 18 engineering skills · 34 MCP tools · 1292+ method explorer, chapter-to-runnable-resource mapping |
+| 实 | Practice index: from book to engineering | 18 engineering skills · 34 MCP tools · 1356+ method explorer, chapter-to-runnable-resource mapping |
 | 后记 | Will 3DGS be eaten? | Why explicit representations will be compressed, not consumed |
 
 </details>
@@ -172,7 +172,7 @@ Each chapter ends with hands-on exercises and links back to the repo's method ta
 <details>
 <summary><strong>Why we wrote it (and how it relates to this repo)</strong></summary>
 
-This book is the *narrative layer* over the repo's *data layer*. The repo gives you 1292 method names, abstracts, and 18 engineering skills —but not the through-line that connects them. The book supplies that through-line: it argues *why* 3DGS became the bridge between spatial intelligence and embodied intelligence, and walks every chapter back to concrete methods and skills you can use today. Read the book to understand the map; use the repo to ship the territory.
+This book is the *narrative layer* over the repo's *data layer*. The repo gives you 1356 method names, abstracts, and 18 engineering skills —but not the through-line that connects them. The book supplies that through-line: it argues *why* 3DGS became the bridge between spatial intelligence and embodied intelligence, and walks every chapter back to concrete methods and skills you can use today. Read the book to understand the map; use the repo to ship the territory.
 
 </details>
 
@@ -290,7 +290,7 @@ See the work log in [changelog/2026-10-15.md](changelog/2026-10-15.md) and the r
 New category **AIGC Content Creation** (22 methods; taxonomy 25 → 26): the AI-generated-content
 creation layer over 3DGS — text/image → 3DGS scenes and assets, generative scene reconstruction,
 stylization, artistic fonts, avatars. Anchored by `DiffSplat`, `Dragen3D`, `PSGS`, `Lyra`, `CSD`,
-`SplatFont3D` plus 2026 entries (`VirSqueezer`, `CGGS`, `UniWorld-View`, `OmniStyle-INR`,
+`SplatFont3D` plus 2026 entries (`VirSqueezer`, `CGGS`, `UniView` (formerly UniWorld-View), `OmniStyle-INR`,
 `Flex4DHuman`, `LightHarmony3D`); the pre-existing `CGGS` entry was completed with its arXiv ID
 (2607.03819) and re-categorized. New skill **`research-expert-team`** (17 → 18 skills): a nine-role
 full-cycle research team — idea evaluation, innovation mining, simulated peer review, academic
@@ -345,7 +345,7 @@ Manual admission of **9** new indexed 3DGS methods, taking the library from
 **872 to 881** (+9, +1.0%). Admission includes **Speedy-Splat** (CVPR 2025, precise tile
 intersection + efficient Hessian-based pruning, 6.71× render speedup) and **8** recent September 2026
 papers: `AESplat` (pose-free feed-forward), `AGILE-GS` (anchor-guided NBV), `OC-GS` (irregular turntable),
-`ClearGS` (handheld video), `ChronoFuseGS` (multi-temporal fusion, PG 2026), `TangoGS` (cross-scale
+`ClearGS` (handheld video), `ChronoFuseGS` (multi-temporal fusion, PG 2026), `TailorGS` (formerly TangoGS, cross-scale
 compact), `RRTO-CF3DGS` (COLMAP-free), `Observation-Gram` (SH compression).
 All data carriers (`methods.json` / CSV / `methods.html` / `abstracts.js` / reference doc)
 re-verified at **881**, name sets compared entry by entry. No method name was fabricated.
@@ -438,7 +438,7 @@ Previous (Jul 26): **v0.5.1 —Full Method Audit & 14 New Methods**. Now 789+ Me
 
 <sup>Full changelog: [`changelog/`](changelog/)</sup>
 
-## Knowledge Base (1292 Methods, 26 Categories)
+## Knowledge Base (1356 Methods, 26 Categories)
 
 Use the catalog to find candidate papers. For technical or quantitative claims, query the source-located reading records and follow their edition, section or table, and experimental protocol.
 
@@ -467,50 +467,50 @@ See the [paper reading and evidence workflow](skills/3dgs-paper-reader/reference
 
 | Category | Description | Methods |
 |----------|-------------|---------|
-| Foundation (27) | Core 3DGS representations and basic variants | 3D Representation Survey, 3DGEER, 3DSGS |
-| Optimization (62) | Training objectives, density control, convergence | AdaGScale, AdpSplit, ArtifactWorld |
-| Surface & Rendering (84) | Surface extraction and rendering-formulation innovation | 2D-SuGaR, 3DSS, AmbiSuR |
+| Foundation (28) | Core 3DGS representations and basic variants | 3D Representation Survey, 3DGEER, 3DSGS |
+| Optimization (64) | Training objectives, density control, convergence | AdaGScale, AdpSplit, ArtifactWorld |
+| Surface & Rendering (88) | Surface extraction and rendering-formulation innovation | 2D-SuGaR, 3DSS, AmbiSuR |
 
 **Efficiency & Scale**
 
 | Category | Description | Methods |
 |----------|-------------|---------|
-| Compression & Streaming (74) | Lightweight, mobile, and progressive streaming | CAGS, Clustered Codebook VQ, CodecSplat |
-| Acceleration (44) | Training and inference speedup | 3DGS\u00B3, Axis-Shared Rasterization Accelerator, DDF-GS |
-| Large-Scale (27) | City-scale and distributed scene management | BlitzGS, CaT-GS, City-Level 3D Surface |
-| Feed-Forward (118) | Generalizable single-pass reconstruction (incl. foundation models) | AdaptSplat, AnchorSplat, AnyCity |
+| Compression & Streaming (78) | Lightweight, mobile, and progressive streaming | CAGS, Clustered Codebook VQ, CodecSplat |
+| Acceleration (47) | Training and inference speedup | 3DGS\u00B3, Axis-Shared Rasterization Accelerator, DDF-GS |
+| Large-Scale (29) | City-scale and distributed scene management | BlitzGS, CaT-GS, City-Level 3D Surface |
+| Feed-Forward (122) | Generalizable single-pass reconstruction (incl. foundation models) | AdaptSplat, AnchorSplat, AnyCity |
 
 **Understanding & Semantics**
 
 | Category | Description | Methods |
 |----------|-------------|---------|
-| Language & Semantic (59) | Open-vocabulary 3D understanding and language fields | 3D-GIMP, Consistent Scene Understanding in 3DGS, DGSG-Mind |
-| Generation (51) | Text/condition-driven 3D/4D generation | AniGen, AnySurf, AssetGen |
+| Language & Semantic (60) | Open-vocabulary 3D understanding and language fields | 3D-GIMP, Consistent Scene Understanding in 3DGS, DGSG-Mind |
+| Generation (52) | Text/condition-driven 3D/4D generation | AniGen, AnySurf, AssetGen |
 | AIGC Content Creation (23) | AI-generated content creation: text/image → 3DGS scenes, assets, stylization, artistic fonts | DiffSplat, Dragen3D, PSGS |
-| Autonomous Driving (40) | Driving scene reconstruction and simulation | 3DGS Safety Evaluation for AD, Asset Harvester, CGGS |
+| Autonomous Driving (44) | Driving scene reconstruction and simulation | 3DGS Safety Evaluation for AD, Asset Harvester, CGGS |
 
 **Dynamic & Spatial**
 
 | Category | Description | Methods |
 |----------|-------------|---------|
-| Dynamic & 4D (120) | 4D Gaussians, temporal deformation, physics-integrated dynamics | 3DGS³, AniGS, ClipGStream |
-| HDR & Relighting (36) | HDR capture, relightable and material-aware Gaussians | AlbedoEdit, Ambient-Robust IR, DiffAdapt4DSI |
-| SLAM (68) | Simultaneous localization and mapping | 2DGS-SLAM, Anchor3R, Anythingreality |
+| Dynamic & 4D (130) | 4D Gaussians, temporal deformation, physics-integrated dynamics | 3DGS³, AniGS, ClipGStream |
+| HDR & Relighting (37) | HDR capture, relightable and material-aware Gaussians | AlbedoEdit, Ambient-Robust IR, DiffAdapt4DSI |
+| SLAM (71) | Simultaneous localization and mapping | 2DGS-SLAM, Anchor3R, Anythingreality |
 | Sparse-View (35) | Few-shot and sparse-view reconstruction | DropAnSH-GS, FrameTwin, GeoQuery |
-| World Models & Spatial Intelligence (20) | 3D spatial reasoning, world modeling | ABot-3DWorld 0, APEIRIA, FlashWorld |
+| World Models & Spatial Intelligence (24) | 3D spatial reasoning, world modeling | ABot-3DWorld 0, APEIRIA, FlashWorld |
 | Ontology & Knowledge Representation (13) | Scene graphs, spatial ontologies, neuro-symbolic spatial reasoning | DynamicGSG, SATURN, OntoPlan |
 
 **Applications & Cross-Domain**
 
 | Category | Description | Methods |
 |----------|-------------|---------|
-| Human & Avatar (53) | Animatable human and avatar reconstruction | ArtMesh, CapTalk, COSY |
-| Editing (58) | Interactive and text-guided scene editing | BEA-GS, Capacity-Controlled Stylization, DeSplat |
+| Human & Avatar (55) | Animatable human and avatar reconstruction | ArtMesh, CapTalk, COSY |
+| Editing (60) | Interactive and text-guided scene editing | BEA-GS, Capacity-Controlled Stylization, DeSplat |
 | CAD & Reverse Engineering (24) | CAD fitting, B-rep reconstruction, reverse engineering | 3DCodeBench, ASSEMCAD, BRepCLIP |
-| Cross-Domain (111) | Medical, underwater, remote sensing and other domains | 3DTV, Aes3D, AsyncEvGS |
-| Simulation (16) | Physics simulation and surrogate models | 3DThinkVLA, AGILE, ArtiTwinSplat |
-| Embodied AI & Robotics (58) | Grasping, manipulation, navigation, digital twins | 3DGS Demo Synthesis (IL), ArtGS, Forecast-GS |
-| Robustness (31) | In-the-wild and degradation-robust reconstruction | 3DReflecNet, DelowlightSplat, DualPhys-GS |
+| Cross-Domain (122) | Medical, underwater, remote sensing and other domains | 3DTV, Aes3D, AsyncEvGS |
+| Simulation (17) | Physics simulation and surrogate models | 3DThinkVLA, AGILE, ArtiTwinSplat |
+| Embodied AI & Robotics (60) | Grasping, manipulation, navigation, digital twins | 3DGS Demo Synthesis (IL), ArtGS, Forecast-GS |
+| Robustness (33) | In-the-wild and degradation-robust reconstruction | 3DReflecNet, DelowlightSplat, DualPhys-GS |
 | Security (17) | Watermarking, copyright, forgery detection | 3DEditSafe, 4D-GSW, BitC-3DGS |
 | Super Agents & Agentic AI (23) | Multi-agent LLM systems, 3D/spatial agent integration, agent benchmarks | Octopus v2, SPLATIFY, COLMAR |
 
@@ -683,7 +683,7 @@ Awesome-Gaussian-Skills/
 ├── scripts/                   # build_knowledge_base.py, validate_knowledge_base.py, router_load.py, validate_skill_contract.py
 ├── studio/                    # SplatVerse Studio (bridge + web)
 ├── docs/                      # GitHub Pages interactive explorer
-├── references/                # Knowledge base (1292 Methods, 26 Categories)
+├── references/                # Knowledge base (1356 Methods, 26 Categories)
 ├── Test/                      # Visualization samples
 ├── changelog/                 # Version history
 └── assets/                    # Project images
@@ -715,7 +715,7 @@ Contributions welcome! See [Contributing Guide](CONTRIBUTING.md).
   title = {Awesome Gaussian Skills: 3D Spatial Intelligence Open-Source Toolbox for 3D Gaussian Splatting Research},
   year = {2026},
   url = {https://github.com/jaccen/Awesome-Gaussian-Skills},
-  note = {1292 indexed methods across 26 categories, 18 AI agent skills, and an MCP server with 34 tools}
+  note = {1356 indexed methods across 26 categories, 18 AI agent skills, and an MCP server with 34 tools}
 }
 ```
 
@@ -729,7 +729,7 @@ Complementary projects — we recommend all of them:
 - [Awesome3DGS/3D-Gaussian-Splatting-Papers](https://github.com/Awesome3DGS/3D-Gaussian-Splatting-Papers) — comprehensive paper collection
 - All 3DGS researchers whose papers form our knowledge base
 
-> They catalog the ecosystem for humans; this repo makes it consumable by AI agents — 1292 indexed records, 18 skills, 34 MCP tools.
+> They catalog the ecosystem for humans; this repo makes it consumable by AI agents — 1356 indexed records, 18 skills, 34 MCP tools.
 
 ## License
 
@@ -766,8 +766,8 @@ Buy us a coffee
 <!-- research-reliability:start -->
 ## Evidence and reliable use
 
-The 2026-12-14 registry snapshot contains **1292 research records** in **26 categories**.
-**1185** have distinct arXiv IDs with checked metadata. **107** still require a primary-source review.
+The 2026-12-21 registry snapshot contains **1356 research records** in **26 categories**.
+**1249** have distinct arXiv IDs with checked metadata. **107** still require a primary-source review.
 These counts are not a claim that all venues, technical descriptions or results have
 been independently verified. See [evidence coverage](data/evidence-audit.json).
 

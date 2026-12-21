@@ -209,7 +209,7 @@ When generating timelines that include 2026 methods, highlight these as landmark
 | TRELLIS.2 | CVPR 2026 Best Student Paper | Structured 3D generation | Best Student Paper marker |
 | SAM 3D | CVPR 2026 | 3D segmentation foundation | Highlighted method |
 
-Knowledge base: 1292 methods across 26 categories (2026-12-14 snapshot).
+Knowledge base: 1356 methods across 26 categories (2026-12-21 snapshot).
 
 ### API — Static Timeline
 

@@ -267,7 +267,7 @@ CVPR 2026 accepted 116 3DGS-related papers, creating a surge of patentable innov
 3. Articulated 3DGS methods generate IP around interaction primitives and joint representations
 4. File early -- the dense publication cohort means similar innovations may appear concurrently
 
-Knowledge base: 1292 methods across 26 categories (2026-12-14 snapshot).
+Knowledge base: 1356 methods across 26 categories (2026-12-21 snapshot).
 
 ## Phase D: Iterative Correction
 
