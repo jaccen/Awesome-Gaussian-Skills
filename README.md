@@ -3,7 +3,7 @@
 
 <a href="https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=en"><img src="assets/ags-banner.png" width="100%" alt="Awesome Gaussian Skills"></a>
 
-**English** · [简体中文](README_CN.md)　/　[Website](https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=en) · [Changelog](changelog/) · [Apache 2.0](LICENSE)
+**English** · [简体中文](README_CN.md)　/　[Website](https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=en) · [Changelog](https://github.com/jaccen/Awesome-Gaussian-Skills/commits/main/) · [Apache 2.0](LICENSE)
 
 **Find 3DGS papers, compare methods and plan your next experiment with AI skills.**
 
@@ -109,7 +109,7 @@ These ideas come from earlier catalog reviews. Check prior work and test each hy
 <details>
 <summary><strong>Repository layout and research tools</strong></summary>
 
-[Catalog](data/) · [Skill router](agent-router/) · [Skill contracts](skills/_contracts/) · [Benchmarks](bench/) · [Scripts](scripts/) · [Website source](docs/)
+[Catalog](data/) · [Skill router](agent-router/) · [Skill contracts](skills/_contracts/) · [Benchmarks](bench/) · [Command-line tools](scripts/) · [Website source](docs/)
 
 The [research tool manifest](integrations/research-tools/tools.lock.json) lists the upstream repositories and pinned revisions for scholar-mcp, scihub-cli and research-fetch-skill.
 
@@ -126,7 +126,7 @@ The [archived guide](https://github.com/jaccen/Awesome-Gaussian-Skills/blob/a6cb
 
 The [23 December 2026 catalog](data/catalog-stats.json) includes **1,250** records with distinct, metadata-checked arXiv IDs and **107** still awaiting primary sources. Verify publication status in the proceedings and check methods and results against the paper.
 
-[Source JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [Reading notes](data/paper-evidence/) · [Evidence coverage](data/evidence-audit.json)
+[Source JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [Reading notes](data/paper-evidence/) · [Evidence coverage](data/evidence-audit.json) · [Data IP certificate](assets/data-ip-certificate.png)
 
 <details>
 <summary><strong>Rebuild and validate the catalog</strong></summary>
@@ -135,9 +135,11 @@ Edit `data/methods.json`, then regenerate the CSV, method explorer and indexes f
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python scripts/build_knowledge_base.py
+python scripts/catalog_export.py
 python scripts/validate_repository.py
 ```
+
+Offline validation checks titles, source links, review dates and consistency across the published catalog files. When a local arXiv cache is available, it also compares the checked titles with that cache.
 
 For MCP changes, install workspace dependencies with `npm install` and run `npm run test:build --workspace=mcp-server`.
 
@@ -176,7 +178,7 @@ Share a [filtered search](https://jaccen.github.io/Awesome-Gaussian-Skills/metho
 <details>
 <summary><strong>Community, acknowledgments and license</strong></summary>
 
-[Join the 3DGS group](assets/group-qrcode.jpg) · [Sponsor the project](assets/sponsor-qrcode.jpg) · [Data IP certificate](assets/data-ip-certificate.png) · [Apache 2.0](LICENSE)
+[Join the 3DGS group](assets/group-qrcode.jpg) · [Sponsor the project](assets/sponsor-qrcode.jpg) · [Apache 2.0](LICENSE)
 
 Thanks to the authors in the catalog and the maintainers of [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting), [gsplat](https://github.com/nerfstudio-project/gsplat), [Awesome 3D Gaussian Splatting](https://github.com/MrNeRF/awesome-3D-gaussian-splatting) and [3D Gaussian Splatting Papers](https://github.com/Awesome3DGS/3D-Gaussian-Splatting-Papers).
 

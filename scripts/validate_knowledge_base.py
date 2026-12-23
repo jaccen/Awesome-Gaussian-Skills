@@ -53,11 +53,19 @@ def validate(root=ROOT):
             pending = [row["name"] for row in methods if row.get("evidence", {}).get("metadata") != "checked"]
             if audit.get("registry_records") != len(methods) or audit.get("metadata_checked") != len(checked) or set(audit.get("primary_source_needed", [])) != set(pending):
                 errors.append("Evidence report coverage disagrees with records")
-            cache = json.loads((root / ".arxiv_cache.json").read_text(encoding="utf-8-sig"))
+            # A public checkout carries the source URL, title and check date.
+            # Compare with the local retrieval cache as well when available.
+            cache_path = root / ".arxiv_cache.json"
+            cache = json.loads(cache_path.read_text(encoding="utf-8-sig")) if cache_path.exists() else None
             for row in checked:
-                metadata = cache.get(row["arxiv_id"], {})
-                if row.get("title") != metadata.get("title") or not row["evidence"].get("checked_at"):
-                    errors.append("Fresh metadata identity/date missing: " + row["name"])
+                aid, evidence = row["arxiv_id"], row["evidence"]
+                url = evidence.get("source_url", "")
+                if not aid or not re.fullmatch(r"https://arxiv\.org/abs/" + re.escape(aid) + r"(?:v[1-9]\d*)?", url):
+                    errors.append("Missing or inconsistent arXiv source: " + row["name"])
+                if not isinstance(row.get("title"), str) or not row["title"].strip() or not evidence.get("checked_at"):
+                    errors.append("Checked metadata title/date missing: " + row["name"])
+                if cache is not None and row.get("title") != cache.get(aid, {}).get("title"):
+                    errors.append("Title disagrees with local arXiv cache: " + row["name"])
         cats = json.loads((root / 'data/categories.json').read_text(encoding='utf-8-sig'))
         if set(cats.get('canonical', [])) != set(counts) or cats.get('counts') != counts:
             errors.append('Taxonomy names/counts disagree with registry')

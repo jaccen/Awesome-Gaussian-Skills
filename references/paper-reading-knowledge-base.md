@@ -1,12 +1,12 @@
 # 3DGS 论文研读知识库 · Paper Reading Knowledge Base
 
-> **历史快照**：以下笔记证据粒度不一。技术主张与数字请通过 `python scripts/paper_evidence.py lookup "<论文名或 arXiv ID>"` 获取逐篇定位记录，或回到原文。下列核查数字属于当时的快照。
+> **历史快照**：以下笔记证据粒度不一。技术主张与数字请按 arXiv ID 在仓库 `data/paper-evidence/` 中查找逐篇定位记录，或回到原文。下列核查数字属于当时的快照。
 
 > **用途**：把项目相关论文（近期 + 经典）的研读沉淀为结构化笔记，作为**撰写 3DGS 论文的基础**——覆盖 related-work 定位、方法对比、实验数据集/基线/指标速查。
 
 > **生成方式**：由 9 个并行子代理分簇 WebFetch arXiv 原文核验 + 深度研读，聚合而成。
 
-> **核查口径**：全项目 arXiv ID 已批量 arXiv API 核验——唯一 ID **1372** 个，可达 **1371** 个；原 `docs/studio.html` 中 Mip-Splatting 链接误写为 `2312.21535`，已修正为正确 ID `2311.16493`（CVPR 2024 Best Student Paper）。方法名↔标题疑似不匹配候选 **77** 个，需人工裁定（非必然错误，见 `references/verification-report.md`）。
+> **核查口径**：全项目 arXiv ID 已批量 arXiv API 核验——唯一 ID **1372** 个，可达 **1371** 个；原 `docs/studio.html` 中 Mip-Splatting 链接误写为 `2312.21535`，已修正为正确 ID `2311.16493`（CVPR 2024 Best Student Paper）。方法名↔标题疑似不匹配候选 **77** 个，需人工裁定（非必然错误）。当前核对范围见仓库 `data/evidence-audit.json`。
 
 > **深度标记**：`[经典]`=2023-2024 奠基性论文深度笔记；`[2025]`=已确立论文简表；`[近期焦点]`=2026 扫描焦点详写。
 

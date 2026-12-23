@@ -116,11 +116,11 @@ Foundation · Optimization · Surface & Rendering · Compression & Streaming · 
 
 1. **先窄后宽**：先用精确方法名/机制词 Grep，命中不足再放宽到类目段落。
 2. **主清单优先，簇文件补充**：`3dgs-methods-overview.md` 是唯一全量清单；`methods-core.md`、`methods-semantic-editing.md`、`methods-systems-apps.md`、`papers-collection.md` 与九个 `_kb_*.md` 均已在本技能包内，overview 命中不足时直接查它们，**无需再去仓库读**（仓库版本更新更全，需要最新时才用仓库路径）。
-3. **每日增量**：仓库 `changelog/YYYY-MM-DD*.md` 记录每日新增方法；查"最近一周新方法"时按日期 Grep changelog。
+3. **近期增量**可用 `git log --since="1 week ago" -p -- data/methods.json` 查看。区分目录收录日期与论文发表日期。
 4. **计数口径**：`1011 方法 / 904 条带 arXiv ID / 26 类`，2026-10-21 快照（`data/methods.json` 的 `generated_at`）。
    引用统计数字时必须注明口径与快照日期，防止"计量口径不自洽"。
    口径演进：678（v0.9.0 审计后）→ 700 → 862 → 859（质量治理回退）→ 872 → 881 → 900 → 955 → 976 → **1011**。
-   历史叙述中的旧数字属 changelog 原文，不改写、也不得当作当前值引用。
+   历史叙述中的旧数字属于当时的快照，不改写、也不得当作当前值引用。
 
 ## 四、子技能快速索引（18 + 专家团）
 

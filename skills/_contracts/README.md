@@ -22,10 +22,10 @@ python3 scripts/validate_skill_contract.py experiment-plan --example > /dev/null
 
 # 校验真实产出
 python3 scripts/validate_skill_contract.py paper-insight my-paper-reading.json
-python3 scripts/paper_evidence.py validate my-paper-evidence.json
-python3 scripts/paper_evidence.py validate
-python3 scripts/paper_evidence.py coverage --pending
+python3 scripts/validate_skill_contract.py paper-evidence data/paper-evidence/2403.17888v2.json
 ```
+
+最后一条命令可将示例路径换为自己的逐篇记录。校验器检查 JSON Schema 的部分结构约束，论文版本、原文位置和实验数字仍需逐项回查。
 
 ## 标准流水线
 
@@ -33,7 +33,7 @@ python3 scripts/paper_evidence.py coverage --pending
 用户给 arXiv ID
    │
    ▼
-3dgs-paper-reader ──(paper-evidence)──▶ paper_evidence.py validate
+3dgs-paper-reader ──(paper-evidence)──▶ 结构校验与原文复核
    │                                        │
    ▼                                        ▼
 3dgs-method-compare ◀── 同类方法检索 ── data/methods.json（单一数据源）

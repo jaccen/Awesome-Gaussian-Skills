@@ -194,7 +194,7 @@ Read these files from references/:
 - references/latex-source-hygiene.md — LaTeX 源码卫生与机械化验证（连续空行/环境与章节同行/跨文档引用写法/bib 键名一致性/S 编号对应/编译健康度/修复回归验证），配套一键核查脚本（维护者本地工具，未随技能分发，可按本文件方法论自写）；投稿前格式核查与源码清理任务必读
 - references/markdown-draft-format-audit.md — Markdown 工作稿投稿前格式审计与 P0 机械修复（摘要词数/引用首现顺序/孤儿图表检测/彩色批注两类处置规则/占位符两步法引用重排/摘要瘦身/主文-补充切分标注/中英双稿独立同步与终检清单/章节重构后引用顺序复检/MD→LaTeX 转换边界 bibitem 核验）；LaTeX 排版前的工作稿格式核查、批注清理与 P0/P2 修复任务必读
 - references/experiment-claim-verification.md — 实验声明溯源与服务器实验验证（声明-产物六步核查链/对比数字同维度核查与基线重跑/静默回退失效四联征/split fallthrough 陷阱与目录重命名法/h5→pkl 格式转换工作流/SSH-PowerShell-后台进程操作陷阱）；评审中遇到「服务器规模验证」类声明溯源、撰写或核查对比实验表、为论文补做远程实验、排查「训练跑完 rc=0 但结果异常」时必读
-- references/3dgs-citation-audit.md — 3DGS 论文引文与声明核查（事实层）：三层校验协议（ID 可达/名称一致/名称反查+人工裁定）、五类红线错误与本项目真实罚例（编号虚构、名↔号错配、venue 错、名/venue/描述全错、伪派生后缀）、实时引文核查脚本 `scripts/audit_manuscript_citations.py` 用法与 `[RED FLAG]`/`[WARN]` 判读、写作/投稿前/评审三套清单；**写 related work 或实验时核对引用、投稿前自查引用真实性、评审他人稿件验证其引用与声称时必读**（注意：任何事实结论必须回到 `data/methods.json` 与 `.arxiv_cache.json` 实时核查，不得凭本文件记忆作答）
+- references/3dgs-citation-audit.md — 3DGS 引用核查。撰写相关工作、对比实验、投稿自查或评审时，先用 `data/methods.json` 和 `scripts/audit_manuscript_citations.py` 核对题录线索，再查论文原文和会议或期刊官网，核实方法身份、实验数字与发表信息。
 
 **Optimization**: For a focused task (e.g., "write abstract"), load only core-stance + symbols-terminology + writing-abstract-intro + writing-patterns-from-top-papers + core-paper-writing-paradigm + venue-formats (if venue specified). For full paper work, load relevant writing and domain fragments; do not load unrelated venue specifications.
 
@@ -245,7 +245,7 @@ The following are categorical prohibitions. Violating any of these invalidates t
 3. **创建 `references/<venue>-format.md`**：开头注明官方来源（模板文件名/网址/规定日期）；无法核实的细节标注「以官网下载区模板/编辑部通知为准」。
 4. **登记路由**：SKILL.md 的 venue 检测表、venue 加载表、when_to_use 触发词各加一行；源仓库副本的 manifest.yaml 同步 venue values 与 on_demand 路由。
 5. **衔接通用指南**：`writing-chinese-journal.md` 加提示——目标为该刊时必须额外加载 `<venue>-format.md`，与通用条目冲突时以专项文件（官方来源）为准。
-6. **双副本同步与发布纪律**：本技能为双副本安装（安装目录 `~/.workbuddy/skills/cg-paper-writing/` + 源仓库 `Awesome-Gaussian-Skills/skills/cg-paper-writing/`），内容改动须在同一会话内同步两处（两副本结构一致：SKILL.md / manifest.yaml / references/，可整文件覆盖）；发布包 `dist/cg-paper-writing.zip` 由源副本重新打包生成。**发布前必须重跑隐私扫描**（`scripts/scan_skill_privacy.py`），确认不含未发表稿件相关材料（稿件项目名、方法名、实验数字、数据集名、AIGC 设备标识码等）。
+6. **检查公开内容**。删除未公开的稿件信息、实验数据和设备标识，确认示例可公开使用。
 7. **路由一致性校验**：批量编辑后须逐项核验 SKILL.md venue 轴、On-Demand 路由表与 manifest.yaml 的 axes.venue.values、routing.on_demand.venue 一一对应（曾因 multiedit 回退路由表丢失 14 个 venue 路由，验证时才发现）。
 
 ## Cross-Skill Routing

@@ -57,6 +57,6 @@
 
 改进目标是减少漏检、错误新颖性判断、不可比实验、缺证据结论与期刊 scope 不匹配。实验质量和表达可以改进；录用决定仍依赖实际工作与评审。
 
-## 已接入项目执行入口
+## 科研检索工具版本
 
-三个工具的固定版本适配器已加入仓库：从项目根目录执行 `python scripts/research_tools.py doctor` 检查，`setup` 安装。详见 [科研工具集成](../../../integrations/research-tools/README.md)。执行脚本以仓库根目录为基准；安装状态与当前网络能力以 doctor 和实际验证为准。
+[工具版本清单](../../../integrations/research-tools/tools.lock.json)列出了三个工具的上游仓库、版本提交和运行环境。按需查阅对应版本的安装说明，使用前确认本机依赖和网络访问条件。

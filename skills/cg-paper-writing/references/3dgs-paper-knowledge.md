@@ -2,7 +2,7 @@
 
 > 方法短描述、venue 和 arXiv ID 来自 `data/methods.json`，可用于检索候选论文和基线。
 >
-> 正式引用前执行 [引用审计](3dgs-citation-audit.md)。机制、创新性与实验数字使用 `python scripts/paper_evidence.py lookup "<论文名或 arXiv ID>"` 查询逐篇记录，或按 3dgs-paper-reader 流程回溯原文。历史簇笔记可提供检索线索。
+> 正式引用前执行[引用审计](3dgs-citation-audit.md)。按 arXiv ID 在 `data/paper-evidence/` 中查找对应版本的记录，按 3dgs-paper-reader 流程回到原文核对机制、创新性与实验数字。历史簇笔记可提供检索线索。
 
 
 ---

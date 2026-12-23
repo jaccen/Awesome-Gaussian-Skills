@@ -39,6 +39,10 @@ def audit_id(aid, methods, cache):
     rows = [row for row in methods if re.sub(r'v\d+$', '', row.get('arxiv_id', '')) == aid]
     meta = cache.get(aid, {})
     title = meta.get('title', '').strip()
+    source = 'local-cache' if title else None
+    if not title and len(rows) == 1 and rows[0].get('evidence', {}).get('metadata') == 'checked':
+        title = rows[0].get('title', '').strip()
+        source = 'catalog-snapshot' if title else None
     identity = []
     for row in rows:
         ok, reason = name_title_match(row['name'], title, meta.get('summary', ''))
@@ -47,7 +51,8 @@ def audit_id(aid, methods, cache):
     return {'arxiv_id': aid, 'status': 'UNRESOLVED' if unresolved else 'METADATA_ONLY',
         'title': title or None, 'registered_names': [row['name'] for row in rows],
         'identity_candidates': identity, 'source_url': 'https://arxiv.org/abs/' + aid,
-        'retrieved_at': meta.get('retrieved_at'),
+        'metadata_source': source,
+        'retrieved_at': meta.get('retrieved_at') if source == 'local-cache' else None,
         'limits': ['Catalog absence is not evidence of fabrication.',
                    'Title matching does not verify venue, scientific claims, or experimental numbers.']}
 

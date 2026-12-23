@@ -19,6 +19,8 @@ __pycache__/
 env/
 venv/
 .env
+.env.*
+!.env.example
 .venv
 
 # Node
@@ -33,9 +35,10 @@ build/
 # Logs
 *.log
 
-# JS (except docs)
+# Browser entry points required by Pages and the MCP renderer
 *.js
-!docs/*.js
+!/docs/*.js
+!/mcp-server/renderer/renderer.js
 
 # Temporary and personal files
 .temp/
@@ -47,6 +50,54 @@ build/
 
 # Outreach / operations outputs (local only, not for repo)
 outputs/
+/reports/
+/promo/
+/changelog/
+/.arxiv_cache*.json
+/_arxiv*.json
+/CLAUDE.md
+/CCF*目录*.md
+/*论文写作资源列表.md
+/论文阅读器/
+/references/verification-report.md
+/agent-router/references/verification-report.md
+
+# Keep public client instructions and the pinned research tool list.
+/.marketplace/*
+!/.marketplace/mcp-servers/
+/.marketplace/mcp-servers/*
+!/.marketplace/mcp-servers/client-configs.md
+/integrations/research-tools/*
+!/integrations/research-tools/tools.lock.json
+
+# Only published pages, browser resources and the linked roadmap go to Pages.
+/docs/_*
+/docs/*.py
+/docs/*.md
+!/docs/mcp-integration-roadmap.md
+/assets/book-*.png
+/assets/hero.png
+/assets/social-preview.png
+
+# One-off imports, repairs, packaging and maintenance stay local by default.
+/scripts/*
+# Installers and Studio launchers
+!/scripts/setup.sh
+!/scripts/start-all.ps1
+!/scripts/start-dev.ps1
+!/scripts/start-prod.ps1
+# Commands exposed by the skills
+!/scripts/router_load.py
+!/scripts/validate_skill_contract.py
+!/scripts/cad2gs_pipeline.py
+!/scripts/audit_manuscript_citations.py
+!/scripts/check_paper_consistency.py
+!/scripts/check_reference_freshness.py
+# Public catalog export, validation and scheduled discovery
+!/scripts/catalog_export.py
+!/scripts/validate_knowledge_base.py
+!/scripts/validate_repository.py
+!/scripts/daily_arxiv_scan.py
 
 ~$*
 *.docx
@@ -95,6 +146,7 @@ references/_crossdiscipline_*.json
 
 # Studio video service: machine-specific config and Docker bind mounts
 /mpt-config.toml
+/pipeline.local.yml
 /mpt-storage/
 /mpt-materials/
 

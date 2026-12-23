@@ -48,7 +48,7 @@ Writing-only tasks can start at R4; existing results can start at R9.
 
 ## Evidence ledger
 
-Use the 3dgs-paper-reader evidence workflow for mechanism, experimental and novelty claims. From the project root, `python scripts/paper_evidence.py lookup "<name or arXiv ID>"` returns reusable findings by edition. Carry the version, locator and experimental conditions into this ledger. For a central gap or novelty claim, read the closest prior papers' methods and experiments and state what observation could disprove the distinction.
+Use the 3dgs-paper-reader evidence workflow for mechanism, experimental and novelty claims. Look up the paper in `data/methods.json` and check for the matching edition in `data/paper-evidence/`. If no record matches, extract the evidence from the original paper. Carry the version, locator and experimental conditions into this ledger. For a central gap or novelty claim, read the closest prior papers' methods and experiments and state what observation could disprove the distinction.
 
 For each consequential claim, record:
 

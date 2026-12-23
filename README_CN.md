@@ -3,7 +3,7 @@
 
 <a href="https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=zh"><img src="assets/ags-banner.png" width="100%" alt="Awesome Gaussian Skills"></a>
 
-[English](README.md) · **简体中文**　/　[项目主页](https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=zh) · [更新记录](changelog/) · [Apache 2.0](LICENSE)
+[English](README.md) · **简体中文**　/　[项目主页](https://jaccen.github.io/Awesome-Gaussian-Skills/?lang=zh) · [更新记录](https://github.com/jaccen/Awesome-Gaussian-Skills/commits/main/) · [Apache 2.0](LICENSE)
 
 **查找 3DGS 论文，对比基线，再用 AI 技能设计下一组实验。**
 
@@ -109,7 +109,7 @@
 <details>
 <summary><strong>项目结构与科研检索工具</strong></summary>
 
-[目录数据](data/) · [技能路由](agent-router/) · [输入输出约定](skills/_contracts/) · [评测](bench/) · [脚本](scripts/) · [网站源码](docs/)
+[目录数据](data/) · [技能路由](agent-router/) · [输入输出约定](skills/_contracts/) · [评测](bench/) · [命令行工具](scripts/) · [网站源码](docs/)
 
 [检索工具清单](integrations/research-tools/tools.lock.json)列出了 scholar-mcp、scihub-cli 和 research-fetch-skill 的上游仓库与固定版本。
 
@@ -127,7 +127,7 @@
 
 [2026 年 12 月 23 日的目录](data/catalog-stats.json)共 1,357 条记录，**1,250 条**有唯一的 arXiv 编号且已核对元数据，**107 条**仍需补充一手来源。录用情况请查会议或期刊官网，技术细节与实验数字请回到论文原文核对。
 
-[主库 JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [论文阅读记录](data/paper-evidence/) · [核验覆盖情况](data/evidence-audit.json)
+[主库 JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [论文阅读记录](data/paper-evidence/) · [核验覆盖情况](data/evidence-audit.json) · [数据知识产权登记证书](assets/data-ip-certificate.png)
 
 <details>
 <summary><strong>重新生成并校验目录</strong></summary>
@@ -136,9 +136,11 @@
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python scripts/build_knowledge_base.py
+python scripts/catalog_export.py
 python scripts/validate_repository.py
 ```
+
+公开版本离线检查标题、来源链接、核对日期与各份目录的一致性。本地有 arXiv 缓存时，还会逐条比对已核对的标题。
 
 修改 MCP 服务后，可用 `npm install` 安装工作区依赖，再运行 `npm run test:build --workspace=mcp-server`。
 
@@ -177,7 +179,7 @@ python scripts/validate_repository.py
 <details>
 <summary><strong>社群、致谢与许可</strong></summary>
 
-[加入 3DGS 交流群](assets/group-qrcode.jpg) · [赞助项目](assets/sponsor-qrcode.jpg) · [数据知识产权登记证书](assets/data-ip-certificate.png) · [Apache 2.0](LICENSE)
+[加入 3DGS 交流群](assets/group-qrcode.jpg) · [赞助项目](assets/sponsor-qrcode.jpg) · [Apache 2.0](LICENSE)
 
 感谢收录论文的作者，以及 [Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting)、[gsplat](https://github.com/nerfstudio-project/gsplat)、[Awesome 3D Gaussian Splatting](https://github.com/MrNeRF/awesome-3D-gaussian-splatting) 和 [3D Gaussian Splatting Papers](https://github.com/Awesome3DGS/3D-Gaussian-Splatting-Papers) 的维护者。
 

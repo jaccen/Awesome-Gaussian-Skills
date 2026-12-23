@@ -125,23 +125,17 @@ python scripts/check_reference_freshness.py <file.md> --delay 10 --months 18
 
 改头部 `快照日期` / `下次建议复查`，并在 `变更记录` 追加一行（日期 + 做了什么 + 核验结果）。
 
-### Step 5｜双副本同步 + 重打包
+### Step 5｜核对公开内容和路由
 
-```bash
-python scripts/sync_skill_copies.py --skill cg-paper-writing --apply
-python scripts/package_skill_zip.py cg-paper-writing
-python scripts/scan_skill_privacy.py          # 须 0 hits
-python scripts/check_garble.py <改动的 md>     # 须 0 处
-```
-
-> **顺序纪律**：**先改完 SKILL.md 与 manifest.yaml，再跑同步**。只改 SKILL.md 不改 manifest 会丢路由；先同步后改 manifest 会让副本过期（两者都踩过）。
+确认示例不含未公开稿件或个人信息，检查修改过的文件有无乱码。若新增或调整期刊，同步更新 `SKILL.md` 与 `manifest.yaml` 中的期刊列表和路由。
 
 ### Step 6｜回归校验
 
+在仓库根目录安装 `requirements-dev.txt` 中的依赖后运行以下命令，检查技能元数据、文档链接和路由引用的文件。
+
 ```bash
-python .workbuddy/tmp/verify_cgpw_routing.py   # 轴值↔路由键↔文件存在
+python scripts/validate_repository.py
 ```
-确认：轴值数 = 路由键数、所有引用文件存在、md5 双副本一致。
 
 ---
 

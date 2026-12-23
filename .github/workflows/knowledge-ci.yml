@@ -6,16 +6,20 @@ on:
     paths:
       - "data/**"
       - "3dgs-methods-overview.csv"
-      - "docs/index.html"
+      - "docs/methods.html"
       - "docs/abstracts.js"
-      - "scripts/build_knowledge_base.py"
+      - "scripts/catalog_export.py"
       - "scripts/validate_knowledge_base.py"
+      - ".github/workflows/knowledge-ci.yml"
   pull_request:
     paths:
       - "data/**"
       - "3dgs-methods-overview.csv"
-      - "docs/index.html"
+      - "docs/methods.html"
       - "docs/abstracts.js"
+      - "scripts/catalog_export.py"
+      - "scripts/validate_knowledge_base.py"
+      - ".github/workflows/knowledge-ci.yml"
   schedule:
     # 每周一 06:00 UTC 做一次在线抽样核验（arXiv 可达性）
     - cron: "0 6 * * 1"

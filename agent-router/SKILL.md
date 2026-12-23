@@ -88,7 +88,7 @@ metadata:
 
 | 文件 | 内容 | 加载时机 |
 |------|------|----------|
-| `../references/3dgs-methods-overview.md`（约 209 KB，最大） | 全部方法按 26 个类目列表，含 changelog 追加记录 | 需要检索方法、找相关工作时，**必须用 Grep 按关键词/类目检索**，禁止整读 |
+| `../references/3dgs-methods-overview.md`（约 209 KB，最大） | 全部方法按 26 个类目列表 | 需要检索方法、找相关工作时，**必须用 Grep 按关键词/类目检索**，禁止整读 |
 | `../references/methods-core.md`（102 KB） | 基础 / 表示 / 前馈 / 压缩 / 动态的核心方法详解 | overview 命中不足时补充 |
 | `../references/methods-semantic-editing.md`（27 KB） | 语义与编辑方向方法 | 语义、编辑类任务 |
 | `../references/methods-systems-apps.md`（45 KB） | 系统与应用方向方法（含鲁棒性） | 部署、应用类任务 |
@@ -108,7 +108,7 @@ metadata:
 | `../references/_kb_H_Semantic_Cross_HDR.md` | 语义、跨域、HDR |
 | `../references/_kb_I_CAD_Large_Sim_Sec_World.md` | CAD、大规模、仿真、安全、世界模型 |
 
-九簇笔记保留为历史检索线索。用 `python scripts/paper_evidence.py lookup "<论文名或 arXiv ID>"` 查逐篇定位记录。技术比较、实验数字与创新判断走 `3dgs-paper-reader` 的原文证据流程。
+九簇笔记保留为历史检索线索。按 arXiv ID 在仓库 `data/paper-evidence/` 中查逐篇定位记录。技术比较、实验数字与创新判断走 `3dgs-paper-reader` 的原文证据流程。
 
 ### C. 写作 / 投稿 / 实验
 
@@ -132,7 +132,7 @@ metadata:
 | `../references/slat-unified-representation.md` | SLAT 统一编码-解码框架 |
 | `../references/cad-3d.md` | CAD/3D 方向术语、基线与数据集 |
 | `../references/3dgs-spatial-intelligence-verified-references.md` | 逐条验证过的权威参考，[VERIFIED]/[CROSS-REF]/[UNVERIFIED] 三级标注 |
-| `../references/verification-report.md` | 全项目论文 arXiv ID 核查报告（快照） |
+| 仓库 `data/evidence-audit.json` | 已核对元数据的记录数和待补来源的清单 |
 
 ### E. 路由配方
 
@@ -158,9 +158,9 @@ metadata:
 
 ## 知识库更新
 
-本技能包内是快照。仓库每日更新，需要最新数据时：
+技能包内含安装时的快照。查询最新数据时，先检查仓库中的目录版本。
 
 - 直接 Grep 本地仓库 `<repository-root>\references\` 下的同名文件（该仓库的当前本地快照，需检查来源与日期）
-- 查看 `changelog/` 目录获取每日新增方法
+- 用 `git log -- data/methods.json` 查看目录变动，按提交比较新增方法
 - 方法总量以 `data/methods.json` 的 `count` 字段为准（以 data/methods.json 为准），不要以本文件或 README 的旧表述为准
-- 本技能已改为直接引用仓库根 `references/`，不再维护 `agent-router/references/` 镜像副本（2026-10-28 精简）
+- 仓库根 `references/` 存放参考资料，`agent-router/references/` 提供随技能安装的副本

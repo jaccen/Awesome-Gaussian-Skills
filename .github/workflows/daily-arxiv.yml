@@ -7,7 +7,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: daily-arxiv
@@ -18,28 +18,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Scan arXiv for new 3DGS papers
-        id: scan
         run: |
-          python scripts/daily_arxiv_scan.py 3 || code=$?
-          count=$(python -c "import json;print(json.load(open('reports/arxiv-daily/latest.json'))['count'])")
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-          exit 0
+          # Exit 10 means the search completed with candidates.
+          status=0
+          python scripts/daily_arxiv_scan.py 3 --output-dir "$RUNNER_TEMP/arxiv-daily" || status=$?
+          if [ "$status" -ne 10 ]; then exit "$status"; fi
 
-      - name: Commit daily report
-        if: steps.scan.outputs.count != '0'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/arxiv-daily/
-          if git diff --cached --quiet; then
-            echo "Nothing to commit"
-          else
-            git commit -m "chore(arxiv-daily): $(date -u +%F) scan report" --no-verify
-            git push
-          fi
+      - name: Save reports and incomplete scan diagnostics for 7 days
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: arxiv-daily-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/arxiv-daily/
+          retention-days: 7
+          if-no-files-found: error

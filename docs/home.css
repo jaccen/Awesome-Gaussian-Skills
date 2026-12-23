@@ -75,8 +75,10 @@ form button:hover {color:#fff;background:var(--blue)}
 .follow h2 {font-size:23px;margin-bottom:8px}
 .follow > div:last-child {margin:0}
 .follow .action {font-size:14px;padding:8px 16px;min-height:43px}
-.evidence {display:block;margin:24px 0 40px;font-size:13px;line-height:1.8;color:var(--muted)}
-.evidence:hover {color:var(--blue)}
+.evidence {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin:24px 0 40px;font-size:13px;line-height:1.8;color:var(--muted)}
+.evidence a {color:inherit}
+.evidence a:last-child,.evidence a:hover {color:var(--blue)}
+.evidence a:hover {text-decoration:underline}
 @media(max-width:1100px) {
   .hero {padding-block:54px}
   .art {aspect-ratio:1.14}

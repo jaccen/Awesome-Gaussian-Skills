@@ -20,7 +20,7 @@
       "modal.abstract.loading": "正在载入摘要…", "modal.abstract.none": "暂无摘要",
       "a11y.backTop": "回到顶部",
 
-      "footer.guide": "安装指南", "footer.changelog": "更新日志", "footer.built": "为 3DGS 社区打造",
+      "footer.guide": "安装指南", "footer.changelog": "更新记录", "footer.built": "为 3DGS 社区打造",
 
       "cat.all": "全部",
       "copy": "复制", "copied": "已复制！",
@@ -46,7 +46,7 @@
       "modal.abstract.loading": "Loading abstract…", "modal.abstract.none": "No abstract available",
       "a11y.backTop": "Back to top",
 
-      "footer.guide": "Install Guide", "footer.changelog": "Changelog", "footer.built": "Built for the 3DGS community",
+      "footer.guide": "Install Guide", "footer.changelog": "Updates", "footer.built": "Built for the 3DGS community",
 
       "cat.all": "All",
       "copy": "Copy", "copied": "Copied!",
@@ -144,7 +144,7 @@
     document.getElementById('site-footer').innerHTML = `<div class="site-wrap site-foot">
       <div><span>Awesome Gaussian Skills</span> &nbsp;·&nbsp; <a href="${repo}/blob/main/LICENSE">Apache 2.0</a></div>
       <nav><a href="skills.html#install" data-i18n="footer.guide"></a>
-        <a href="${repo}/tree/main/changelog" data-i18n="footer.changelog"></a>
+        <a href="${repo}/commits/main/" data-i18n="footer.changelog"></a>
         <a href="${repo}/blob/main/CONTRIBUTING.md" data-i18n="footer.join"></a>
         <a href="${repo}">GitHub ↗</a></nav>
     </div>`;

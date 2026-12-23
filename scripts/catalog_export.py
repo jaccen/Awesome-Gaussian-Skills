@@ -125,7 +125,7 @@ def export(root=ROOT, check=False):
         'references/3dgs-methods-overview.md': catalog,
         'agent-router/references/3dgs-methods-overview.md': catalog}
     for file in (root / 'references').iterdir():
-        if file.is_file() and file.suffix == '.md' and file.name != '3dgs-methods-overview.md':
+        if file.is_file() and file.suffix == '.md' and file.name not in {'3dgs-methods-overview.md', 'verification-report.md'}:
             outputs['agent-router/references/' + file.name] = file.read_text(encoding='utf-8-sig')
     mismatches = []
     for relative, content in outputs.items():
