@@ -1,71 +1,107 @@
 <template>
   <div class="studio-layout">
-    <!-- Top Nav -->
-    <nav class="top-nav">
-      <div class="nav-brand">
-        <span class="brand-icon">&#9678;</span>
-        <span class="brand-text">SplatVerse Studio</span>
-        <span class="brand-ver">v0.2</span>
-      </div>
-      <div class="nav-links">
-        <router-link to="/" exact-active-class="active">{{ t('nav.dashboard') }}</router-link>
-        <router-link to="/pipeline" active-class="active">{{ t('nav.pipeline') }}</router-link>
-        <router-link to="/render" active-class="active">{{ t('nav.render') }}</router-link>
-        <router-link to="/projects" active-class="active">{{ t('nav.projects') }}</router-link>
-        <router-link to="/mcp" active-class="active">{{ t('nav.mcpTools') }}</router-link>
-      </div>
-      <div class="nav-right">
-        <button class="lang-toggle" @click="toggleLocale" :title="locale === 'zh' ? 'Switch to English' : '切换为中文'">
-          {{ locale === 'zh' ? 'EN' : '中' }}
-        </button>
-        <div class="nav-status">
-          <span class="status-dot" :class="mcpConnected ? 'connected' : 'disconnected'"></span>
-          <span class="status-text">{{ mcpConnected ? t('nav.connected') : t('nav.offline') }}</span>
+    <a class="skip" href="#workspace">{{ t('nav.skip') }}</a>
+    <header class="studio-header">
+      <div class="top-nav">
+        <router-link class="nav-brand" to="/">
+          <img src="../../../docs/mark.svg" alt="" width="32" height="32">
+          <span>SplatVerse <span>Studio</span></span>
+        </router-link>
+        <nav class="nav-links" :aria-label="t('nav.label')">
+          <router-link v-for="item in navigation" :key="item.path" :to="item.path">
+            {{ t('nav.' + item.label) }}
+          </router-link>
+        </nav>
+        <div class="nav-right">
+          <span class="nav-status" :class="{ online: mcpConnected }" role="status">
+            {{ t(mcpConnected === null ? 'nav.checking' : mcpConnected ? 'nav.connected' : 'nav.offline') }}
+          </span>
+          <button class="lang-toggle" @click="toggleLocale" :aria-label="locale === 'zh' ? 'Switch to English' : '切换为中文'">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+            </svg>
+            {{ locale === 'zh' ? 'EN' : '中文' }}
+          </button>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <main ref="main" class="main-content" id="workspace" tabindex="-1">
       <router-view />
     </main>
 
-    <!-- Toast Stack -->
-    <div class="toast-stack">
-      <div
-        v-for="toast in toasts"
-        :key="toast.id"
-        class="sse-toast"
-        :class="[toast.type, toast.leaving ? 'toast-leave' : '']"
-      >
-        <span class="toast-msg">{{ toast.message }}</span>
-        <button class="toast-close" @click="dismissToast(toast.id)">&times;</button>
+    <div class="toast-stack" aria-live="polite">
+      <div v-for="toast in toasts" :key="toast.id" class="sse-toast" :class="[toast.type, { leaving: toast.leaving }]">
+        <span>{{ toast.message }}</span>
+        <button class="toast-close" :aria-label="t('nav.dismiss')" @click="dismissToast(toast.id)">&times;</button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { ref, readonly, provide, watch, onMounted, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
 import { useSSE } from './composables/useSSE';
 import { useI18n } from './composables/useI18n';
+import * as api from './composables/useApi';
 
 const { locale, t, toggleLocale } = useI18n();
-
-const mcpConnected = ref(false);
-let statusPollTimer: ReturnType<typeof setInterval> | null = null;
-
 const { latestEvent, connect } = useSSE();
+const main = ref<HTMLElement>();
+const route = useRoute();
+const navigation = [
+  { path: '/', label: 'dashboard' },
+  { path: '/render', label: 'render' },
+  { path: '/pipeline', label: 'pipeline' },
+  { path: '/projects', label: 'projects' },
+  { path: '/mcp', label: 'mcpTools' },
+];
+
+watch(() => route.path, () => {
+  main.value?.scrollTo(0, 0);
+  main.value?.focus({ preventScroll: true });
+});
+
+// Share one status poll with the dashboard. A failed connect can still return HTTP 200.
+const mcpConnected = ref<boolean | null>(null);
+const connecting = ref(false);
+let statusPollTimer: ReturnType<typeof setInterval>;
+let requestId = 0;
+let checking = false;
 
 async function checkMcpStatus() {
+  if (connecting.value || checking) return;
+  checking = true;
+  const id = ++requestId;
   try {
-    const res = await fetch('/api/mcp/status');
-    const data = await res.json();
-    mcpConnected.value = data.connected;
+    const status = await api.getMcpStatus();
+    if (id === requestId) mcpConnected.value = status.connected === true;
   } catch {
-    mcpConnected.value = false;
+    if (id === requestId) mcpConnected.value = false;
+  } finally {
+    checking = false;
   }
 }
+
+async function connectMcp() {
+  if (connecting.value) return;
+  ++requestId;
+  connecting.value = true;
+  try {
+    mcpConnected.value = (await api.connectMcp()).connected === true;
+  } catch {
+    mcpConnected.value = false;
+  } finally {
+    connecting.value = false;
+  }
+  if (!mcpConnected.value) addToast('error', t('dashboard.connectError'), 7000);
+}
+
+provide('mcpConnected', readonly(mcpConnected));
+provide('mcpConnecting', readonly(connecting));
+provide('connectMcp', connectMcp);
+provide('refreshMcp', checkMcpStatus);
 
 // --- Toast system ---
 interface Toast {
@@ -96,17 +132,14 @@ function dismissToast(id: number) {
 
 // Watch SSE events and convert to toasts
 let lastEventKey = '';
-onMounted(async () => {
+onMounted(() => {
   connect();
-  await checkMcpStatus();
+  checkMcpStatus();
   statusPollTimer = setInterval(checkMcpStatus, 5000);
 });
 
 onUnmounted(() => {
-  if (statusPollTimer) {
-    clearInterval(statusPollTimer);
-    statusPollTimer = null;
-  }
+  clearInterval(statusPollTimer);
 });
 
 // React to latestEvent changes (watch-like)
@@ -142,179 +175,97 @@ watch(latestEvent, (evt) => {
 </script>
 
 <style>
-.studio-layout {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
+@font-face {
+  font-family: Inter;
+  src: url('../../../docs/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
-
-.top-nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 0 20px;
-  height: 48px;
-  background: #12121a;
-  border-bottom: 1px solid #2a2a3a;
-  flex-shrink: 0;
+#app {
+  --ink: #f2f5fc;
+  --muted: #a4aec0;
+  --line: #28313f;
+  --panel: #121923;
+  --accent: #87acff;
+  --blue: #325ff2;
+  --good: #65dbb7;
+  --warning: #ffb884;
+  --gutter: clamp(18px, 4vw, 48px);
+  height: 100dvh;
+  color-scheme: dark;
+  color: var(--ink);
+  background: #0b1018;
+  font: 14px/1.5 Inter, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+.studio-layout { height: 100%; display: flex; flex-direction: column; }
+.studio-layout button { font-family: inherit; cursor: pointer; }
+.studio-layout button:disabled { cursor: default; }
+.studio-layout a { color: inherit; text-decoration: none; }
+.studio-layout :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: fixed; z-index: 10; top: -120px; left: 16px; padding: 8px 12px; background: var(--panel); }
+.skip:focus { top: 8px; }
+.studio-header { border-bottom: 1px solid var(--line); background: #0f151f; }
+.top-nav, .nav-brand, .nav-links, .nav-right, .nav-status, .lang-toggle { display: flex; align-items: center; }
+.top-nav { justify-content: space-between; gap: 22px; padding: 0 var(--gutter); max-width: 1480px; margin: auto; }
+.nav-brand { gap: 10px; font-weight: 680; font-size: 17px; letter-spacing: -.035em; }
+.nav-brand img { filter: brightness(1.45) saturate(.88); }
+.nav-brand span span { color: var(--muted); font-weight: 480; }
+.nav-links { gap: clamp(16px, 2.5vw, 38px); color: var(--muted); font-weight: 520; }
+.nav-links a { position: relative; display: grid; align-items: center; min-height: 68px; transition: color .15s; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+.nav-links a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: #537fff; }
+.nav-right { gap: 16px; }
+.nav-status { font-size: 12px; color: var(--muted); gap: 8px; }
+.nav-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.nav-status.online::before { color: var(--good); }
+.lang-toggle { gap: 7px; padding: 0 10px; min-height: 38px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); font-size: 13px; background: transparent; }
+.lang-toggle svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+.lang-toggle:hover { background: var(--panel); border-color: var(--muted); }
+.main-content { flex: 1; min-height: 0; overflow: auto; padding: clamp(24px, 4vw, 46px) var(--gutter) 50px; outline: none; }
+.toast-stack { position: fixed; bottom: 18px; right: 18px; max-width: min(360px, 100% - 36px); display: flex; flex-direction: column-reverse; gap: 8px; z-index: 1000; }
+.sse-toast { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; gap: 10px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; background: #1c2637; box-shadow: 0 8px 32px #05081455; overflow-wrap: anywhere; transition: opacity .2s; }
+.sse-toast.leaving { opacity: 0; }
+.sse-toast.error { border-left-color: #ff7d83; }
+.sse-toast.batch_update { border-left-color: var(--good); }
+.toast-close { flex: none; height: 36px; width: 36px; border: 0; background: none; font-size: 21px; color: var(--muted); }
+.toast-close:hover { color: var(--ink); }
 
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* Shared form legibility and responsive behavior for the other workspaces. */
+.main-content :is(.render-studio,.pipeline-view,.project-browser,.mcp-tools) :is(.panel-desc,.tool-desc,.hint,.subtitle,.empty-state,.call-desc,.config-provider-hint,.project-meta,.project-id,.sb-meta) { color: var(--muted); }
+.main-content .pipeline-view { padding: 0; }
+.main-content :is(.render-studio,.pipeline-view,.mcp-tools) :is(.btn-primary,.toggle-btn.active,.generate-btn,.save-config-btn) { background: var(--blue); border-color: var(--blue); }
+@media (max-width: 940px) {
+  .top-nav { flex-wrap: wrap; row-gap: 0; padding-top: 9px; }
+  .nav-links { order: 3; width: 100%; justify-content: space-between; font-size: 13px; }
+  .nav-links a { min-height: 48px; }
 }
-
-.brand-icon {
-  font-size: 20px;
-  color: #7c6aff;
+@media (max-width: 720px) {
+  .top-nav { column-gap: 8px; }
+  .nav-brand { font-size: 15px; gap: 6px; }
+  .nav-brand img { width: 27px; height: 27px; }
+  .nav-links { font-size: clamp(12px, 3.4vw, 14px); gap: 5px; }
+  .nav-right { gap: 10px; }
+  .nav-status { font-size: 11px; gap: 5px; }
+  .lang-toggle { height: 40px; min-width: 42px; padding: 0 6px; justify-content: center; }
+  .main-content :is(.render-studio,.pipeline-view,.mcp-tools,.project-browser) :is(.panel,.config-section,.input-section,.call-panel,.empty-state) { padding: 15px; }
+  .main-content :is(.render-studio,.pipeline-view,.mcp-tools) :is(.form-row-inline,.panel-header,.renderer-controls,.config-toggle,.config-actions,.form-row,.toolbar,.toggle-row,.mpt-task-header,.config-group-header) { flex-wrap: wrap; }
+  .main-content :is(.render-studio,.pipeline-view) :is(.form-group,.config-row,.form-row) { min-width: 0; flex-basis: 100%; }
+  .main-content .pipeline-view .config-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .main-content .pipeline-view .config-provider-hint { margin-left: 0; }
+  .main-content .render-studio .coord-inputs input { min-width: 0; flex: 1; }
+  .main-content .render-studio .scene-select { min-width: 0; }
+  .main-content .render-studio .renderer-toggle { max-width: 100%; }
+  .main-content .renderer-toggle .toggle-btn { padding: 6px 10px; white-space: normal; }
+  .main-content :is(.render-studio,.pipeline-view,.mcp-tools,.project-browser) button { min-height: 42px; }
 }
-
-.brand-text {
-  font-weight: 700;
-  font-size: 15px;
-  color: #fff;
+@media (max-width: 460px) {
+  .lang-toggle svg { display: none; }
 }
-
-.brand-ver {
-  font-size: 11px;
-  color: #666;
-  padding: 1px 6px;
-  background: #1e1e2e;
-  border-radius: 4px;
+@media (max-width: 370px) {
+  .nav-brand span span { display: none; }
 }
-
-.nav-links {
-  display: flex;
-  gap: 4px;
-}
-
-.nav-links a {
-  color: #999;
-  text-decoration: none;
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: all 0.15s;
-}
-
-.nav-links a:hover {
-  color: #ccc;
-  background: #1e1e2e;
-}
-
-.nav-links a.active {
-  color: #7c6aff;
-  background: #1e1e2e;
-}
-
-.nav-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.nav-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.lang-toggle {
-  padding: 3px 10px;
-  border: 1px solid #2a2a3a;
-  border-radius: 6px;
-  background: #1e1e2e;
-  color: #ccc;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-  min-width: 36px;
-  text-align: center;
-}
-.lang-toggle:hover {
-  background: #2a2a3a;
-  border-color: #7c6aff;
-  color: #fff;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.status-dot.connected { background: #4ade80; }
-.status-dot.disconnected { background: #f87171; }
-
-.status-text {
-  font-size: 12px;
-  color: #888;
-}
-
-.main-content {
-  flex: 1;
-  overflow: auto;
-  padding: 20px;
-}
-
-/* --- Toast Stack --- */
-.toast-stack {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 8px;
-  z-index: 1000;
-  max-width: 360px;
-}
-
-.sse-toast {
-  padding: 10px 14px;
-  background: #1e1e2e;
-  border: 1px solid #2a2a3a;
-  border-radius: 8px;
-  font-size: 13px;
-  color: #ccc;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  animation: toastIn 0.25s ease-out;
-}
-
-.sse-toast.toast-leave {
-  animation: toastOut 0.25s ease-in forwards;
-}
-
-.sse-toast.task_update { border-left: 3px solid #7c6aff; }
-.sse-toast.batch_update { border-left: 3px solid #4ade80; }
-.sse-toast.log { border-left: 3px solid #60a5fa; }
-.sse-toast.error { border-left: 3px solid #f87171; }
-
-.toast-msg { flex: 1; }
-
-.toast-close {
-  background: none;
-  border: none;
-  color: #666;
-  font-size: 16px;
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-}
-.toast-close:hover { color: #fff; }
-
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes toastOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(6px) scale(0.95); }
+@media (prefers-reduced-motion: reduce) {
+  .studio-layout *, .studio-layout *::before, .studio-layout *::after { transition: none !important; animation: none !important; }
 }
 </style>

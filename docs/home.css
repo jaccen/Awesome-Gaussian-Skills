@@ -1,0 +1,134 @@
+main {overflow-x:clip}
+main :is(h1,h2,h3,p,figure) {margin:0}
+main svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+main .icons {position:absolute;width:0;height:0}
+.hero {display:grid;grid-template-columns:49% 51%;align-items:center;padding-block:66px 64px}
+.intro {position:relative;z-index:1;pointer-events:none}
+.intro > * {pointer-events:auto}
+.overline {display:flex;align-items:center;gap:12px;text-transform:uppercase;color:var(--blue);font:600 13px/1.5 var(--mono);letter-spacing:.095em}
+.overline::before {content:"";width:26px;height:2px;background:currentColor}
+.hero h1 {font-size:clamp(48px,5.95vw,80px);font-weight:710;line-height:1.02;letter-spacing:-.065em;margin:18px 0 21px}
+.hero h1 span {color:var(--blue);white-space:nowrap}
+.lede {font-size:clamp(16px,1.32vw,18px);line-height:1.8;max-width:26em;color:#526073;text-wrap:pretty}
+:lang(en) .lede {max-width:27em;line-height:1.65}
+.hero-actions,.follow > div:last-child {display:flex;align-items:center;gap:13px;margin-top:30px}
+.action {display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:48px;border:1px solid transparent;border-radius:9px;padding:10px 22px;font-size:15px;font-weight:610;transition:background .18s,border-color .18s;white-space:nowrap}
+.primary {background:var(--blue);color:white;box-shadow:0 3px 6px #1746cb17}
+.primary:hover {background:#133ecd}
+.secondary {background:white;border-color:#d4dae3;color:var(--ink)}
+.secondary:hover {border-color:#a7bbf4;background:#f6f9ff}
+.metrics {display:flex;align-items:center;margin-top:38px}
+.metrics a {display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);line-height:1.15}
+.metrics a+a {border-left:1px solid #d6dce4;margin-left:23px;padding-left:23px}
+.metrics b {color:var(--ink);font-size:23px;letter-spacing:-.04em;font-weight:660}
+.metrics a:hover b {color:var(--blue)}
+.art {position:relative;isolation:isolate;aspect-ratio:1.28;width:100%}
+.art::before {
+  content:"";position:absolute;inset:-10% -4%;
+  background:radial-gradient(#9bb6f069 .8px, transparent 1px) center/21px 21px;
+  mask-image:radial-gradient(ellipse 66% 65%, #000 24%,transparent 79%);z-index:-2
+}
+#cloud {position:absolute;width:114%;height:112%;left:-7%;top:-8%;touch-action:pan-y;cursor:grab;user-select:none}
+#cloud:active {cursor:grabbing}
+.marks {position:absolute;inset:2% 4% 10%;pointer-events:none}
+.marks i {position:absolute;width:11px;height:11px;background:linear-gradient(#9aaac2,#9aaac2) center/1px 100% no-repeat,linear-gradient(#9aaac2,#9aaac2) center/100% 1px no-repeat}
+.marks i:nth-child(even) {right:0}
+.marks i:nth-child(n+3) {bottom:0}
+.art figcaption,.gesture,.art button {display:flex;align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:12px;font-weight:500}
+.art figcaption {position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffffffdc;border-radius:9px}
+.art button {background:none;border:0;border-radius:8px;min-height:36px;padding:6px 9px;color:#384760}
+.art button:hover {background:#edf3ff;color:var(--blue)}
+.art figcaption svg {height:17px;width:17px}
+.gesture {padding-right:16px;border-right:1px solid var(--line)}
+.tools {background:#f7f9fc;border-block:1px solid #e9edf3;padding:44px 0 56px}
+.tools-header {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}
+h2 {font-size:clamp(24px,2.1vw,30px);letter-spacing:-.035em;line-height:1.35;font-weight:680}
+form {display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;background:white;border:1px solid #dce1e9;border-radius:9px;color:#69788d;width:min(370px,100%)}
+form:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #2456ee14}
+form svg {width:17px;height:17px}
+form input {font-size:14px;min-width:0;flex:1;padding:6px 0;border:0;outline:0;background:none;color:var(--ink)}
+form input::placeholder {color:#738095}
+form button {border:0;border-radius:6px;color:var(--muted);background:#f3f6fa;width:32px;height:32px;display:grid;place-items:center}
+form button:hover {color:#fff;background:var(--blue)}
+.tool-grid,.reading>div {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool-grid a {background:white;position:relative;border:1px solid var(--line);border-radius:13px;padding:26px 28px 29px;transition:border-color .2s,box-shadow .2s}
+.tool-grid a:hover {border-color:#adbef9;box-shadow:0 6px 22px #122d6109}
+.tool-icon {color:var(--blue);width:28px;height:28px;stroke-width:1.55}
+.corner {position:absolute;top:26px;right:25px;color:#8490a2}
+.tool-grid a:hover .corner,.reading a:hover {color:var(--blue)}
+.tool-grid h3 {margin:18px 0 9px;font-size:20px;font-weight:660;letter-spacing:-.025em}
+.tool-grid p,.further p:not(.overline) {color:var(--muted);font-size:15px;line-height:1.75;text-wrap:pretty}
+.example {display:grid;grid-template-columns:1.2fr 1fr;gap:8%;align-items:center;padding:65px 0}
+.example h2 {margin:14px 0}
+.steps {display:grid}
+.steps a,.reading a {display:flex;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:550}
+.steps a:first-child {border-top:1px solid var(--line)}
+.steps a:hover {color:var(--blue)}
+.steps small {font:14px var(--mono);color:var(--blue)}
+.steps svg,.reading a svg:last-child {margin-left:auto}
+.reading {padding-block:0 55px}
+.reading>div {margin-top:12px}
+.reading a {font-size:15px;gap:12px}
+.reading a svg:first-child {color:var(--blue)}
+.reading a svg:last-child {width:16px;color:var(--muted)}
+.follow {background:#f2f6ff;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:32px 36px;border-radius:14px}
+.follow h2 {font-size:23px;margin-bottom:8px}
+.follow > div:last-child {margin:0}
+.follow .action {font-size:14px;padding:8px 16px;min-height:43px}
+.evidence {display:block;margin:24px 0 40px;font-size:13px;line-height:1.8;color:var(--muted)}
+.evidence:hover {color:var(--blue)}
+@media(max-width:1100px) {
+  .hero {padding-block:54px}
+  .art {aspect-ratio:1.14}
+  .metrics a+a {margin-left:15px;padding-left:15px}
+  .tool-grid,.reading>div {gap:14px}
+  .tool-grid a {padding:23px}
+  .lede {max-width:96%}
+}
+@media(max-width:940px) {
+  .hero h1 {font-size:5.9vw}
+  .metrics a {align-items:flex-start;flex-direction:column;font-size:12px}
+  .hero-actions {gap:9px}
+  .action {font-size:14px;gap:7px;padding:10px 14px;min-height:44px}
+  .art {aspect-ratio:1}
+  .follow {flex-direction:column;align-items:flex-start}
+  .reading>div {grid-template-columns:1fr;gap:0}
+}
+@media(max-width:760px) {
+  .hero {grid-template-columns:100%;padding-top:40px;padding-bottom:28px}
+  .hero h1 {font-size:clamp(38px,11.2vw,67px);margin:13px 0 17px}
+  .overline {font-size:11.5px;gap:9px}
+  .lede {font-size:15px;line-height:1.75;max-width:31em}
+  .hero-actions {margin-top:21px;gap:10px}
+  .metrics {margin-top:25px}
+  .metrics a {flex-direction:row;align-items:baseline;gap:6px}
+  .metrics b {font-size:20px}
+  .art {width:min(100%,470px);justify-self:center;aspect-ratio:1.28;margin-top:31px}
+  .art figcaption {bottom:-4%}
+  .gesture {padding-right:10px}
+  .tools {padding:30px 0}
+  .tools-header {flex-direction:column;align-items:flex-start;margin-bottom:16px}
+  form {width:100%}
+  form input {font-size:16px}
+  .tool-grid {grid-template-columns:1fr;gap:12px}
+  .tool-grid a {padding:20px 22px}
+  .tool-grid h3 {display:inline-block;vertical-align:middle;margin:0 0 0 10px;font-size:18px}
+  .tool-icon {width:23px;height:23px;vertical-align:middle}
+  .corner {top:22px;right:20px}
+  .tool-grid p {font-size:14px;margin-top:10px}
+  .example {grid-template-columns:1fr;padding:40px 0;gap:20px}
+  .reading {padding-bottom:35px}
+  .follow {padding:22px;gap:18px}
+}
+@media(max-width:450px) {
+  .metrics a+a {margin-left:12px;padding-left:12px}
+  .metrics a:lang(en) {flex-direction:column}
+  .action {padding-inline:12px;font-size:13px}
+  .follow .action {font-size:13px;padding-inline:12px}
+}
+@media(max-width:375px) {
+  .metrics a {flex-direction:column}
+  .action {padding-inline:9px;font-size:12px}
+  .action svg {width:16px}
+  .follow>div:last-child,.hero-actions {flex-wrap:wrap}
+}

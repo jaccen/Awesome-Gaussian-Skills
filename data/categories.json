@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21",
+ "generated_at": "2026-12-23",
  "canonical": [
   "Surface & Rendering",
   "CAD & Reverse Engineering",
@@ -36,7 +36,7 @@
   "Security": 17,
   "Foundation": 28,
   "Language & Semantic": 60,
-  "Dynamic & 4D": 130,
+  "Dynamic & 4D": 131,
   "Human & Avatar": 55,
   "Optimization": 64,
   "Robustness": 33,

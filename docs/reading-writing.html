@@ -1,21 +1,146 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3DGS 论文写作 · 高斯泼溅双语读写手册（期刊原句 · 术语发音）</title><meta name="description" content="3DGS / 高斯泼溅论文写作参考：389 条中英文期刊原句与写作模板，150 条术语含美式音标，粘贴英文逐词释义，来源可核至期刊与 DOI。">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DGS 双语读写手册 · Awesome Gaussian Skills</title>
+<meta name="description" content="检索 3DGS 术语、中英文论文原句与写作模板。输入英文查看术语释义和美式音标，按来源、段落与写作用途查找例句。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>window.AGS_KEEP_TITLE = true;</script>
+<script src="app-common.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#17302d;font:16px/1.65 "Source Sans 3","Microsoft YaHei",sans-serif}main{max-width:1040px;margin:auto;padding:40px 5vw}h1,h2{font-family:"Source Han Serif SC",Georgia,serif;line-height:1.25}h1{font-size:clamp(30px,5vw,54px);margin:.4em 0}h2{margin:1.6em 0 .4em}a{color:#146454}textarea,input,select,button{font:inherit;color:inherit;border:1px solid #a5b6ae;border-radius:6px;background:#fff;padding:8px 12px}textarea{width:100%;min-height:110px;display:block}button{cursor:pointer}button:hover,button:focus-visible{background:#dceee7}.controls,#suggest{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.controls input{flex:1;min-width:160px}#annotation{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #24745e;padding:0 14px}#annotation:empty{display:none}mark{background:#e0eee6;color:inherit}small{color:#43655a}article{border-top:1px solid #ccd7cf;padding:12px 0}article p{margin:2px 0}article strong{font:600 19px/1.45 Georgia,serif}article a{font-size:13px}label{display:block;margin-bottom:6px}p{max-width:75ch}
-
-details {margin:1rem 0;padding:.7rem 1rem;border:1px solid #ccd7cf;border-radius:8px}
-summary {cursor:pointer;font-weight:600}
-#papers li, #chinesePapers li {margin:.55rem 0}
-#libraryNav {display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-#libraryNav[hidden] {display:none}
-#libraryNav button:disabled {opacity:.45}
-.ipa {font:normal .95em/1.5 "Charis SIL","DejaVu Sans","Segoe UI",sans-serif;color:#36594c;white-space:nowrap;user-select:none}
-.source-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:.5em}
-.controls select {max-width:100%}
-article strong:lang(zh-CN) {font-family:"Source Han Serif SC","SimSun",serif}
-article details {border:0;padding:0;margin:.35rem 0}
-article summary {color:#43655a;font-size:.9rem}.lead{color:#43655a;font-size:.95rem;margin:0 0 1.8em;max-width:75ch}.lead a{text-decoration:underline;text-underline-offset:2px}
-</style><main><a href="methods.html">方法目录</a><h1>高斯泼溅（3DGS）· 双语读写手册</h1><p class="lead">本页属于开源仓库 <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" rel="noopener">Awesome-Gaussian-Skills</a>：1356 个方法、26 个分类、18 项技能，语料按周更新。</p>
+/* Keep the handbook readable even as a standalone HTML download. */
+body {margin:0}
+#handbook, #handbook * {box-sizing:border-box}
+#handbook {
+  --action:var(--blue,#2456ee);--rule:var(--line,#e2e6eb);--secondary:var(--muted,#586474);
+  width:min(1200px,100% - 2 * var(--gutter,20px));margin:auto;padding:clamp(36px,5vw,68px) 0 80px;
+  font:16px/1.65 Inter,system-ui,"Microsoft YaHei",sans-serif;color:var(--ink,#151922);
+  overflow-wrap:anywhere;
+}
+#handbook h1,#handbook h2,#handbook p {margin:0}
+#handbook h1 {font-size:clamp(34px,4vw,48px);line-height:1.16;letter-spacing:-.04em}
+#handbook h2 {font-size:22px;line-height:1.3;letter-spacing:-.025em}
+#handbook .lead {margin-top:14px;color:var(--secondary)}
+#handbook a {color:var(--action);text-underline-offset:3px}
+#handbook a:hover {text-decoration:underline}
+#handbook :is(button,input,select,textarea) {
+  background:#fff;color:inherit;font:inherit;border:1px solid #d4dbe6;
+  padding:8px 12px;border-radius:9px;max-width:100%;min-width:0
+}
+#handbook :is(button,select) {font-size:14px;cursor:pointer;min-height:40px}
+#handbook :is(button,select):hover {background:#f5f8ff;border-color:#bccdfa}
+#handbook :is(button,select,input,textarea):focus-visible {outline:2px solid var(--action);outline-offset:2px}
+#handbook :disabled {opacity:.45;cursor:default}
+#handbook [hidden] {display:none}
+.desk {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,58px);margin-top:40px;align-items:start}
+.desk-heading,.results-meta,#libraryNav,.reading-shortcuts {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.desk-heading,.results-meta {justify-content:space-between}
+.desk-heading {min-height:40px;margin-bottom:16px}
+#handbook .text-btn,.desk-heading a,.reading-shortcuts {font-weight:550;color:var(--action);font-size:14px}
+#handbook .text-btn {background:transparent;border:none;padding:5px 0}
+#handbook .text-btn:hover {text-decoration:underline}
+.reading-shortcuts {display:none}
+#handbook textarea {min-height:160px;width:100%;display:block;padding:16px;resize:vertical}
+#handbook .help {display:block;font-size:14px;margin:12px 0;color:var(--secondary)}
+#suggest {display:grid;gap:8px;margin:12px 0}
+#suggest button {text-align:left}
+#annotation {white-space:pre-wrap;max-height:36vh;overflow:auto;padding:16px 18px;background:#f6f8fc;border-radius:10px}
+#annotation:empty,#suggest:empty {display:none}
+#handbook mark {background:#e3edff;color:#143f9c;border-radius:3px}
+#handbook .ipa {font:normal .92em/1.5 "Charis SIL","DejaVu Sans","Segoe UI",sans-serif;color:var(--secondary);user-select:none}
+.controls {display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:10px}
+.controls input {grid-column:1/-1;min-height:48px}
+.results-meta {color:var(--secondary);font-size:14px;min-height:46px;margin-top:4px}
+#count {font-size:inherit}
+#handbook article {border-top:1px solid var(--rule);padding:20px 0}
+#handbook article strong {display:block;font-weight:630;font-size:19px;line-height:1.55;margin:5px 0}
+#handbook article p {color:#3f4a5a;margin:4px 0}
+#handbook article small {color:var(--secondary);font-size:13px}
+#handbook article summary {font-weight:550;font-size:14px;color:var(--action)}
+.source-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:10px}
+.source-links a {max-width:100%}
+#libraryNav {justify-content:center;margin-top:16px;font-size:14px}
+#handbook summary {cursor:pointer;font-weight:600;padding:10px 0}
+#handbook #sources {border-top:1px solid var(--rule);margin-top:40px;padding-top:30px}
+#sources h2 {margin-bottom:14px}
+#handbook #sources p,#sources li {font-size:14px;color:var(--secondary);margin:6px 0}
+#sources ol {max-height:40vh;overflow:auto;padding-left:32px}
+@media(min-width:901px) and (min-height:800px) {
+  .editor {position:sticky;top:calc(var(--site-bar,0px) + 20px);max-height:calc(100dvh - var(--site-bar,0px) - 32px);overflow:auto;padding:4px;margin:-4px}
+}
+@media(max-width:900px) {
+  .desk {display:block;margin-top:24px}
+  .reading-shortcuts {display:flex;margin-top:16px;gap:20px}
+  #phrases {margin-top:32px;padding-top:24px;border-top:1px solid var(--rule)}
+  #handbook textarea {min-height:114px}
+}
+@media(max-width:540px) {
+  .controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .controls #venue {grid-column:1/-1;grid-row:3}
+  #handbook :is(button,select) {min-height:44px}
+  #handbook article strong {font-size:17px}
+  #handbook #libraryNav :is(button,select) {padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<header id="site-header"><a href="index.html">Awesome Gaussian Skills</a></header>
+<main id="handbook" lang="zh-CN">
+  <h1 data-alt-en="3DGS reading and writing">3DGS 双语读写手册</h1>
+  <p class="lead" data-alt-en="Annotate English passages with Chinese definitions, then look up terms, published examples and writing templates.">粘贴英文查看术语释义和发音，也可以按写作用途查找中英文论文原句与模板。</p>
+  <nav class="reading-shortcuts">
+    <a href="#phrases" data-alt-en="Browse entries ↓">查术语与例句 ↓</a>
+    <a href="#sources" data-alt-en="Sources ↓">查语料来源 ↓</a>
+  </nav>
+  <div class="desk">
+    <section class="editor" id="editor">
+      <div class="desk-heading">
+        <h2><label for="draft" data-alt-en="Annotate a passage">英文释义与补全</label></h2>
+        <button id="sample" type="button" class="text-btn" data-alt-en="Try an example">试用示例</button>
+      </div>
+      <textarea id="draft" lang="en" aria-describedby="draftHelp" placeholder="试试 novel view synthesis，或输入 At a matched"></textarea>
+      <div id="suggest" aria-label="补全候选"></div>
+      <p class="help" id="draftHelp" data-alt-en="Type the start of a term or template, then select a suggestion. Slashes enclose US pronunciation. ˈ marks primary stress and ˌ secondary stress.">输入术语或模板的开头，点选候选即可在光标处补全。斜线内为美式音标，ˈ 表示主重音，ˌ 表示次重音。</p>
+      <div id="annotation" aria-live="polite"></div>
+    </section>
+    <section id="phrases">
+      <div class="desk-heading">
+        <h2 data-alt-en="Terms and examples">术语与例句</h2>
+        <a href="#sources" data-alt-en="Sources ↓">语料来源 ↓</a>
+      </div>
+      <div class="controls">
+        <input id="query" type="search" aria-label="中英文检索" placeholder="搜索术语、缩写、期刊或写作用途">
+        <select id="kind" aria-label="条目类型">
+          <option value="全部" data-alt-en="All entries">全部类型</option>
+          <option value="术语" data-alt-en="Terms">术语</option>
+          <option value="原句" data-alt-en="English examples">英文原句</option>
+          <option value="中文原句" data-alt-en="Chinese examples">中文原句</option>
+          <option value="模板" data-alt-en="Templates">模板</option>
+        </select>
+        <select id="venue" aria-label="按期刊筛选"><option value="" data-alt-en="All sources">全部来源</option></select>
+        <select id="section" aria-label="按段落筛选">
+          <option value="" data-alt-en="All sections">全部段落</option>
+          <option value="摘要" data-alt-en="Abstract">摘要</option>
+          <option value="引言" data-alt-en="Introduction">引言</option>
+        </select>
+      </div>
+      <div class="results-meta">
+        <small id="count" tabindex="-1" aria-live="polite"></small>
+        <button type="button" id="resetSearch" class="text-btn" hidden data-alt-en="Reset filters">重置筛选</button>
+      </div>
+      <section id="library"></section>
+      <nav id="libraryNav" aria-label="语料分页" hidden>
+        <button type="button" id="prev" data-alt-en="Previous">上一页</button>
+        <label for="pageNum" data-alt-en="Page">页码</label><select id="pageNum"></select>
+        <button type="button" id="next" data-alt-en="Next">下一页</button>
+      </nav>
+    </section>
+  </div>
+  <section id="sources">
+    <h2 data-alt-en="Corpus and sources">语料来源与使用说明</h2>
+    <p data-alt-en="Search for a writing purpose, such as 设计动机 or 误差界. Templates are written by this project. Replace bracketed text with your own conditions and results.">可按“设计动机”“误差界”“质量与成本”等写作用途检索。英文原句附中文译文。模板由本项目编写，来源链接提供技术语境，方括号留给自己的实验条件与结果。</p>
 <details><summary id="paperSummary">期刊来源与收录口径</summary>
 <p>英文原句选自图形学、可视化与计算机视觉五种期刊，每篇贡献一条原句，其中 75 条取自摘要、25 条取自引言。期刊、年份与 DOI 据出版社登记的 Crossref 题录核对。句子取自期刊摘要或同题作者稿，出处标明版本类型及章节。检索核对日期为 2026-11-29。</p>
 <p>原有的会议论文与预印本继续作为补充语料。例句中的性能数字保留作者的原始表述，复用这些数字时请核对原文的实验条件。</p>
@@ -23,12 +148,10 @@ article summary {color:#43655a;font-size:.9rem}.lead{color:#43655a;font-size:.95
 <details><summary id="chineseSummary">中文论文来源</summary>
 <p>选取高斯泼溅、神经渲染、点云、三维重建及相关方向的中文期刊论文，每篇摘录一个完整句子。选句关注作者如何界定任务、解释设计、描述失效或报告比较。中文保留期刊原文，PDF 摘录合并排版换行。参考英译和写法点评由本手册编写。</p>
 <ol id="chinesePapers"></ol></details>
-<h2>阅读与写作</h2><label for="draft">粘贴英文即可查看逐处释义。难词后用 /…/ 标出美式 IPA，ˈ 表示主重音，ˌ 表示次重音。输入英文词首或句首，点选候选即可在光标处补全。</label>
-<textarea id="draft" placeholder="试试 novel view synthesis，或输入 At a matched"></textarea><div id="suggest" aria-label="补全候选"></div><div id="annotation" aria-live="polite"></div>
-<h2>术语与例句</h2><p>选择“中文原句”可读中文论文的摘要与引言，按写法检索，如“任务定义”“误差来源”或“质量与成本”。英文原句附中文译文。模板由本项目编写，来源链接提供技术语境，方括号留给自己的实验条件与结果。可按期刊、出处或用途检索，例如“设计动机”“误差界”或“稀疏”。</p>
-<div class="controls"><input id="query" type="search" aria-label="中英文检索" placeholder="搜索英文、缩写、中文或写作用途"><select id="kind" aria-label="条目类型"><option>全部</option><option>术语</option><option value="原句">英文原句</option><option>中文原句</option><option>模板</option></select><select id="venue" aria-label="按期刊筛选"><option value="">全部来源</option></select><select id="section" aria-label="按段落筛选"><option value="">全部段落</option><option>摘要</option><option>引言</option></select></div>
-<small id="count" aria-live="polite"></small><section id="library"></section>
-<nav id="libraryNav" aria-label="语料分页" hidden><button type="button" id="prev">上一页</button><label for="pageNum">页码</label><select id="pageNum"></select><button type="button" id="next">下一页</button></nav></main>
+    <a href="#phrases" data-alt-en="Back to entries ↑">返回术语与例句 ↑</a>
+  </section>
+</main>
+<footer id="site-footer"></footer>
 <script id="corpus" type="application/json">
 {
  "sources": {
@@ -5880,6 +6003,7 @@ article summary {color:#43655a;font-size:.9rem}.lead{color:#43655a;font-size:.95
 const {sources, entries, papers, pronunciations} = JSON.parse(document.getElementById('corpus').textContent);
 const el = id => document.getElementById(id);
 const draft = el('draft');
+const localize = (zh, en) => window.AGS_LANG === 'en' ? en : zh;
 const type = entry => entry.lang === 'zh' ? '中文原句' : entry.note ? (entry.group.includes('模板') ? '模板' : '原句') : '术语';
 function element(tag, value) {
   const node = document.createElement(tag);
@@ -5912,16 +6036,16 @@ const journals = [...new Set(paperList.map(p => p.journal))].sort();
 function sourceLink(label, href) {
   const link = element('a', label);
   link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener';
   return link;
 }
 for (const venue of journals) {
   const n = paperList.filter(p => p.journal === venue).length;
-  el('venue').add(new Option(venue + '（' + n + ' 篇）', venue));
+  el('venue').add(new Option(venue + ' (' + n + ')', venue));
 }
 el('venue').add(new Option('原有补充来源', 'legacy'));
 const chineseCount = paperList.filter(p => p.lang === 'zh').length;
-el('paperSummary').textContent = '英文原句 · ' + (paperList.length - chineseCount) + ' 篇期刊论文出处';
-el('chineseSummary').textContent = '中文原句 · ' + chineseCount + ' 篇期刊论文出处';
 for (const p of [...paperList].sort((a,b) => a.journal.localeCompare(b.journal) || b.year-a.year || a.title.localeCompare(b.title))) {
   const li = document.createElement('li');
   li.append(sourceLink(p.title, p.url || 'https://doi.org/' + p.doi), ' · ' + p.firstAuthor + ' · ' + p.venue + ' ' + p.year);
@@ -5948,7 +6072,11 @@ function library() {
   const pages = Math.ceil(rows.length / pageSize);
   libraryPage = Math.max(1, Math.min(libraryPage, pages));
   const start = (libraryPage-1) * pageSize;
-  el('count').textContent = rows.length ? '第 ' + (start+1) + '–' + Math.min(start+pageSize,rows.length) + ' 条，共 ' + rows.length + ' 条' : '没有匹配的条目';
+  const range = (start+1) + '–' + Math.min(start+pageSize,rows.length);
+  el('count').textContent = rows.length
+    ? localize('第 ' + range + ' 条，共 ' + rows.length + ' 条', range + ' of ' + rows.length)
+    : localize('没有匹配的条目', 'No matches');
+  el('resetSearch').hidden = !(q || venue || section || el('kind').value !== '全部');
   el('libraryNav').hidden = pages <= 1;
   el('prev').disabled = libraryPage === 1;
   el('next').disabled = libraryPage >= pages;
@@ -5962,7 +6090,7 @@ function library() {
     const links = document.createElement('div');
     links.className = 'source-links';
     links.append(sourceLink(label,url));
-    if (paper && url !== 'https://doi.org/' + paper.doi) links.append(sourceLink('期刊 DOI','https://doi.org/'+paper.doi));
+    if (paper?.doi && url !== 'https://doi.org/' + paper.doi) links.append(sourceLink(localize('期刊 DOI','Journal DOI'),'https://doi.org/'+paper.doi));
     card.append(element('small', e.group), document.createElement('br'));
     if (e.lang === 'zh') {
       const quote = element('strong', e.zh);
@@ -5971,8 +6099,8 @@ function library() {
       const reading = element('p', '');
       reading.lang = 'en';
       reading.append(withPronunciation(e.en));
-      translation.append(element('summary', '参考英译'), reading);
-      card.append(quote, element('p', '写法点评 · ' + e.note), translation);
+      translation.append(element('summary', localize('参考英译','English translation')), reading);
+      card.append(quote, element('p', localize('写法点评 · ','Writing note · ') + e.note), translation);
     } else {
       const english = element('strong', '');
       english.lang = 'en';
@@ -5989,6 +6117,7 @@ function resetLibrary() { libraryPage = 1; library(); }
 function turnPage(page) {
   libraryPage = page;
   library();
+  el('count').focus({preventScroll:true});
   el('count').scrollIntoView({block:'start'});
 }
 el('prev').onclick = () => turnPage(libraryPage-1);
@@ -6042,10 +6171,37 @@ function suggest() {
   }
   el('suggest').replaceChildren(...candidates);
 }
-draft.oninput = () => { annotate(); suggest(); };
+draft.oninput = () => { el('sample').hidden = !!draft.value; annotate(); suggest(); };
+el('sample').onclick = () => {
+  if (!draft.value) draft.value = 'We use 3D Gaussian splatting for novel view synthesis.';
+  draft.focus();
+  draft.oninput();
+};
 draft.onkeyup = suggest;
 draft.onclick = suggest;
 el('query').oninput = resetLibrary;
 for (const id of ['kind','venue','section']) el(id).onchange = resetLibrary;
-library();
-</script></html>
+el('resetSearch').onclick = () => {
+  el('query').value = '';
+  for (const id of ['kind','venue','section']) el(id).selectedIndex = 0;
+  resetLibrary();
+  el('query').focus();
+};
+function updateHandbook() {
+  const englishCount = paperList.length - chineseCount;
+  el('paperSummary').textContent = localize('英文原句 · ' + englishCount + ' 篇期刊论文出处', 'English examples · ' + englishCount + ' journal papers');
+  el('chineseSummary').textContent = localize('中文原句 · ' + chineseCount + ' 篇期刊论文出处', 'Chinese examples · ' + chineseCount + ' journal papers');
+  el('venue').lastElementChild.textContent = localize('补充来源','Other sources');
+  draft.placeholder = localize('试试 novel view synthesis，或输入 At a matched','Try novel view synthesis or start with At a matched');
+  el('query').placeholder = localize('搜索术语、缩写、期刊或写作用途','Search terms, journals or usage');
+  for (const [id,zh,en] of [
+    ['query','中英文检索','Search entries'], ['kind','条目类型','Entry type'], ['venue','按期刊筛选','Filter by journal'],
+    ['section','按段落筛选','Filter by section'], ['suggest','补全候选','Suggestions'], ['libraryNav','语料分页','Pagination']
+  ]) el(id).setAttribute('aria-label',localize(zh,en));
+  library();
+}
+document.addEventListener('ags-language', updateHandbook);
+updateHandbook();
+</script>
+</body>
+</html>

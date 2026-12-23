@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-21",
+ "generated_at": "2026-12-23",
  "generator": "scripts/catalog_export.py",
- "count": 1356,
+ "count": 1357,
  "category_count": 26,
  "categories": {
   "Surface & Rendering": 88,
@@ -11,7 +11,7 @@
   "Security": 17,
   "Foundation": 28,
   "Language & Semantic": 60,
-  "Dynamic & 4D": 130,
+  "Dynamic & 4D": 131,
   "Human & Avatar": 55,
   "Optimization": 64,
   "Robustness": 33,
@@ -7018,6 +7018,28 @@
     "numerical_results": "not-audited"
    },
    "title": "4D Reconstruction from Sparse Dynamic Cameras"
+  },
+  {
+   "name": "Mobile-4DGS",
+   "arxiv_id": "2610.05289",
+   "venue": "arXiv 2026",
+   "year": 2026,
+   "category": "Dynamic & 4D",
+   "desc": "Mobile rendering of static and dynamic scenes with compact appearance, second-order motion and selective reuse of depth order.",
+   "code_url": "https://github.com/xiaobiaodu/Mobile-4DGS",
+   "sources": [
+    "https://arxiv.org/abs/2610.05289v2",
+    "https://xiaobiaodu.github.io/mobile-4dgs-project/"
+   ],
+   "evidence": {
+    "metadata": "checked",
+    "checked_at": "2026-12-23T11:26:13.861141+00:00",
+    "source_url": "https://arxiv.org/abs/2610.05289v2",
+    "venue": "not-independently-checked",
+    "technical_claims": "https://arxiv.org/html/2610.05289v2",
+    "numerical_results": "not-audited"
+   },
+   "title": "Mobile-4DGS: Unified Static-Dynamic Real-time Mobile Gaussian Splatting"
   },
   {
    "name": "MORPHOS",

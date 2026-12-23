@@ -321,6 +321,7 @@ HDR-NSFF,2603.08313,ICLR 2026,2026,Dynamic & 4D,Dynamic HDR radiance fields from
 L2D2-GS,2606.29374,arXiv 2026,2026,Dynamic & 4D,"This paper presents L2D2-GS, a unified framework that reformulates generalizable reconstruction not as a one-shot regression, but as a robust iterative process of optimization and densification",
 LagrangeGS,2608.22773,arXiv 2026,2026,Dynamic & 4D,Formulates dynamic 3DGS as a non-conservative Lagrangian system,
 LetCamsGo,2606.04593,CVPR,2026,Dynamic & 4D,4D reconstruction from sparse dynamic cameras; inter-camera matching + intra-camera tracking,
+Mobile-4DGS,2610.05289,arXiv 2026,2026,Dynamic & 4D,"Mobile rendering of static and dynamic scenes with compact appearance, second-order motion and selective reuse of depth order.",https://github.com/xiaobiaodu/Mobile-4DGS
 MORPHOS,2606.02491,arXiv 2026,2026,Dynamic & 4D,Autoregressive 4D generation with Temporal Structured Latents (T-SLAT) unifying mesh/Gaussian/radiance field; causal attention ensures temporal consistency,
 MotionDreamer,2405.20155,arXiv 2026,2026,Dynamic & 4D,Category-agnostic skeletal animation from 2D video; structural-semantic injection maps visual dynamics to heterogeneous joint hierarchies; 20;000+ 3D model dataset with rigging and animation,
 Multi4D,2606.22197,arXiv 2026,2026,Dynamic & 4D,"To resolve this, we introduce Multi4D, a framework for high-fidelity dynamic Gaussian Splatting based on multi-level competitive allocation",

@@ -1,660 +1,92 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>技能与安装 · Awesome Gaussian Skills</title>
-<meta name="description" content="Awesome Gaussian Skills —— 面向 3D Gaussian Splatting 与计算机图形学的空间智能开源工具箱：1356 方法、18 项技能、一站式 Text2Word / Img2GS 生成。" />
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- model-viewer loaded dynamically -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-      colors: {
-        bg: { DEFAULT: '#f5f7fb', card: '#ffffff', hover: '#eef1f7' },
-        accent: { blue: '#6366f1', purple: '#a855f7', cyan: '#06b6d4', teal: '#14b8a6', green: '#10b981', rose: '#f43f5e', amber: '#f59e0b' },
-        venue: {
-          CVPR: '#1a73e8', SIGGRAPH: '#e8453c', ICLR: '#ff8c00',
-          NeurIPS: '#ff6f00', ECCV: '#4285f4', ICML: '#e91e63',
-          RSS: '#00bcd4', arXiv: '#9ca3af', CVPRW: '#1a73e8', ICPR: '#00897b'
-        }
-      }
-    }
-  }
-}
-</script>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --bg-soft: #eef1f7;
-    --surface: #ffffff;
-    --surface-2: #f1f4f9;
-    --border: rgba(15,23,42,0.08);
-    --border-strong: rgba(15,23,42,0.14);
-    --text: #0f172a;
-    --text-2: #475569;
-    --text-3: #94a3b8;
-    --accent: #6366f1;
-    --accent-2: #a855f7;
-    --accent-3: #0891b2;
-    --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #06b6d4 100%);
-    --radius: 16px;
-    --shadow-card: 0 1px 2px rgba(15,23,42,0.04), 0 12px 32px -16px rgba(99,102,241,0.18);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text-2);
-    font-feature-settings: 'cv11', 'ss01';
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  /* Ambient aurora background */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: -2;
-    background:
-      radial-gradient(1100px 620px at 82% -12%, rgba(99,102,241,0.12), transparent 60%),
-      radial-gradient(950px 620px at 8% 8%, rgba(168,85,247,0.09), transparent 55%),
-      radial-gradient(900px 720px at 50% 112%, rgba(6,182,212,0.08), transparent 60%);
-  }
-  /* Subtle grid overlay */
-  body::after {
-    content: '';
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%);
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%);
-  }
-  ::selection { background: rgba(99,102,241,0.22); color: #0f172a; }
-
-  .gradient-text {
-    background: var(--grad);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* ---- Nav ---- */
-  .nav-blur {
-    background: rgba(255,255,255,0.78);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-  }
-  .nav-link { color: var(--text-2); transition: color .2s; }
-  .nav-link:hover { color: var(--text); }
-
-  /* Language switch */
-  .lang-switch {
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 3px; border-radius: 999px;
-    background: rgba(15,23,42,0.05);
-    border: 1px solid var(--border);
-  }
-  .lang-option {
-    padding: 4px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; line-height: 1.4;
-    color: var(--text-3); cursor: pointer; border: none; background: transparent;
-    transition: all .2s; font-family: inherit;
-  }
-  .lang-option.active { color: #fff; background: var(--accent); box-shadow: 0 2px 6px rgba(99,102,241,0.35); }
-
-  /* ---- Cards ---- */
-  .glass-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-  .glass-card.glow::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-    background: linear-gradient(135deg, rgba(99,102,241,0.5), rgba(168,85,247,0.22), rgba(6,182,212,0.4));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .3s; pointer-events: none;
-  }
-  .glass-card.glow:hover::before { opacity: 1; }
-
-  .gradient-border {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .method-card { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
-  .method-card:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -18px rgba(99,102,241,0.32); }
-  .skill-card, .trend-card { transition: transform .2s ease, box-shadow .2s ease; }
-  .skill-card:hover, .trend-card:hover { transform: translateY(-4px); box-shadow: 0 22px 52px -22px rgba(99,102,241,0.34); }
-
-  /* ---- Buttons ---- */
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 12px;
-    background: var(--grad); color: #fff; font-weight: 600; font-size: 14px;
-    box-shadow: 0 8px 24px -8px rgba(99,102,241,0.5);
-    transition: transform .18s, box-shadow .18s, filter .18s;
-  }
-  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 14px 34px -8px rgba(99,102,241,0.6); }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 12px;
-    background: #fff; color: var(--text);
-    border: 1px solid var(--border-strong); font-weight: 600; font-size: 14px;
-    transition: all .18s;
-  }
-  .btn-ghost:hover { background: var(--surface-2); border-color: rgba(15,23,42,0.22); }
-
-  /* Eyebrow section label */
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent-3);
-  }
-  .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--grad); }
-
-  .stat-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 7px 14px; border-radius: 999px;
-    background: #fff; border: 1px solid var(--border);
-    font-size: 13px; font-weight: 500; color: var(--text-2);
-    box-shadow: 0 1px 2px rgba(15,23,42,0.05);
-  }
-
-  .orb {
-    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; pointer-events: none;
-    animation: orb-float 16s ease-in-out infinite;
-  }
-  @keyframes orb-float {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    33% { transform: translate(34px, -22px) scale(1.08); }
-    66% { transform: translate(-24px, 24px) scale(0.94); }
-  }
-
-  .category-tab { transition: all 0.2s; }
-  .category-tab.active { background: var(--grad); color: white; border-color: transparent !important; }
-  .category-tab:not(.active):hover { background: var(--surface-2); color: var(--text); }
-
-  /* Modal */
-  .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.45); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-  .modal-overlay.open { opacity: 1; pointer-events: auto; }
-  .modal-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; max-width: 560px; width: 92vw; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: 0 24px 64px -16px rgba(15,23,42,0.3); }
-  .modal-close { position: absolute; top: 14px; right: 14px; color: var(--text-3); background: none; border: none; cursor: pointer; font-size: 1.4rem; line-height: 1; transition: color 0.15s; }
-  .modal-close:hover { color: var(--text); }
-  .modal-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-  .modal-tab { padding: 7px 16px; font-size: 12px; font-weight: 500; color: var(--text-3); cursor: pointer; border: none; border-bottom: 2px solid transparent; background: none; transition: all 0.15s; }
-  .modal-tab.active { color: var(--text); border-bottom-color: var(--accent); }
-  .modal-tab:hover { color: var(--text-2); }
-  .abstract-panel { display: none; }
-  .abstract-panel.active { display: block; }
-
-  .api-key-input { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; color: var(--text); font-size: 12px; width: 200px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-  .api-key-input:focus { border-color: rgba(99,102,241,0.55); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
-  .api-key-input::placeholder { color: var(--text-3); }
-
-  .gen-result-img { border-radius: 12px; max-width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; transition: transform 0.2s; }
-  .gen-result-img:hover { transform: scale(1.03); }
-  .spinner { border: 2px solid rgba(99,102,241,0.2); border-top: 2px solid var(--accent); border-radius: 50%; width: 20px; height: 20px; animation: spin 0.8s linear infinite; display: inline-block; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
-  .fade-in.visible { opacity: 1; transform: translateY(0); }
-  .copy-btn.copied { color: #10b981 !important; }
-
-  .search-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
-  .search-box:focus-within { border-color: rgba(99,102,241,0.55); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
-
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-  @keyframes pulse-slow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-  .pulse-dot { animation: pulse-slow 2s ease-in-out infinite; }
-  pre code { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-
-  /* Tag / pill chips */
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
-    border: 1px solid var(--border); background: #fff; color: var(--text-2);
-    cursor: pointer; transition: all .15s;
-  }
-  .chip:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
-  .chip.tint-blue { color: #4f46e5; border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.07); }
-  .chip.tint-purple { color: #9333ea; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.07); }
-  .chip.tint-cyan { color: #0891b2; border-color: rgba(6,182,212,0.3); background: rgba(6,182,212,0.07); }
-  .chip.tint-amber { color: #d97706; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
-  .chip.tint-emerald { color: #059669; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
-  .chip.tint-rose { color: #e11d48; border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.08); }
-
-  /* ===================== Method Explorer v2 ===================== */
-  .explorer-toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
-  .search-wrap { position: relative; }
-  .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-3); pointer-events: none; }
-  .search-input {
-    width: 100%; padding: 13px 44px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); font-size: 14px; font-family: inherit;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .search-input::placeholder { color: var(--text-3); }
-  .search-input:focus { outline: none; border-color: rgba(99,102,241,.55); box-shadow: 0 0 0 3px rgba(99,102,241,.16); }
-  .search-input::-webkit-search-cancel-button { display: none; }
-  .search-clear {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    width: 24px; height: 24px; border-radius: 50%; border: none; cursor: pointer;
-    background: rgba(15,23,42,.07); color: var(--text-2); font-size: 15px; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .search-clear:hover { background: rgba(15,23,42,.14); color: var(--text); }
-
-  .sort-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .sort-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
-  .sort-btn {
-    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 500;
-    font-family: inherit; cursor: pointer;
-    background: rgba(15,23,42,.05); color: var(--text-2);
-    border: 1px solid var(--border); transition: all .15s;
-  }
-  .sort-btn:hover { border-color: var(--border-strong); color: var(--text); }
-  .sort-btn.active { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 4px 14px -6px rgba(99,102,241,.6); }
-  .sort-hint { font-size: 10px; color: var(--text-3); margin-left: 2px; }
-
-  .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .category-tab {
-    padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 500; font-family: inherit;
-    color: var(--text-2); background: var(--surface); border: 1px solid var(--border);
-    cursor: pointer; transition: all .16s; white-space: nowrap;
-  }
-  .category-tab:hover { background: var(--surface-2); color: var(--text); }
-  .category-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
-  .tab-num { opacity: .6; font-variant-numeric: tabular-nums; }
-
-  .explorer-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-  .venue-legend { display: none; align-items: center; gap: 12px; font-size: 11px; color: var(--text-3); }
-  @media (min-width: 640px) { .venue-legend { display: flex; } }
-  .venue-legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .venue-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-  .active-filter {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-    padding: 8px 14px; border-radius: 10px; font-size: 12px;
-    background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.2); color: #4f46e5;
-  }
-  .active-filter[hidden] { display: none; }
-  .active-filter-x {
-    margin-left: auto; border: none; background: none; cursor: pointer;
-    font: inherit; color: #4f46e5; text-decoration: underline; padding: 0;
-  }
-  .active-filter-x:hover { color: #3730a3; }
-
-  .method-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-  .mc {
-    display: flex; flex-direction: column; gap: 8px;
-    padding: 16px; border-radius: 14px; min-height: 134px;
-    background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--shadow-card); text-decoration: none; color: inherit;
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-    contain: content;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 152px;
-  }
-  .mc:hover { transform: translateY(-3px); border-color: rgba(99,102,241,.35); box-shadow: 0 18px 44px -18px rgba(99,102,241,.34); }
-  .mc:focus-visible { outline: none; border-color: rgba(99,102,241,.6); box-shadow: 0 0 0 3px rgba(99,102,241,.24), 0 18px 44px -18px rgba(99,102,241,.34); }
-  .mc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .mc-title { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text); word-break: break-word; }
-  .mc-venue { flex: none; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
-  .mc-desc {
-    font-size: 12px; line-height: 1.62; color: var(--text-2); margin: 0;
-    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .mc-dim { color: var(--text-3); }
-  .mc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 2px; }
-  .mc-cat { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-  .mc-meta { display: inline-flex; align-items: center; gap: 7px; }
-  .mc-arxiv { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6366f1; }
-  .mc-code { width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block; }
-  mark.hl { background: rgba(245,158,11,.34); color: inherit; border-radius: 3px; padding: 0 1px; }
-
-  .load-more { display: flex; justify-content: center; padding: 28px 0 4px; }
-  .load-more[hidden] { display: none; }
-  #methodSentinel { height: 1px; }
-
-  .empty-state {
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
-    padding: 56px 20px; text-align: center;
-    border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--surface);
-  }
-  .empty-state[hidden] { display: none; }
-  .empty-state p { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.7; }
-  .empty-state b { color: var(--text); }
-
-  /* ---- Modal v2 ---- */
-  .modal-box { max-width: 640px; }
-  .modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; padding-right: 28px; }
-  .modal-title { font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.25; margin: 0; word-break: break-word; }
-  .modal-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
-  .modal-cat { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: rgba(99,102,241,.1); color: #4f46e5; }
-  .modal-section { margin-bottom: 18px; }
-  .modal-label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 6px; }
-  .modal-links { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .mlink { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; text-decoration: none; }
-  .mlink svg { width: 14px; height: 14px; }
-  .mlink-arxiv { color: #4f46e5; }
-  .mlink-arxiv:hover { text-decoration: underline; }
-  .mlink-code { color: #059669; }
-  .mlink-code:hover { text-decoration: underline; }
-  .mtext { font-size: 14px; line-height: 1.7; color: var(--text-2); margin: 0; word-break: break-word; }
-  .mtext-dim { color: var(--text-3); font-size: 13px; }
-  .mlist { margin: 0; padding-left: 18px; }
-  .mlist li { font-size: 14px; line-height: 1.7; color: var(--text-2); }
-  #modalContent { outline: none; }
-
-  /* ---- Back to top ---- */
-  #backTop {
-    position: fixed; right: 20px; bottom: 24px; z-index: 40;
-    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong);
-    background: #fff; color: var(--text-2); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 10px 28px -12px rgba(15,23,42,.35);
-    opacity: 0; pointer-events: none; transform: translateY(10px);
-    transition: opacity .25s, transform .25s, color .2s;
-  }
-  #backTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  #backTop:hover { color: var(--accent); }
-  #backTop svg { width: 18px; height: 18px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .mc { transition: none; }
-    .mc:hover { transform: none; }
-    .orb { animation: none; }
-  }
-</style>
-<script>
-// Lazy-load model-viewer when needed
-function loadModelViewer() {
-  if (document.querySelector('model-viewer[model-viewer-loaded]')) return;
-  const s = document.createElement('script');
-  s.type = 'module';
-  s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
-  document.head.appendChild(s);
-  document.querySelectorAll('model-viewer').forEach(mv => mv.setAttribute('model-viewer-loaded', ''));
-}
-// Load when Text2Word or Img2GS section becomes visible
-if ('IntersectionObserver' in window) {
-  const mvObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { loadModelViewer(); mvObs.disconnect(); } });
-  }, { rootMargin: '200px' });
-  document.addEventListener('DOMContentLoaded', () => {
-    const t2w = document.getElementById('text2word');
-    const i2g = document.getElementById('img2gs');
-    if (t2w) mvObs.observe(t2w);
-    if (i2g) mvObs.observe(i2g);
-  });
-}
-</script>
-<link rel="preconnect" href="https://cdn.tailwindcss.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>window.AGS_TITLE_KEY='title.skills';</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技能与安装 · Awesome Gaussian Skills</title>
+  <meta property="og:image" content="https://jaccen.github.io/Awesome-Gaussian-Skills/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="浏览 18 项 3DGS 智能体技能，按研究、工程和空间应用筛选，查看示例提问与安装命令。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="skills.css">
+  <script>window.AGS_TITLE_KEY = 'title.skills';</script>
   <script src="app-common.js"></script>
-  <style>.nav-link.active{color:var(--text);font-weight:600}</style>
+  <script src="skills.js" defer></script>
 </head>
-<body class="text-slate-700 font-sans antialiased">
-
-<!-- ===== Nav ===== -->
-
-<nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-slate-900/5">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2.5 font-bold text-slate-900 text-lg tracking-tight">
-      <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-extrabold text-white" style="background:var(--grad)">G</span>
-      <span>AGS<span class="gradient-text">.</span></span>
-    </a>
-    <div class="hidden md:flex items-center gap-7 text-sm">
-      <a href="index.html" class="nav-link" data-i18n="nav.home">首页</a>
-      <a href="methods.html" class="nav-link" data-i18n="nav.methods2">方法库</a>
-      <a href="studio.html" class="nav-link" data-i18n="nav.studio2">在线工作台</a>
-      <a href="skills.html" class="nav-link active" data-i18n="nav.skills2">技能与安装</a>
-      <a href="spatial-embodied-intelligence.html" class="nav-link" data-i18n="nav.book">电子书</a>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-option" data-lang="zh" onclick="setLang('zh')">中文</button>
-        <button class="lang-option" data-lang="en" onclick="setLang('en')">EN</button>
+<body>
+  <header id="site-header"></header>
+  <main class="skills-page site-wrap">
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="skills-intro">
+        <div>
+          <h1 id="skills-title" data-alt-en="3DGS agent skills">3DGS 智能体技能</h1>
+          <p data-alt-en="Choose a task and copy a sample prompt to try with your AI agent.">按任务选择技能，展开示例，复制给你的 AI 助手试试。</p>
+        </div>
+        <div class="skills-jumps">
+          <a href="#trends" data-alt-en="Research topics">研究方向</a>
+          <a href="#install" class="install-jump">
+            <span data-alt-en="Install skills">安装技能</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
       </div>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition px-3 py-1.5 rounded-lg hover:bg-slate-900/5">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        <span class="hidden sm:inline" data-i18n="nav.github">GitHub</span>
-      </a>
-    </div>
-  </div>
-</nav>
 
-<section id="skills" class="py-16 sm:py-24 fade-in">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mb-10">
-      <span class="eyebrow" data-i18n="skills.eyebrow">技能</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-slate-900" data-i18n="skills.title">18 项专业技能</h2>
-      <p class="mt-2 text-slate-600 text-sm" data-i18n="skills.sub">面向 3DGS 研究全流程的端到端 AI 助手。</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="skillsGrid"></div>
-  </div>
-</section>
-
-<!-- ===== Quick Start ===== -->
-<section id="install" class="py-16 sm:py-24 fade-in">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12">
-      <span class="eyebrow" data-i18n="install.eyebrow">安装</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-slate-900" data-i18n="install.title">快速开始</h2>
-      <p class="mt-3 text-slate-600" data-i18n="install.sub">秒级安装，兼容主流 AI Agent 平台</p>
-    </div>
-    <div class="space-y-6" id="installBlocks"></div>
-  </div>
-</section>
-
-<!-- ===== Trends ===== -->
-<section id="trends" class="py-16 sm:py-24 fade-in">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center mb-12">
-      <span class="eyebrow" data-i18n="trends.eyebrow">热点</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-slate-900" data-i18n="trends.title">3DGS 研究热点趋势</h2>
-      <p class="mt-3 text-slate-600" data-i18n="trends.sub">每日追踪 arXiv、会议与 GitHub</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="trendsGrid"></div>
-  </div>
-</section>
-
-<!-- ===== Footer ===== -->
-
-<footer class="border-t border-slate-900/5 py-12 mt-8">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-    <p>Awesome Gaussian Skills · Apache-2.0 License</p>
-    <div class="flex items-center gap-6">
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" class="hover:text-slate-900 transition">GitHub</a>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills/blob/main/README.md" target="_blank" class="hover:text-slate-900 transition" data-i18n="footer.guide">安装指南</a>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills/tree/main/changelog" target="_blank" class="hover:text-slate-900 transition" data-i18n="footer.changelog">更新日志</a>
-    </div>
-    <p data-i18n="footer.built">为 3DGS 社区打造</p>
-  </div>
-</footer>
-
-<script>
-const SKILLS = [
-  { id: "3dgs-paper-reader", name: "3DGS Paper Reader", nameZh: "论文精读", desc: "Read any 3DGS paper & extract structured insights in seconds", descZh: "秒级阅读任意 3DGS 论文并提取结构化洞见", color: "#3b82f6",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>' },
-  { id: "3dgs-method-compare", name: "Method Comparator", nameZh: "方法对比", desc: "Compare 3DGS variants across 8+ comparison tables", descZh: "在 8+ 对比表中横向比较 3DGS 变体", color: "#8b5cf6",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>' },
-  { id: "3dgs-code-reviewer", name: "Code Reviewer", nameZh: "代码审查", desc: "Catch 104 common 3DGS implementation bugs", descZh: "捕捉 104 常见 3DGS 实现缺陷", color: "#ef4444",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3.75 4.97v14.06"/>' },
-  { id: "3dgs-experiment-planner", name: "Experiment Planner", nameZh: "实验规划", desc: "Design rigorous experiments for top venues", descZh: "为顶会设计严谨实验", color: "#06b6d4",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>' },
-  { id: "nerf-to-3dgs-migrator", name: "NeRF Migrator", nameZh: "NeRF 迁移", desc: "Migrate your NeRF method to 3DGS", descZh: "将 NeRF 方法迁移到 3DGS", color: "#f59e0b",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>' },
-  { id: "cad-mesh-3dgs", name: "CAD/Mesh Bridge", nameZh: "CAD/网格桥接", desc: "Bridge CAD, Mesh & 3DGS representations", descZh: "桥接 CAD、Mesh 与 3DGS 表示", color: "#10b981",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25"/>' },
-  { id: "cg-paper-writing", name: "CG Paper Writer", nameZh: "CG 论文写作", desc: "Write publication-ready CG papers", descZh: "撰写可发表的 CG 论文", color: "#ec4899",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>' },
-  { id: "3dgs-visualizer", name: "3DGS Visualizer", nameZh: "3DGS 可视化", desc: "Generate publication charts, timelines & comparison tables", descZh: "生成发表级图表、时间线与对比表", color: "#6366f1",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>' },
-  { id: "3dgs-engineering-guide", name: "Engineering Guide", nameZh: "工程指南", desc: "Bridge 3DGS from research to production", descZh: "将 3DGS 从研究落地到生产", color: "#14b8a6",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/>' },
-  { id: "patent-software-ip", name: "Patent & IP", nameZh: "专利与知识产权", desc: "Generate patent docs and software copyright materials", descZh: "生成专利文档与软件著作权材料", color: "#f97316",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>' },
-  { id: "3dgs-spatial-agent", name: "Spatial Agent", nameZh: "空间智能体", desc: "3DGS/CAD/Mesh domain Agent for spatial intelligence & CAD extraction", descZh: "面向空间智能与 CAD 提取的 3DGS/CAD/Mesh 领域 Agent", color: "#a855f7",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>' },
-  { id: "3dgs-mcp-renderer", name: "MCP Renderer", nameZh: "MCP 渲染器", desc: "Agent-controlled Three.js/3DGS rendering via MCP protocol", descZh: "通过 MCP 协议进行 Agent 控制的 Three.js/3DGS 渲染", color: "#22d3ee",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/>' },
-  { id: "3dgs-compression-deploy", name: "Compression & Deploy", nameZh: "压缩与部署", desc: "Deploy compressed 3DGS: 53+ compression & deployment methods", descZh: "部署压缩 3DGS：53+ 压缩与部署方法", color: "#84cc16",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>' },
-  { id: "3dgs-articulated-reasoner", name: "Articulated Reasoner", nameZh: "关节推理", desc: "Reason about articulated objects in 3DGS scenes & generate interactive digital twins", descZh: "推理 3DGS 场景中的关节物体并生成交互式数字孪生", color: "#e879f9",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/>' },
-  { id: "3dgs-training-debugger", name: "Training Debugger", nameZh: "训练调试器", desc: "Diagnose training failures: OOM, NaN, divergence, artifacts (60+ runtime patterns)", descZh: "诊断训练失败：OOM、NaN、发散、伪影（60+ 运行时模式）", color: "#f59e0b",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>' },
-  { id: "ontology", name: "Ontology & Knowledge Rep", nameZh: "本体与知识表示", desc: "Build & reason over 3D scene graphs, spatial ontologies & neuro-symbolic representations", descZh: "构建并推理 3D 场景图、空间本体与神经符号表示", color: "#0ea5e9",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>' },
-  { id: "super-agent", name: "Super Agent", nameZh: "超级智能体", desc: "Design, orchestrate & debug multi-agent LLM systems and 3D/spatial agents", descZh: "设计、编排与调试多智能体 LLM 系统与 3D/空间智能体", color: "#f43f5e",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>' },
-  { id: "research-expert-team", name: "Research Expert Team", nameZh: "科研专家团", desc: "Nine-role full-cycle research team: idea evaluation, innovation mining, review, polishing, AIGC-trace hygiene, venue compliance, experiment design & analysis", descZh: "九角色科研全流程专家团：idea 评价、创新点挖掘、模拟审稿、润色、AIGC 痕迹治理、投稿合规、实验设计与分析", color: "#f59e0b",
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.334A50.57 50.57 0 0012 13.796a50.57 50.57 0 00-7.74-3.649m0 0V17.25M6.75 12h.008v.008H6.75V12z"/>' }
-];
-
-const INSTALL_BLOCKS = [
-  { label: "OpenClaw / ClawHub", lang: "bash", code: `# One command install via ClawHub
-claw skills install jaccen-3dgs-paper-reader
-claw skills install jaccen-3dgs-method-compare
-claw skills install jaccen-3dgs-code-reviewer
-claw skills install jaccen-3dgs-experiment-planner
-claw skills install jaccen-nerf-to-3dgs-migrator
-claw skills install jaccen-cad-mesh-3dgs
-claw skills install jaccen-cg-paper-writing
-claw skills install jaccen-3dgs-visualizer
-claw skills install jaccen-3dgs-engineering-guide
-claw skills install jaccen-patent-software-ip
-claw skills install jaccen-3dgs-spatial-agent
-claw skills install jaccen-3dgs-mcp-renderer
-claw skills install jaccen-3dgs-compression-deploy
-claw skills install jaccen-3dgs-articulated-reasoner
-claw skills install jaccen-3dgs-training-debugger
-claw skills install jaccen-ontology
-claw skills install jaccen-super-agent
-claw skills install jaccen-research-expert-team` },
-  { label: "Claude Code / Cursor", lang: "bash", code: `# Clone and symlink into your agent's skills directory
-git clone https://github.com/jaccen/Awesome-Gaussian-Skills.git
-ln -s Awesome-Gaussian-Skills/skills/* ~/.claude/skills/
-# Or copy directly:
-cp -r Awesome-Gaussian-Skills/skills/* .claude/skills/` },
-  { label: "One-click Script (Bash)", lang: "bash", code: `#!/bin/bash
-# Install all 18 skills in one go
-REPO="jaccen/Awesome-Gaussian-Skills"
-SKILLS=(3dgs-paper-reader 3dgs-method-compare 3dgs-code-reviewer \\
-        3dgs-experiment-planner nerf-to-3dgs-migrator \\
-        cad-mesh-3dgs cg-paper-writing 3dgs-visualizer \\
-        3dgs-engineering-guide patent-software-ip 3dgs-spatial-agent 3dgs-mcp-renderer 3dgs-compression-deploy 3dgs-articulated-reasoner 3dgs-training-debugger ontology super-agent research-expert-team)
-DEST="\${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
-mkdir -p "\$DEST" && cd "\$DEST"
-for s in "\${SKILLS[@]}"; do
-  curl -sL "https://raw.githubusercontent.com/\$REPO/main/skills/\$s/SKILL.md" \\
-    -o "\$s/SKILL.md" && mkdir -p "\$s"
-done
-echo "Done! $(echo "\${SKILLS[@]}" | wc -w) skills installed."` }
-];
-
-const TRENDS = [
-  { title: "Distributed City-Scale GS", titleZh: "分布式城市级 GS", desc: "BlitzGS achieves order-of-magnitude speedup for city-scale 3DGS via parity-based GPU sharding —approaching practical deployment timelines", descZh: "BlitzGS 通过基于奇偶校验的 GPU 分片，将城市级 3DGS 实现数量级加速 —— 逼近实用化部署时间线", tags: ["Large-Scale", "Systems"] },
-  { title: "4DGS + Physics Deep Integration", titleZh: "4DGS 与物理深度融合", desc: "Real2Sim (4DGS + differentiable MPM) combines physics-aware simulation with Gaussian rendering for autonomous driving", descZh: "Real2Sim（4DGS + 可微 MPM）将物理感知仿真与高斯渲染结合，用于自动驾驶", tags: ["Simulation", "CVPR 2026"] },
-  { title: "3DGS Security & Watermarking", titleZh: "3DGS 安全与水印", desc: "GuardMarkGS is the first framework for joint watermarking + edit deterrence —critical as 3DGS assets become commercially valuable", descZh: "GuardMarkGS 是首个联合水印与编辑威慑的框架 —— 随着 3DGS 资产商业价值提升而愈发关键", tags: ["Security", "Copyright"] },
-  { title: "Feed-Forward Quality Gap Closing", titleZh: "前馈质量差距收敛", desc: "Z-Order GS (CVPR Oral) and RoSplat show spatial ordering and robust training strategies closing the gap with per-scene optimization", descZh: "Z-Order GS（CVPR Oral）与 RoSplat 通过空间排序与鲁棒训练策略，缩小与逐场景优化的差距", tags: ["Feed-Forward", "CVPR 2026"] },
-  { title: "Language-3DGS Efficiency", titleZh: "语言-3DGS 效率", desc: "SCOUP achieves 400x training speedup by decoupling language representation from 3D optimization for open-vocabulary understanding", descZh: "SCOUP 通过将语言表示与 3D 优化解耦，实现 400 倍训练加速，用于开放词汇理解", tags: ["Semantic", "Efficiency"] },
-  { title: "OIT Transparency in 3DGS", titleZh: "3DGS 中的 OIT 透明", desc: "SparseOIT addresses the long-standing glass/transparency rendering gap for indoor and automotive scenes via active set method", descZh: "SparseOIT 通过活跃集方法，解决室内与车载场景长期存在的玻璃/透明渲染难题", tags: ["Surface", "Rendering"] },
-  { title: "View-Dependent Splatting Kernels", titleZh: "视角依赖溅射核", desc: "SIGGRAPH 2026: learned view-dependent kernels replace fixed covariance —first fundamental rethink of the 3DGS rendering primitive since 2023", descZh: "SIGGRAPH 2026：学习到的视角依赖核取代固定协方差 —— 自 2023 年以来对 3DGS 渲染原语的首次根本性反思", tags: ["Rendering", "SIGGRAPH 2026"] },
-  { title: "Apple HeadsUp: Scale Meets Quality", titleZh: "Apple HeadsUp：规模与质量并举", desc: "UV-parameterized 3DGS head deployed over 10K+ subjects —largest-scale 3DGS avatar to date, Gaussian count decoupled from mesh resolution", descZh: "UV 参数化 3DGS 头部部署于 10K+ 对象 —— 迄今最大规模 3DGS 虚拟人，高斯数量与网格分辨率解耦", tags: ["Human", "Feed-Forward"] },
-  { title: "Inference-Time Compute Scaling", titleZh: "推理时计算扩展", desc: "DejaView introduces compute knob K for looped transformer inference —matches larger baselines with fraction of params", descZh: "DejaView 为循环 Transformer 推理引入计算旋钮 K —— 以更少参数匹敌更大基线", tags: ["Feed-Forward", "Trend"] }
-];
-
-function renderSkills() {
-  const grid = document.getElementById('skillsGrid');
-  grid.innerHTML = SKILLS.map(s => `
-    <div class="skill-card gradient-border p-5 flex flex-col gap-3">
-      <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:${s.color}15">
-        <svg class="w-5 h-5" style="color:${s.color}" fill="none" stroke="currentColor" viewBox="0 0 24 24">${s.icon}</svg>
+      <div class="skills-toolbar">
+        <div id="skillFilters" role="group" aria-label="按任务筛选"></div>
+        <label class="skills-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="skillSearch" type="search" autocomplete="off" placeholder="搜索技能或关键词" aria-label="搜索技能或关键词">
+        </label>
       </div>
-      <div>
-        <h3 class="font-semibold text-slate-900 text-sm">${window.AGS_LANG === 'zh' ? (s.nameZh || s.name) : s.name}</h3>
-        <p class="mt-1 text-xs text-slate-600 leading-relaxed">${window.AGS_LANG === 'zh' ? (s.descZh || s.desc) : s.desc}</p>
+      <div id="skillsCount" class="skills-sr-only" role="status"></div>
+      <div id="skillsGrid"></div>
+      <dialog id="skillDialog" aria-labelledby="exampleTitle"></dialog>
+      <div id="skillsEmpty" hidden>
+        <p data-alt-en="No skills match your search. Try a different keyword or task.">没有匹配的技能，请换个关键词或任务。</p>
+        <button type="button" data-alt-en="Clear filters">清除筛选</button>
       </div>
-    </div>
-  `).join('');
-}
+      <noscript>
+        <a href="https://github.com/jaccen/Awesome-Gaussian-Skills/tree/main/skills">前往 GitHub 查看全部技能 · Browse all skills on GitHub</a>
+      </noscript>
+    </section>
 
-function renderInstall() {
-  const container = document.getElementById('installBlocks');
-  container.innerHTML = INSTALL_BLOCKS.map((b, i) => `
-    <div class="gradient-border p-0 overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-900/5">
-        <span class="text-sm font-medium text-slate-900">${b.label}</span>
-        <button class="copy-btn text-xs text-slate-600 hover:text-slate-900 transition flex items-center gap-1" data-idx="${i}">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          ${AGS_T('copy')}
-        </button>
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title" data-alt-en="Install skills">安装技能</h2>
+      <div class="install-layout">
+        <div>
+          <label for="installMethod" data-alt-en="Installation method">安装方式</label>
+          <select id="installMethod">
+            <option value="plugin" data-alt-en="Claude Code marketplace">Claude Code 插件市场</option>
+            <option value="claude">Claude Code · Bash</option>
+            <option value="openclaw">OpenClaw · Bash</option>
+            <option value="cursor">Cursor · Bash</option>
+          </select>
+          <div id="pluginChoice">
+            <label for="installPlugin" data-alt-en="Skill pack">技能包</label>
+            <select id="installPlugin"></select>
+          </div>
+          <a id="installSource" href="https://github.com/jaccen/Awesome-Gaussian-Skills/blob/main/.claude-plugin/marketplace.json" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="install-example">
+          <div class="install-panel">
+            <div class="install-bar">
+              <span id="installContext"></span>
+              <button type="button" data-copy="installCode" aria-live="polite"></button>
+            </div>
+            <pre tabindex="0"><code id="installCode"></code></pre>
+          </div>
+          <p id="installNote"></p>
+        </div>
       </div>
-      <pre class="p-4 overflow-x-auto text-slate-700 bg-slate-50 rounded-b-xl"><code>${escapeHtml(b.code)}</code></pre>
-    </div>
-  `).join('');
-  container.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = btn.dataset.idx;
-      navigator.clipboard.writeText(INSTALL_BLOCKS[idx].code).then(() => {
-        btn.classList.add('copied');
-        btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> ' + AGS_T('copied');
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> ' + AGS_T('copy');
-        }, 2000);
-      });
-    });
-  });
-}
+    </section>
 
-function renderTrends() {
-  const grid = document.getElementById('trendsGrid');
-  grid.innerHTML = TRENDS.map(t => `
-    <div class="trend-card gradient-border p-5 flex flex-col gap-3">
-      <h3 class="font-semibold text-slate-900 text-sm leading-tight">${window.AGS_LANG === 'zh' ? (t.titleZh || t.title) : t.title}</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">${window.AGS_LANG === 'zh' ? (t.descZh || t.desc) : t.desc}</p>
-      <div class="flex flex-wrap gap-1.5 mt-auto pt-1">
-        ${t.tags.map(tag => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-accent-blue/10 text-accent-blue">${tag}</span>`).join('')}
-      </div>
-    </div>
-  `).join('');
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-}, { threshold: 0.01 });
-
-document.addEventListener('DOMContentLoaded', function () {
-  renderSkills(); renderInstall(); renderTrends();
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-});
-</script>
-
+    <section id="trends" aria-labelledby="trends-title">
+      <h2 id="trends-title" data-alt-en="Research topics">研究方向</h2>
+      <p data-alt-en="Start with a method from the library and try a paper reading or comparison prompt.">从方法库选一篇论文，试试上面的论文精读或方法对比示例。</p>
+      <div id="trendsGrid"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
 </body>
 </html>

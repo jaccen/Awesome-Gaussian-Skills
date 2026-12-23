@@ -1,0 +1,101 @@
+/* Shared by the public research tools. No external CSS or font requests. */
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink:#151922;
+  --muted:#586474;
+  --line:#e2e6eb;
+  --blue:#2456ee;
+  --mono:"SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter:clamp(20px, 5vw, 64px);
+  --site-bar:72px;
+}
+*, *::before, *::after {box-sizing:border-box}
+html {scroll-padding-top:calc(var(--site-bar) + 16px)}
+body {
+  margin:0;
+  color:var(--ink);
+  background:#fff;
+  font-family:Inter,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select {font:inherit}
+button,select {cursor:pointer}
+button:disabled {cursor:default}
+a {color:inherit;text-decoration:none}
+:focus-visible {outline:3px solid var(--blue);outline-offset:4px}
+::selection {color:#10245e;background:#dce7ff}
+.site-wrap {width:min(1200px,100% - 2 * var(--gutter));margin-inline:auto}
+#site-header {
+  position:sticky;top:0;z-index:60;
+  min-height:var(--site-bar);
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);
+  box-shadow:inset 0 -1px var(--line);
+}
+.site-bar,.site-brand,.site-links,.site-utils,.site-menu,.site-action,.site-foot,.site-foot nav {
+  display:flex;align-items:center
+}
+.site-bar {height:var(--site-bar);justify-content:space-between;gap:24px}
+.site-brand {gap:8px;font:780 24px/1 Inter,sans-serif;letter-spacing:-.055em}
+.site-brand img {width:36px;height:36px}
+.site-links {align-self:stretch;gap:clamp(19px,2.6vw,38px)}
+.site-links a,.site-action,.site-menu {
+  font-size:14px;font-weight:530;line-height:1.45;white-space:nowrap;
+  color:#414c5e;transition:color .16s,background .16s;
+}
+.site-links a {display:flex;align-items:center;position:relative}
+.site-links a:hover,.site-links a[aria-current],.site-foot a:hover {color:var(--blue)}
+.site-links a[aria-current] {font-weight:670}
+.site-links a[aria-current]::after {
+  content:"";position:absolute;bottom:calc(50% - var(--site-bar) / 2);
+  left:0;right:0;height:2px;background:currentColor
+}
+.site-utils {gap:14px}
+.site-action,.site-menu {
+  justify-content:center;gap:7px;border:0;background:transparent;padding:8px;
+  border-radius:8px;min-height:38px;color:var(--ink);font-weight:570
+}
+.site-action svg,.site-menu svg {width:18px;height:18px}
+.site-action:hover,.site-menu:hover {background:#f2f5fa}
+.site-git {background:#171c27;color:white;padding:8px 15px}
+.site-git:hover {background:#333d52}
+.site-menu {display:none}
+#site-footer {border-top:1px solid var(--line);background:#fff}
+.site-foot {flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:30px;font-size:13px;line-height:1.6;color:var(--muted)}
+.site-foot nav {flex-wrap:wrap;gap:9px 24px}
+.site-foot span {font-weight:600;color:var(--ink)}
+@media (max-width:960px) {
+  :root {--site-bar:62px}
+  .site-brand {font-size:21px;gap:5px}
+  .site-brand img {width:31px;height:31px}
+  .site-bar {gap:8px}
+  .site-utils {gap:6px}
+  .site-menu {display:flex}
+  .site-menu svg {width:22px;height:22px}
+  .site-links {
+    display:none;position:absolute;inset:100% 0 auto;background:white;gap:2px;
+    padding:10px var(--gutter) 16px;border-bottom:1px solid var(--line);
+    max-height:calc(100dvh - var(--site-bar));overflow:auto;box-shadow:0 16px 26px #16203a0c
+  }
+  .site-links.is-open {display:grid}
+  .site-links a {padding:13px 12px;border-radius:7px;font-size:15px}
+  .site-links a[aria-current] {background:#f1f5ff}
+  .site-links a[aria-current]::after {display:none}
+  .site-foot {justify-content:flex-start;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:500px) {
+  .site-git {color:var(--ink);background:transparent;padding:8px}
+  .site-git:hover {background:#f2f5fa}
+  .site-git svg {width:21px;height:21px}
+  .site-git span {display:none}
+  .site-foot nav {gap:10px 18px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto !important;transition-duration:0s !important;animation-duration:0s !important}
+}

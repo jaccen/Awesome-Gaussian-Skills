@@ -1,599 +1,126 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Awesome Gaussian Skills · 3D 高斯溅射开源工具箱</title>
-<meta name="description" content="Awesome Gaussian Skills —— 面向 3D Gaussian Splatting 与计算机图形学的空间智能开源工具箱：1356 方法、18 项技能、一站式 Text2Word / Img2GS 生成。" />
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- model-viewer loaded dynamically -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-      colors: {
-        bg: { DEFAULT: '#f5f7fb', card: '#ffffff', hover: '#eef1f7' },
-        accent: { blue: '#6366f1', purple: '#a855f7', cyan: '#06b6d4', teal: '#14b8a6', green: '#10b981', rose: '#f43f5e', amber: '#f59e0b' },
-        venue: {
-          CVPR: '#1a73e8', SIGGRAPH: '#e8453c', ICLR: '#ff8c00',
-          NeurIPS: '#ff6f00', ECCV: '#4285f4', ICML: '#e91e63',
-          RSS: '#00bcd4', arXiv: '#9ca3af', CVPRW: '#1a73e8', ICPR: '#00897b'
-        }
-      }
-    }
-  }
-}
-</script>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --bg-soft: #eef1f7;
-    --surface: #ffffff;
-    --surface-2: #f1f4f9;
-    --border: rgba(15,23,42,0.08);
-    --border-strong: rgba(15,23,42,0.14);
-    --text: #0f172a;
-    --text-2: #475569;
-    --text-3: #94a3b8;
-    --accent: #6366f1;
-    --accent-2: #a855f7;
-    --accent-3: #0891b2;
-    --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #06b6d4 100%);
-    --radius: 16px;
-    --shadow-card: 0 1px 2px rgba(15,23,42,0.04), 0 12px 32px -16px rgba(99,102,241,0.18);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text-2);
-    font-feature-settings: 'cv11', 'ss01';
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  /* Ambient aurora background */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: -2;
-    background:
-      radial-gradient(1100px 620px at 82% -12%, rgba(99,102,241,0.12), transparent 60%),
-      radial-gradient(950px 620px at 8% 8%, rgba(168,85,247,0.09), transparent 55%),
-      radial-gradient(900px 720px at 50% 112%, rgba(6,182,212,0.08), transparent 60%);
-  }
-  /* Subtle grid overlay */
-  body::after {
-    content: '';
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%);
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 40%, transparent 100%);
-  }
-  ::selection { background: rgba(99,102,241,0.22); color: #0f172a; }
-
-  .gradient-text {
-    background: var(--grad);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* ---- Nav ---- */
-  .nav-blur {
-    background: rgba(255,255,255,0.78);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-  }
-  .nav-link { color: var(--text-2); transition: color .2s; }
-  .nav-link:hover { color: var(--text); }
-
-  /* Language switch */
-  .lang-switch {
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 3px; border-radius: 999px;
-    background: rgba(15,23,42,0.05);
-    border: 1px solid var(--border);
-  }
-  .lang-option {
-    padding: 4px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; line-height: 1.4;
-    color: var(--text-3); cursor: pointer; border: none; background: transparent;
-    transition: all .2s; font-family: inherit;
-  }
-  .lang-option.active { color: #fff; background: var(--accent); box-shadow: 0 2px 6px rgba(99,102,241,0.35); }
-
-  /* ---- Cards ---- */
-  .glass-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-  }
-  .glass-card.glow::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-    background: linear-gradient(135deg, rgba(99,102,241,0.5), rgba(168,85,247,0.22), rgba(6,182,212,0.4));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .3s; pointer-events: none;
-  }
-  .glass-card.glow:hover::before { opacity: 1; }
-
-  .gradient-border {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-card);
-  }
-
-  .method-card { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
-  .method-card:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -18px rgba(99,102,241,0.32); }
-  .skill-card, .trend-card { transition: transform .2s ease, box-shadow .2s ease; }
-  .skill-card:hover, .trend-card:hover { transform: translateY(-4px); box-shadow: 0 22px 52px -22px rgba(99,102,241,0.34); }
-
-  /* ---- Buttons ---- */
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 12px;
-    background: var(--grad); color: #fff; font-weight: 600; font-size: 14px;
-    box-shadow: 0 8px 24px -8px rgba(99,102,241,0.5);
-    transition: transform .18s, box-shadow .18s, filter .18s;
-  }
-  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 14px 34px -8px rgba(99,102,241,0.6); }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 12px;
-    background: #fff; color: var(--text);
-    border: 1px solid var(--border-strong); font-weight: 600; font-size: 14px;
-    transition: all .18s;
-  }
-  .btn-ghost:hover { background: var(--surface-2); border-color: rgba(15,23,42,0.22); }
-
-  /* Eyebrow section label */
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent-3);
-  }
-  .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--grad); }
-
-  .stat-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 7px 14px; border-radius: 999px;
-    background: #fff; border: 1px solid var(--border);
-    font-size: 13px; font-weight: 500; color: var(--text-2);
-    box-shadow: 0 1px 2px rgba(15,23,42,0.05);
-  }
-
-  .orb {
-    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; pointer-events: none;
-    animation: orb-float 16s ease-in-out infinite;
-  }
-  @keyframes orb-float {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    33% { transform: translate(34px, -22px) scale(1.08); }
-    66% { transform: translate(-24px, 24px) scale(0.94); }
-  }
-
-  .category-tab { transition: all 0.2s; }
-  .category-tab.active { background: var(--grad); color: white; border-color: transparent !important; }
-  .category-tab:not(.active):hover { background: var(--surface-2); color: var(--text); }
-
-  /* Modal */
-  .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.45); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-  .modal-overlay.open { opacity: 1; pointer-events: auto; }
-  .modal-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; max-width: 560px; width: 92vw; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: 0 24px 64px -16px rgba(15,23,42,0.3); }
-  .modal-close { position: absolute; top: 14px; right: 14px; color: var(--text-3); background: none; border: none; cursor: pointer; font-size: 1.4rem; line-height: 1; transition: color 0.15s; }
-  .modal-close:hover { color: var(--text); }
-  .modal-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-  .modal-tab { padding: 7px 16px; font-size: 12px; font-weight: 500; color: var(--text-3); cursor: pointer; border: none; border-bottom: 2px solid transparent; background: none; transition: all 0.15s; }
-  .modal-tab.active { color: var(--text); border-bottom-color: var(--accent); }
-  .modal-tab:hover { color: var(--text-2); }
-  .abstract-panel { display: none; }
-  .abstract-panel.active { display: block; }
-
-  .api-key-input { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; color: var(--text); font-size: 12px; width: 200px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-  .api-key-input:focus { border-color: rgba(99,102,241,0.55); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
-  .api-key-input::placeholder { color: var(--text-3); }
-
-  .gen-result-img { border-radius: 12px; max-width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; transition: transform 0.2s; }
-  .gen-result-img:hover { transform: scale(1.03); }
-  .spinner { border: 2px solid rgba(99,102,241,0.2); border-top: 2px solid var(--accent); border-radius: 50%; width: 20px; height: 20px; animation: spin 0.8s linear infinite; display: inline-block; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
-  .fade-in.visible { opacity: 1; transform: translateY(0); }
-  .copy-btn.copied { color: #10b981 !important; }
-
-  .search-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
-  .search-box:focus-within { border-color: rgba(99,102,241,0.55); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
-
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-  @keyframes pulse-slow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
-  .pulse-dot { animation: pulse-slow 2s ease-in-out infinite; }
-  pre code { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-
-  /* Tag / pill chips */
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
-    border: 1px solid var(--border); background: #fff; color: var(--text-2);
-    cursor: pointer; transition: all .15s;
-  }
-  .chip:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
-  .chip.tint-blue { color: #4f46e5; border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.07); }
-  .chip.tint-purple { color: #9333ea; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.07); }
-  .chip.tint-cyan { color: #0891b2; border-color: rgba(6,182,212,0.3); background: rgba(6,182,212,0.07); }
-  .chip.tint-amber { color: #d97706; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
-  .chip.tint-emerald { color: #059669; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
-  .chip.tint-rose { color: #e11d48; border-color: rgba(244,63,94,0.3); background: rgba(244,63,94,0.08); }
-
-  /* ===================== Method Explorer v2 ===================== */
-  .explorer-toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
-  .search-wrap { position: relative; }
-  .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-3); pointer-events: none; }
-  .search-input {
-    width: 100%; padding: 13px 44px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--text); font-size: 14px; font-family: inherit;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .search-input::placeholder { color: var(--text-3); }
-  .search-input:focus { outline: none; border-color: rgba(99,102,241,.55); box-shadow: 0 0 0 3px rgba(99,102,241,.16); }
-  .search-input::-webkit-search-cancel-button { display: none; }
-  .search-clear {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    width: 24px; height: 24px; border-radius: 50%; border: none; cursor: pointer;
-    background: rgba(15,23,42,.07); color: var(--text-2); font-size: 15px; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .search-clear:hover { background: rgba(15,23,42,.14); color: var(--text); }
-
-  .sort-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .sort-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
-  .sort-btn {
-    padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 500;
-    font-family: inherit; cursor: pointer;
-    background: rgba(15,23,42,.05); color: var(--text-2);
-    border: 1px solid var(--border); transition: all .15s;
-  }
-  .sort-btn:hover { border-color: var(--border-strong); color: var(--text); }
-  .sort-btn.active { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 4px 14px -6px rgba(99,102,241,.6); }
-  .sort-hint { font-size: 10px; color: var(--text-3); margin-left: 2px; }
-
-  .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .category-tab {
-    padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 500; font-family: inherit;
-    color: var(--text-2); background: var(--surface); border: 1px solid var(--border);
-    cursor: pointer; transition: all .16s; white-space: nowrap;
-  }
-  .category-tab:hover { background: var(--surface-2); color: var(--text); }
-  .category-tab.active { background: var(--grad); color: #fff; border-color: transparent; }
-  .tab-num { opacity: .6; font-variant-numeric: tabular-nums; }
-
-  .explorer-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-  .venue-legend { display: none; align-items: center; gap: 12px; font-size: 11px; color: var(--text-3); }
-  @media (min-width: 640px) { .venue-legend { display: flex; } }
-  .venue-legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .venue-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-  .active-filter {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-    padding: 8px 14px; border-radius: 10px; font-size: 12px;
-    background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.2); color: #4f46e5;
-  }
-  .active-filter[hidden] { display: none; }
-  .active-filter-x {
-    margin-left: auto; border: none; background: none; cursor: pointer;
-    font: inherit; color: #4f46e5; text-decoration: underline; padding: 0;
-  }
-  .active-filter-x:hover { color: #3730a3; }
-
-  .method-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 640px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-  .mc {
-    display: flex; flex-direction: column; gap: 8px;
-    padding: 16px; border-radius: 14px; min-height: 134px;
-    background: var(--surface); border: 1px solid var(--border);
-    box-shadow: var(--shadow-card); text-decoration: none; color: inherit;
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-    contain: content;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 152px;
-  }
-  .mc:hover { transform: translateY(-3px); border-color: rgba(99,102,241,.35); box-shadow: 0 18px 44px -18px rgba(99,102,241,.34); }
-  .mc:focus-visible { outline: none; border-color: rgba(99,102,241,.6); box-shadow: 0 0 0 3px rgba(99,102,241,.24), 0 18px 44px -18px rgba(99,102,241,.34); }
-  .mc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .mc-title { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text); word-break: break-word; }
-  .mc-venue { flex: none; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
-  .mc-desc {
-    font-size: 12px; line-height: 1.62; color: var(--text-2); margin: 0;
-    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .mc-dim { color: var(--text-3); }
-  .mc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 2px; }
-  .mc-cat { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-  .mc-meta { display: inline-flex; align-items: center; gap: 7px; }
-  .mc-arxiv { font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6366f1; }
-  .mc-code { width: 6px; height: 6px; border-radius: 50%; background: #10b981; display: inline-block; }
-  mark.hl { background: rgba(245,158,11,.34); color: inherit; border-radius: 3px; padding: 0 1px; }
-
-  .load-more { display: flex; justify-content: center; padding: 28px 0 4px; }
-  .load-more[hidden] { display: none; }
-  #methodSentinel { height: 1px; }
-
-  .empty-state {
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
-    padding: 56px 20px; text-align: center;
-    border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--surface);
-  }
-  .empty-state[hidden] { display: none; }
-  .empty-state p { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.7; }
-  .empty-state b { color: var(--text); }
-
-  /* ---- Modal v2 ---- */
-  .modal-box { max-width: 640px; }
-  .modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; padding-right: 28px; }
-  .modal-title { font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.25; margin: 0; word-break: break-word; }
-  .modal-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
-  .modal-cat { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: rgba(99,102,241,.1); color: #4f46e5; }
-  .modal-section { margin-bottom: 18px; }
-  .modal-label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 0 0 6px; }
-  .modal-links { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .mlink { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; text-decoration: none; }
-  .mlink svg { width: 14px; height: 14px; }
-  .mlink-arxiv { color: #4f46e5; }
-  .mlink-arxiv:hover { text-decoration: underline; }
-  .mlink-code { color: #059669; }
-  .mlink-code:hover { text-decoration: underline; }
-  .mtext { font-size: 14px; line-height: 1.7; color: var(--text-2); margin: 0; word-break: break-word; }
-  .mtext-dim { color: var(--text-3); font-size: 13px; }
-  .mlist { margin: 0; padding-left: 18px; }
-  .mlist li { font-size: 14px; line-height: 1.7; color: var(--text-2); }
-  #modalContent { outline: none; }
-
-  /* ---- Back to top ---- */
-  #backTop {
-    position: fixed; right: 20px; bottom: 24px; z-index: 40;
-    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong);
-    background: #fff; color: var(--text-2); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 10px 28px -12px rgba(15,23,42,.35);
-    opacity: 0; pointer-events: none; transform: translateY(10px);
-    transition: opacity .25s, transform .25s, color .2s;
-  }
-  #backTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  #backTop:hover { color: var(--accent); }
-  #backTop svg { width: 18px; height: 18px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .mc { transition: none; }
-    .mc:hover { transform: none; }
-    .orb { animation: none; }
-  }
-</style>
-<script>
-// Lazy-load model-viewer when needed
-function loadModelViewer() {
-  if (document.querySelector('model-viewer[model-viewer-loaded]')) return;
-  const s = document.createElement('script');
-  s.type = 'module';
-  s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js';
-  document.head.appendChild(s);
-  document.querySelectorAll('model-viewer').forEach(mv => mv.setAttribute('model-viewer-loaded', ''));
-}
-// Load when Text2Word or Img2GS section becomes visible
-if ('IntersectionObserver' in window) {
-  const mvObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { loadModelViewer(); mvObs.disconnect(); } });
-  }, { rootMargin: '200px' });
-  document.addEventListener('DOMContentLoaded', () => {
-    const t2w = document.getElementById('text2word');
-    const i2g = document.getElementById('img2gs');
-    if (t2w) mvObs.observe(t2w);
-    if (i2g) mvObs.observe(i2g);
-  });
-}
-</script>
-<link rel="preconnect" href="https://cdn.tailwindcss.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Awesome Gaussian Skills · 3DGS 研究工具箱</title>
+  <meta name="description" content="检索 3D Gaussian Splatting 论文与代码，用 18 项 AI 技能比较方法、设计实验，在浏览器体验动态高斯场景。">
+  <meta property="og:title" content="Awesome Gaussian Skills">
+  <meta property="og:description" content="Explore 3D Gaussian Splatting papers, try a live 4D scene and plan your next experiment with 18 agent skills.">
+  <meta property="og:image" content="https://jaccen.github.io/Awesome-Gaussian-Skills/preview.png">
+  <meta property="og:url" content="https://jaccen.github.io/Awesome-Gaussian-Skills/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="home.css">
   <script src="app-common.js"></script>
-  <style>.nav-link.active{color:var(--text);font-weight:600}</style>
+  <script src="home.js" defer></script>
+  <script src="cloud.js" defer></script>
 </head>
-<body class="text-slate-700 font-sans antialiased">
-<nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-slate-900/5">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2.5 font-bold text-slate-900 text-lg tracking-tight">
-      <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-extrabold text-white" style="background:var(--grad)">G</span>
-      <span>AGS<span class="gradient-text">.</span></span>
-    </a>
-    <div class="hidden md:flex items-center gap-7 text-sm">
-      <a href="index.html" class="nav-link active" data-i18n="nav.home">首页</a>
-      <a href="reading-writing.html" class="nav-link">双语读写</a>
-      <a href="methods.html" class="nav-link" data-i18n="nav.methods2">方法库</a>
-      <a href="studio.html" class="nav-link" data-i18n="nav.studio2">在线工作台</a>
-      <a href="skills.html" class="nav-link" data-i18n="nav.skills2">技能与安装</a>
-      <a href="spatial-embodied-intelligence.html" class="nav-link" data-i18n="nav.book">电子书</a>
-    </div>
-    <div class="flex items-center gap-3">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-option" data-lang="zh" onclick="setLang('zh')">中文</button>
-        <button class="lang-option" data-lang="en" onclick="setLang('en')">EN</button>
+<body>
+<header id="site-header"></header>
+<main>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="try" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="prompt" viewBox="0 0 24 24"><path d="M2.5 8V5.5A2.5 2.5 0 0 1 5 3h14a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 19 21H5a2.5 2.5 0 0 1-2.5-2.5V8H21M7 12l2.5 2.5L7 17m6-1h4"/></symbol>
+    <symbol id="papers" viewBox="0 0 24 24"><rect x="3.5" y="3" width="5" height="18" rx="1.2"/><path d="M3.5 8h5M3.5 17h5M12 3v18m3-17 4-.8 3 17-4 .8z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-1.5 10 1 5-2.5 10-1v15q-5-1.5-10 1-5-2.5-10-1zM12 5v15"/></symbol>
+  </svg>
+  <section class="hero site-wrap">
+    <div class="intro">
+      <p class="overline">3D Gaussian Splatting</p>
+      <h1>Awesome<br><span>Gaussian Skills</span></h1>
+      <p class="lede" data-alt-en="Find papers and code, compare 3DGS methods with AI skills, and explore dynamic scenes in your browser.">3DGS 开源研究工具箱。查找论文与代码，用 AI 技能对比方法、设计实验，在浏览器里体验动态场景。</p>
+      <div class="hero-actions">
+        <a class="action primary" href="methods.html"><span data-alt-en="Explore methods">探索方法库</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="action secondary" href="studio.html#showcase"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg><span data-alt-en="Try 4D demo">体验 4D 场景</span></a>
       </div>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" class="flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition px-3 py-1.5 rounded-lg hover:bg-slate-900/5">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        <span class="hidden sm:inline" data-i18n="nav.github">GitHub</span>
-      </a>
+      <div class="metrics">
+        <a href="methods.html"><b>1,357</b><span data-alt-en="Research records">研究记录</span></a>
+        <a href="methods.html"><b>26</b><span data-alt-en="Categories">方法分类</span></a>
+        <a href="skills.html"><b>18</b><span data-alt-en="AI skills">AI 技能</span></a>
+      </div>
     </div>
+    <figure class="art">
+      <canvas id="cloud" width="1200" height="900" tabindex="0" role="img" data-i18n-aria="cloud.label"></canvas>
+      <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <figcaption>
+        <span class="gesture"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10c-1.6.9-2.5 1.9-2.5 3 0 2.4 4.7 4.5 10.5 4.5s10.5-2.1 10.5-4.5c0-1.1-.9-2.1-2.5-3m-11 5 3 2.5-3 2.6"/><path d="m7 7 5-3 5 3v5l-5 3-5-3zM7 7l5 2.8L17 7M12 10v5"/></svg><span data-alt-en="Drag to rotate">拖动旋转</span></span>
+        <button id="change-shape"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5"/></svg><span data-alt-en="Morph">切换形态</span></button>
+        <button id="reset-shape" data-i18n-aria="cloud.reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="tools">
+    <div class="site-wrap">
+      <div class="tools-header">
+        <h2 data-alt-en="Research tools">研究工具</h2>
+        <form role="search" action="methods.html">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" name="q" autocomplete="off" data-i18n-aria="home.search" data-i18n-ph="home.search" placeholder="搜索方法、关键词或 arXiv ID">
+          <button data-i18n-aria="home.go"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </form>
+      </div>
+      <div class="tool-grid">
+        <a href="methods.html">
+          <svg class="tool-icon" aria-hidden="true"><use href="#papers"/></svg>
+          <h3 data-alt-en="Method library">方法库</h3>
+          <p data-alt-en="Filter by topic and trace a result back to its paper, abstract and code.">按方向筛选论文，查看双语摘要，追溯原文与开源代码。</p>
+          <svg class="corner" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="skills.html">
+          <svg class="tool-icon" aria-hidden="true"><use href="#prompt"/></svg>
+          <h3 data-alt-en="AI skills">AI 技能</h3>
+          <p data-alt-en="Copy a prompt for method comparisons, ablations or training diagnostics.">复制示例提问，让 AI 助手对比基线、设计消融实验或排查训练问题。</p>
+          <svg class="corner" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a href="studio.html">
+          <svg class="tool-icon" aria-hidden="true"><use href="#try"/></svg>
+          <h3 data-alt-en="3D studio">3D 工作台</h3>
+          <p data-alt-en="Move through a 4D scene, or try the text and image to 3D workflows.">拖动视角观察动态高斯场景，或尝试从文本与图片生成 3D 模型。</p>
+          <svg class="corner" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="site-wrap further">
+    <section class="example" id="example">
+      <div>
+        <p class="overline">Mobile-4DGS</p>
+        <h2 data-alt-en="Can a phone render a moving flame?">手机能实时渲染跳动的火焰吗？</h2>
+        <p data-alt-en="Pause the flame and move the camera. Then check the paper’s quality, frame rate and storage results before planning a test on your own phone.">暂停火焰，换个角度看细节。再查论文里的画质、帧率与存储开销，为自己的手机设计一组测试。</p>
+      </div>
+      <div class="steps">
+        <a href="studio.html#showcase"><small>01</small><span data-alt-en="Explore the fire scene">体验火焰场景</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="methods.html#m=Mobile-4DGS"><small>02</small><span data-alt-en="Check the paper and code">查阅论文与代码</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="skills.html#3dgs-compression-deploy"><small>03</small><span data-alt-en="Plan a device test with AI">用 AI 设计真机测试</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="reading">
+      <h2 data-alt-en="Further reading">延伸阅读</h2>
+      <div>
+        <a href="reading-writing.html"><svg aria-hidden="true"><use href="#book"/></svg><span data-alt-en="Bilingual writing handbook">3DGS 双语读写手册</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="spatial-embodied-intelligence.html"><svg aria-hidden="true"><use href="#book"/></svg><span data-alt-en="Spatial and embodied intelligence · Chinese">深入理解空间智能与具身智能</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="skills.html#trends"><svg aria-hidden="true"><use href="#papers"/></svg><span data-alt-en="Research topics">研究方向与代表方法</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="follow">
+      <div>
+        <h2 data-alt-en="Follow the project">关注项目更新</h2>
+        <p data-alt-en="Star the repository to keep it handy, or share this toolkit with your team.">在 GitHub 上收藏项目，随时查阅新方法，或把工具箱分享给同伴。</p>
+      </div>
+      <div>
+        <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" rel="noopener" class="action primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 .9-5.1 5 1.2 7L12 18l-6.2 3.3 1.2-7-5.1-5 7-.9z"/></svg>Star on GitHub</a>
+        <button id="share" class="action secondary" aria-live="polite" data-i18n="home.share">复制链接</button>
+      </div>
+    </section>
+    <a class="evidence" href="https://github.com/jaccen/Awesome-Gaussian-Skills/blob/main/data/evidence-audit.json"><span data-alt-en="1,250 records have checked metadata. 107 await primary sources. Verify technical claims and results in the original papers.">1,250 条记录已核对元数据，107 条待补一手来源。技术与性能结论需查阅原文核实。</span> ↗</a>
   </div>
-</nav>
-
-<!-- ===== Hero ===== -->
-<section class="relative pt-36 pb-20 sm:pt-44 sm:pb-28 overflow-hidden">
-  <div class="orb" style="width:560px;height:560px;top:-180px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(99,102,241,0.28),transparent 70%)"></div>
-  <div class="orb" style="width:360px;height:360px;top:-60px;right:6%;background:radial-gradient(circle,rgba(168,85,247,0.22),transparent 70%);animation-delay:-6s"></div>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-xs text-slate-700 mb-7">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-      <span data-i18n="hero.version">v0.9.12 · 现已开源</span>
-    </div>
-    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.05]">
-      Awesome <span class="gradient-text">Gaussian Skills</span>
-    </h1>
-    <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed" data-i18n="hero.sub">
-      面向 3D Gaussian Splatting 与计算机图形学的空间智能开源工具箱
-    </p>
-    <p class="mt-3 text-sm text-slate-500 max-w-xl mx-auto">1356 条研究记录 · 1249 条已核对 arXiv 元数据 · 107 条待补一手来源；技术与性能声明需另行核验</p>
-
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm font-medium">
-      <span class="stat-pill" data-i18n="hero.badge.methods">1356 方法</span>
-      <span class="stat-pill" data-i18n="hero.badge.cats">26 个分类</span>
-      <span class="stat-pill" data-i18n="hero.badge.skills">18 项技能</span>
-    </div>
-
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-      <a href="methods.html" class="btn-primary">
-        <span data-i18n="hero.cta.methods">探索方法</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-      </a>
-      <a href="studio.html" class="btn-ghost">
-        <span data-i18n="hero.cta.studio">进入工作台</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-4-4m4 4l-4 4"/></svg>
-      </a>
-      <a href="spatial-embodied-intelligence.html" class="btn-primary">
-        <span>📖 读电子书</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-      </a>
-    </div>
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-500">
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" class="hover:text-slate-900 transition" data-i18n="hero.star">在 GitHub 上 Star →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 核心卖点 ===== -->
-<section class="pb-4 sm:pb-10">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="glass-card glow p-6">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </div>
-        <h3 class="font-bold text-slate-900 text-base">分层证据记录</h3>
-        <p class="mt-2 text-sm text-slate-600 leading-relaxed">元数据、一手来源、技术声明和实验结果分别记录核验范围；待核实内容明确标注。</p>
-      </div>
-      <div class="glass-card glow p-6">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m14.356 0A8 8 0 0020 12a8 8 0 11-2.347-5.653M4 4l1.5 1.5M4 9V4"/></svg>
-        </div>
-        <h3 class="font-bold text-slate-900 text-base">每日自动扫描</h3>
-        <p class="mt-2 text-sm text-slate-600 leading-relaxed">自动化流水线每日追踪 arXiv 新稿，增量更新方法库。</p>
-      </div>
-      <div class="glass-card glow p-6">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#10b981,#14b8a6)">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg>
-        </div>
-        <h3 class="font-bold text-slate-900 text-base">可交互浏览</h3>
-        <p class="mt-2 text-sm text-slate-600 leading-relaxed">搜索、筛选、对比一站式完成，一键直达论文与代码。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 电子书聚焦 ===== -->
-<section class="pb-4 sm:pb-8">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <a href="spatial-embodied-intelligence.html" class="group block rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#6d28d9,#4f46e5)">
-      <div class="relative z-10">
-        <span class="inline-block text-xs font-semibold tracking-wider uppercase opacity-80 mb-3">开源电子书 · 免费 · 单文件可离线</span>
-        <h2 class="text-2xl sm:text-3xl font-bold">深入理解空间智能与具身智能</h2>
-        <p class="mt-3 text-sm sm:text-base leading-relaxed" style="color:#e9e6ff;max-width:42rem">以机器人打开柜门为例，从多视图重建、语义定位和关节估计，追问一份高斯地图还需要哪些观测才能支持行动。</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <span class="px-3 py-1 rounded-full text-sm" style="background:rgba(255,255,255,.16)">13 章正文</span>
-          <span class="px-3 py-1 rounded-full text-sm" style="background:rgba(255,255,255,.16)">采集与评测附录</span>
-          <span class="px-3 py-1 rounded-full text-sm" style="background:rgba(255,255,255,.16)">82 条参考资料</span>
-        </div>
-        <span class="mt-6 inline-flex items-center gap-2 font-medium group-hover:translate-x-1 transition-transform">免费阅读 →</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- ===== 入口卡片 ===== -->
-<section class="pb-24 sm:pb-32">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-    <a href="methods.html" class="glass-card glow group p-6 rounded-2xl border border-slate-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-      </div>
-      <h3 class="font-bold text-slate-900" data-i18n="home.card.methods.t">方法库</h3>
-      <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="home.card.methods.d">1356+ 个 3DGS 方法、26 个分类 — 搜索、筛选、对比，一键直达论文与代码。</p>
-      <span class="mt-4 inline-block text-sm font-medium text-accent-blue group-hover:translate-x-1 transition-transform">→</span>
-    </a>
-
-    <a href="studio.html" class="glass-card glow group p-6 rounded-2xl border border-slate-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      </div>
-      <h3 class="font-bold text-slate-900" data-i18n="home.card.studio.t">在线工作台</h3>
-      <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="home.card.studio.d">文生 3D · 图生 3DGS · 实时查看器 — 在浏览器中完成从创意到 3D。</p>
-      <span class="mt-4 inline-block text-sm font-medium text-accent-teal group-hover:translate-x-1 transition-transform">→</span>
-    </a>
-
-    <a href="skills.html" class="glass-card glow group p-6 rounded-2xl border border-slate-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      </div>
-      <h3 class="font-bold text-slate-900" data-i18n="home.card.skills.t">技能与安装</h3>
-      <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="home.card.skills.d">15 项专业技能，秒级接入主流 AI Agent 平台。</p>
-      <span class="mt-4 inline-block text-sm font-medium text-accent-amber group-hover:translate-x-1 transition-transform">→</span>
-    </a>
-
-    <a href="skills.html#trends" class="glass-card glow group p-6 rounded-2xl border border-slate-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-4" style="background:linear-gradient(135deg,#10b981,#14b8a6)">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-      </div>
-      <h3 class="font-bold text-slate-900" data-i18n="home.card.trends.t">研究热点</h3>
-      <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="home.card.trends.d">每日追踪 arXiv、顶会与 GitHub 上的 3DGS 最新动态。</p>
-      <span class="mt-4 inline-block text-sm font-medium text-accent-green group-hover:translate-x-1 transition-transform">→</span>
-    </a>
-
-  </div>
-</section>
-
-<footer class="border-t border-slate-900/5 py-12 mt-8">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-    <p>Awesome Gaussian Skills · Apache-2.0 License</p>
-    <div class="flex items-center gap-6">
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills" target="_blank" class="hover:text-slate-900 transition">GitHub</a>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills/blob/main/README.md" target="_blank" class="hover:text-slate-900 transition" data-i18n="footer.guide">安装指南</a>
-      <a href="https://github.com/jaccen/Awesome-Gaussian-Skills/tree/main/changelog" target="_blank" class="hover:text-slate-900 transition" data-i18n="footer.changelog">更新日志</a>
-    </div>
-    <p data-i18n="footer.built">为 3DGS 社区打造</p>
-  </div>
-</footer>
-
-<script>
-// 旧锚点兼容：index.html#methods 等旧链接自动跳转到对应子页
-(function () {
-  var map = { methods: 'methods.html', text2word: 'studio.html', img2gs: 'studio.html', showcase: 'studio.html', skills: 'skills.html', install: 'skills.html', trends: 'skills.html' };
-  var h = (location.hash || '').replace(/^#/, '').split('=')[0].toLowerCase();
-  if (map[h]) location.replace(map[h] + location.hash);
-})();
-</script>
-
+</main>
+<footer id="site-footer"></footer>
 </body>
 </html>

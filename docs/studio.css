@@ -1,0 +1,137 @@
+/* Shared inputs and results for Text2Word and Img2GS. */
+.maker { margin: 24px 0 72px; color: var(--ink); }
+.maker [hidden] { display: none; }
+.maker :is(p, h2, h3) { margin: 0; }
+.maker p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.maker a, .maker button { color: var(--blue); font-size: 14px; font-weight: 550; }
+.maker a:hover { text-decoration: underline; }
+.maker button { border: 0; background: none; padding: 0; }
+.maker button:disabled { opacity: .52; cursor: default; }
+.maker-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+.maker fieldset, .maker-output {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 30px);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.maker label, .maker h2 { display: block; font-size: 17px; line-height: 1.4; font-weight: 650; }
+.maker :is(textarea, select, input[type=password]) {
+  display: block;
+  padding: 11px 13px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  border-radius: 9px;
+  border: 1px solid #cdd5e0;
+  width: 100%;
+  min-width: 0;
+  margin: 12px 0;
+}
+.maker textarea { min-height: 116px; resize: vertical; }
+.maker small { display: block; font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
+.maker-bar, .maker-presets, .maker-key, .sample-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.maker-bar { justify-content: space-between; }
+.maker-presets button, .sample-actions button {
+  font-size: 13px;
+  color: var(--muted);
+  background: #f5f7fb;
+  padding: 8px 12px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+.maker-presets button:hover, .maker-presets button[aria-pressed=true], .sample-actions button:hover {
+  color: var(--blue);
+  background: #edf3ff;
+}
+.maker-mode { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+.maker-mode select { min-height: 46px; }
+.maker-key { flex-wrap: nowrap; }
+.maker-key input { flex: 1; }
+.maker-key a { flex: none; font-size: 13px; }
+.maker .maker-run {
+  margin-top: 22px;
+  border-radius: 9px;
+  min-height: 46px;
+  width: 100%;
+  color: #fff;
+  background: var(--blue);
+}
+.maker-run:not(:disabled):hover { background: #1644cf; }
+.maker .maker-source { display: inline-block; margin-top: 18px; font-size: 13px; }
+.maker-output > p { margin-top: 12px; }
+.maker-output .maker-error { color: #b42222; }
+.maker-result {
+  margin-top: 16px;
+  background: #f5f7fb;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.maker-result strong { display: block; font-size: 22px; letter-spacing: -.03em; margin-bottom: 10px; }
+.maker-result .sample-actions a { padding: 10px 12px 10px 0; }
+.maker-result details { margin-top: 8px; border-top: 1px solid var(--line); }
+.maker-result summary { margin-top: 12px; font-size: 14px; cursor: pointer; }
+.maker-result details p { margin-top: 8px; white-space: pre-line; }
+.maker-assets { margin-top: 16px; }
+.maker-assets model-viewer {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 35vw, 380px);
+  border-radius: 10px;
+  background: #f5f7fb;
+  margin-bottom: 14px;
+}
+.maker-samples { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
+.maker h3 { font-size: 15px; font-weight: 650; }
+.maker-samples p { margin: 8px 0 14px; }
+.maker-samples a { font-size: 13px; }
+.sample-actions a { padding: 8px; }
+.maker-viewer { position: relative; background: #141923; border-radius: 10px; margin-top: 16px; overflow: hidden; }
+.maker-viewer canvas { display: block; width: 100%; height: clamp(220px, 30vw, 340px); touch-action: none; }
+.maker-viewer canvas:focus-visible { outline-offset: -3px; }
+.maker-viewer span { color: #fff; display: block; padding: 18px; font-size: 14px; }
+.maker-viewer button {
+  color: white;
+  background: #151922cf;
+  border-radius: 6px;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  font: 22px/1 Arial, sans-serif;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+#img2gsDropZone {
+  margin: 12px 0;
+  width: 100%;
+  height: 176px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #b4c3d9;
+  border-radius: 10px;
+  background: #f7f9fc;
+  overflow: hidden;
+}
+#img2gsDropZone:is(:hover, .is-dragging) { border-color: var(--blue); background: #edf3ff; }
+#img2gsDropZone svg { display: block; width: 24px; margin: 0 auto 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+#img2gsPreview { width: 100%; height: 174px; object-fit: contain; }
+#i2gClearBtn { min-height: 36px; }
+@media (max-width: 840px) {
+  .maker-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .maker :is(textarea, select, input[type=password]) { font-size: 16px; }
+  .maker-presets button, .sample-actions button { min-height: 40px; }
+  .maker { margin-bottom: 48px; }
+}
