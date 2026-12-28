@@ -1,0 +1,17 @@
+# SIGGRAPH Conference Papers · E141–E160
+
+These 20 papers come from the Los Angeles 2026 conference proceedings, separate from the [journal track](https://s2026.siggraph.org/technical-papers-submissions-faq/). Selection emphasizes rendering, simulation, geometry, numerical methods, perception and delivery systems with public full texts. E141 and E142 received [Honorable Mentions](https://blog.siggraph.org/2026/05/siggraph-2026-technical-papers-awards-best-papers-honorable-mentions-and-test-of-time.html/). This sample does not establish a citation ranking.
+
+Each DOI was checked against ACM's Crossref proceedings metadata, including title, first author and year. The local files comprise 15 author or institution copies and five arXiv manuscripts. E142 and E145 were matched by title and first author. The other 18 additionally display the matching DOI on page one. Page references below count from the local PDF cover, which can differ from the publisher's pagination. The numeric observations below come from the displayed figures and tables. These editorial readings do not independently reproduce the experiments.
+
+## E141 · Predict the error before showing the remedy
+
+[Shi et al., ReSTCV](https://doi.org/10.1145/3799902.3811113) (PDF pp. 5, 7–8, 10). Figure 2 makes the problem visible before readers need the estimator. Red and green lights illuminate a white plane. A single retained light sample can be red or green where the expected color is yellow. Figure 4 then tests the difference estimator on VeachAjar, reporting whole-image MSE of 5.464 for ReSTCV and 16.100 for STCV. Figure 5 asks a separate question about quality at comparable render time. Keep the sample budget and time budget attached to their own comparisons. The authors discuss a smaller potential gain under nearly achromatic lighting. A matched chromaticity sweep would test that boundary.
+
+## E142 · Ask whether a proxy measures the intended property
+
+[Goldberg et al., Inspiration Seeds](https://doi.org/10.1145/3799902.3811121) (arXiv v3, PDF pp. 8–9). Section 5.2 uses 99 image pairs formed from 41 images. Table 1 measures how many words a model needs to describe recreating each output. Figure 11 compares description length with categories assigned by 35 participants on 25 outputs sampled by length. Near-duplicates averaged 24.5 words and texture transfers 49.9. Outputs marked unrelated also averaged 47.3 words. This last category limits the inference. A long description can accompany an incoherent result. Report the construction of the proxy, the validation subset and this exception together. A claim about usefulness to designers would require a separate task with designers.
+
+## E160 · Make the cost of reuse explicit
+
+[Zarebavani et al., sparse matrix permutation](https://doi.org/10.1145/3799902.3811189) (arXiv v2, PDF pp. 6, 8). Table 1 distinguishes fixed from changing numerical factorization and specifies how the right-hand sides are used. For mesh smoothing on a 1.76-million-vertex mesh, the authors report a 3.70× speedup at six iterations and estimate a crossover at 160 iterations. This estimated crossover is a model prediction. The reported six-iteration comparison is an observation. Figure 13 gives a separate average of 2.29× over the plotted mesh cases, with a minimum of 0.75×. Retain both the denominator and the losing case. If setup savings compete with extra per-step work, readers need the reuse horizon to decide which ordering to adopt.

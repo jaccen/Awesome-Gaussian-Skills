@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文计算机论文写作 · cg_chinesepaper_writting"
+  short_description: "从原始记录提炼贡献，起草与逐段修改中文计算机核心期刊论文"
+  default_prompt: "请用 $cg-chinesepaper-writting 根据我的研究记录写中文论文，保留反例和待核项。"

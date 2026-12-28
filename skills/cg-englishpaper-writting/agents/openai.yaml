@@ -1,0 +1,4 @@
+interface:
+  display_name: "英文计算机论文写作 · cg_englishpaper_writting"
+  short_description: "Write evidence-based English graphics, AI and systems papers"
+  default_prompt: "Use $cg-englishpaper-writting to draft the requested section from my evidence and flag unsupported claims."
