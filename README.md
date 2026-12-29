@@ -7,7 +7,7 @@
 
 **Find 3DGS papers, compare methods and plan your next experiment with AI skills.**
 
-[**Explore 1,357 records**](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=en) in [26 categories](3dgs-methods-overview.md)　·　[**Browse 18 AI skills**](https://jaccen.github.io/Awesome-Gaussian-Skills/skills.html?lang=en)　·　[**Open 3D Studio**](https://jaccen.github.io/Awesome-Gaussian-Skills/studio.html?lang=en)
+[**Explore 1,418 records**](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=en) in [26 categories](3dgs-methods-overview.md)　·　[**Browse 20 AI skills**](https://jaccen.github.io/Awesome-Gaussian-Skills/skills.html?lang=en)　·　[**Open 3D Studio**](https://jaccen.github.io/Awesome-Gaussian-Skills/studio.html?lang=en)
 
 </div>
 
@@ -49,7 +49,7 @@ In **Claude Code**, run these commands one at a time to install the engineering 
 | Read a paper or choose a baseline | [Paper reader](skills/3dgs-paper-reader/) · [Method comparison](skills/3dgs-method-compare/) |
 | Test an idea | [Experiment planner](skills/3dgs-experiment-planner/) · [Research review](skills/research-expert-team/) |
 | Diagnose artifacts or training failures | [Training debugger](skills/3dgs-training-debugger/) · [Code review](skills/3dgs-code-reviewer/) |
-| Write up results | [Paper writing](skills/cg-paper-writing/) · [Bilingual handbook](https://jaccen.github.io/Awesome-Gaussian-Skills/reading-writing.html) · [Chart examples](Test/) |
+| Write up results | [Paper writing](skills/cg-paper-writing/) · [Chinese manuscripts](skills/cg-chinesepaper-writting/) · [English manuscripts](skills/cg-englishpaper-writting/) · [Bilingual handbook](https://jaccen.github.io/Awesome-Gaussian-Skills/reading-writing.html) · [Chart examples](Test/) |
 
 <details>
 <summary><strong>Engineering, 3D assets and agents</strong></summary>
@@ -124,7 +124,9 @@ The [archived guide](https://github.com/jaccen/Awesome-Gaussian-Skills/blob/a6cb
 <!-- research-reliability:start -->
 ## Evidence and reliable use
 
-The [23 December 2026 catalog](data/catalog-stats.json) includes **1,250** records with distinct, metadata-checked arXiv IDs and **107** still awaiting primary sources. Verify publication status in the proceedings and check methods and results against the paper.
+The [29 December 2026 catalog](data/catalog-stats.json) includes **1,311** records with distinct, metadata-checked arXiv IDs and **107** still awaiting primary sources. Verify publication status in the proceedings and check methods and results against the paper.
+
+[Browse recent papers](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=en&sort=newest) · The December 29 update adds 61 records from arXiv, including [SemChartGS](https://arxiv.org/abs/2612.44729v1) for textured mesh extraction and [MoDo](https://arxiv.org/abs/2612.40339v1) for vehicle motion evaluation. Descriptions summarize author abstracts. The keyword search also covers datasets and downstream uses and may miss relevant work.
 
 [Source JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [Reading notes](data/paper-evidence/) · [Evidence coverage](data/evidence-audit.json) · [Data IP certificate](assets/data-ip-certificate.png)
 

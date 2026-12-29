@@ -5,6 +5,13 @@ on:
   push:
     paths:
       - "data/**"
+      - "README*.md"
+      - "docs/index.html"
+      - "docs/app-common.js"
+      - "docs/skills.js"
+      - ".claude-plugin/marketplace.json"
+      - "agent-router/SKILL.md"
+      - "skills/*/SKILL.md"
       - "3dgs-methods-overview.csv"
       - "docs/methods.html"
       - "docs/abstracts.js"
@@ -14,6 +21,13 @@ on:
   pull_request:
     paths:
       - "data/**"
+      - "README*.md"
+      - "docs/index.html"
+      - "docs/app-common.js"
+      - "docs/skills.js"
+      - ".claude-plugin/marketplace.json"
+      - "agent-router/SKILL.md"
+      - "skills/*/SKILL.md"
       - "3dgs-methods-overview.csv"
       - "docs/methods.html"
       - "docs/abstracts.js"

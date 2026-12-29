@@ -18,6 +18,40 @@ ARXIV_RE = re.compile(r'^\d{2}(?:0[1-9]|1[0-2])\.\d{4,5}(?:v[1-9]\d*)?$')
 FABRICATED_BLACKLIST = {'gs-lrm-v2', 'gs-lrm-full', 'mvsplat-v2', 'gpsgaussian-stereo', 'gaussiancross'}
 
 
+def check_public_catalog(root, stats, audit):
+    """Cross-check visible totals and skill packs against the exported snapshot."""
+    errors = []
+    records, skills = stats['methods'], stats['skills']
+    checked = audit['metadata_checked']
+    pending = len(audit['primary_source_needed'])
+    if audit['checked_at'][:10] != stats['generated_at']:
+        errors.append('Evidence audit and catalog dates disagree')
+    expected = {
+        'README.md': [f'{records:,} records', f'{skills} AI skills', f'**{checked:,}**', f'**{pending}**'],
+        'README_CN.md': [f'{records:,} 条研究记录', f'{skills} 项 AI 技能', f'**{checked:,} 条**', f'**{pending} 条**'],
+        'docs/index.html': [f'<b>{records:,}</b>', f'<b>{skills}</b>', f'{checked:,} records', f'{checked:,} 条记录'],
+        'docs/app-common.js': [f'{records} research records', f'{records} 条研究记录'],
+        'agent-router/SKILL.md': [f'{records} indexed research records', f'{records} 条研究记录',
+                                  f'{checked} with an arXiv ID', f'{skills} specialist sub-skills',
+                                  stats['generated_at'] + ' 快照'],
+    }
+    for path, labels in expected.items():
+        text = (root / path).read_text(encoding='utf-8')
+        for label in labels:
+            if label not in text:
+                errors.append(f'{path}: missing current catalog label {label!r}')
+    folders = {p.parent.name for p in (root / 'skills').glob('*/SKILL.md')}
+    market = json.loads((root / '.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
+    packs = [(path.removeprefix('./skills/'), plugin['name'].removeprefix('gaussian-'))
+             for plugin in market['plugins'] for path in plugin['skills']]
+    cards = re.findall(r"id:\s*'([^']+)',\s*pack:\s*'([^']+)'", (root / 'docs/skills.js').read_text(encoding='utf-8'))
+    if Counter(name for name, _ in packs) != Counter(folders):
+        errors.append('Marketplace skills disagree with skills/*/SKILL.md')
+    if Counter(cards) != Counter(packs):
+        errors.append('Website skill cards disagree with marketplace packs')
+    return errors
+
+
 def validate(root=ROOT):
     errors = []
     try:
@@ -83,6 +117,9 @@ def validate(root=ROOT):
         if set(abstracts) != {row['name'] for row in methods}:
             errors.append('Abstract keys disagree with registry')
         errors.extend('Generated carrier/snapshot is stale: ' + path for path in export(root, check=True))
+        if any('evidence' in row for row in methods):
+            stats = json.loads((root / 'data/catalog-stats.json').read_text(encoding='utf-8'))
+            errors.extend(check_public_catalog(root, stats, audit))
     except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
         errors.append(f'Invalid/missing carrier: {type(exc).__name__}: {exc}')
     return errors

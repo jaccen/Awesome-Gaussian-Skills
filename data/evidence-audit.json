@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-23T11:26:13.861141+00:00",
- "registry_records": 1357,
- "metadata_checked": 1250,
+ "checked_at": "2026-12-29T08:24:51.956178+00:00",
+ "registry_records": 1418,
+ "metadata_checked": 1311,
  "primary_source_needed": [
   "Heat Kernel Textures",
   "Incremental 3D Gaussian Triangulation",
@@ -110,5 +110,14 @@
   "City-Level 3D Surface",
   "i3dgs",
   "Octree-GS"
- ]
+ ],
+ "latest_review": {
+  "window_utc": "[202612200813 TO 202612290813]",
+  "queries": [
+   "all:\"gaussian splatting\" AND submittedDate:[202612200813 TO 202612290813]",
+   "all:3dgs AND submittedDate:[202612200813 TO 202612290813]"
+  ],
+  "added": 61,
+  "scope": "New records checked against arXiv Atom titles, versioned IDs and abstracts. Earlier records retain their own check dates. Includes datasets, evaluations and applications. No exhaustive coverage or result verification implied."
+ }
 }

@@ -7,7 +7,7 @@
 
 **查找 3DGS 论文，对比基线，再用 AI 技能设计下一组实验。**
 
-[**检索 1,357 条研究记录**](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=zh) · [26 个类别](3dgs-methods-overview.md)　·　[**浏览 18 项 AI 技能**](https://jaccen.github.io/Awesome-Gaussian-Skills/skills.html?lang=zh)　·　[**打开 3D 工作台**](https://jaccen.github.io/Awesome-Gaussian-Skills/studio.html?lang=zh)
+[**检索 1,418 条研究记录**](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=zh) · [26 个类别](3dgs-methods-overview.md)　·　[**浏览 20 项 AI 技能**](https://jaccen.github.io/Awesome-Gaussian-Skills/skills.html?lang=zh)　·　[**打开 3D 工作台**](https://jaccen.github.io/Awesome-Gaussian-Skills/studio.html?lang=zh)
 
 </div>
 
@@ -49,7 +49,7 @@
 | 精读论文、选基线 | [论文阅读](skills/3dgs-paper-reader/) · [方法对比](skills/3dgs-method-compare/) |
 | 验证研究想法 | [实验设计](skills/3dgs-experiment-planner/) · [研究评审](skills/research-expert-team/) |
 | 排查伪影或训练失败 | [训练诊断](skills/3dgs-training-debugger/) · [代码审查](skills/3dgs-code-reviewer/) |
-| 整理结果、撰写论文 | [论文写作](skills/cg-paper-writing/) · [双语读写手册](https://jaccen.github.io/Awesome-Gaussian-Skills/reading-writing.html) · [图表示例](Test/) |
+| 整理结果、撰写论文 | [论文写作](skills/cg-paper-writing/) · [中文稿](skills/cg-chinesepaper-writting/) · [英文稿](skills/cg-englishpaper-writting/) · [双语读写手册](https://jaccen.github.io/Awesome-Gaussian-Skills/reading-writing.html) · [图表示例](Test/) |
 
 <details>
 <summary><strong>工程部署、三维资产与智能体</strong></summary>
@@ -125,7 +125,9 @@
 <!-- research-reliability:start -->
 ## 数据与核验范围
 
-[2026 年 12 月 23 日的目录](data/catalog-stats.json)共 1,357 条记录，**1,250 条**有唯一的 arXiv 编号且已核对元数据，**107 条**仍需补充一手来源。录用情况请查会议或期刊官网，技术细节与实验数字请回到论文原文核对。
+[2026 年 12 月 29 日的目录](data/catalog-stats.json)共 1,418 条记录，**1,311 条**有唯一的 arXiv 编号且已核对元数据，**107 条**仍需补充一手来源。录用情况请查会议或期刊官网，技术细节与实验数字请回到论文原文核对。
+
+[按时间浏览近期论文](https://jaccen.github.io/Awesome-Gaussian-Skills/methods.html?lang=zh&sort=newest) · 12 月 29 日新增 61 条 arXiv 记录，包括提取带纹理网格的 [SemChartGS](https://arxiv.org/abs/2612.44729v1) 和评估车辆运动的 [MoDo](https://arxiv.org/abs/2612.40339v1)。简介依据作者摘要整理。关键词检索也覆盖数据集和下游应用，可能存在遗漏。
 
 [主库 JSON](data/methods.json) · [CSV](3dgs-methods-overview.csv) · [论文阅读记录](data/paper-evidence/) · [核验覆盖情况](data/evidence-audit.json) · [数据知识产权登记证书](assets/data-ip-certificate.png)
 

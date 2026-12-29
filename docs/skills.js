@@ -42,6 +42,18 @@
       prompt: ['请对照我的结果表审阅摘要。逐条指出缺乏证据的主张，再给出保留适用条件的改写。', 'Check the abstract against my results table. Flag unsupported claims and rewrite them with the relevant conditions.']
     },
     {
+      id: 'cg-chinesepaper-writting', pack: 'research', name: ['中文论文写作', 'Chinese manuscripts'],
+      icon: 'M3 5h18v10H3zM12 2v20',
+      desc: ['对照实验记录修改中文论文，核对论断的适用范围。', 'Revise Chinese manuscripts and check claims against experimental records.'],
+      prompt: ['请根据实验表修改中文摘要，保留测试条件并标出缺少依据的结论。', 'Revise my Chinese abstract using the results table. Keep test conditions and flag unsupported conclusions.']
+    },
+    {
+      id: 'cg-englishpaper-writting', pack: 'research', name: ['英文论文写作', 'English manuscripts'],
+      icon: 'M3 20 10 4h4l7 16M6 14h12',
+      desc: ['从中英文材料起草英文论文，明确贡献与局限。', 'Draft English papers from Chinese or English notes and explain contributions and limits.'],
+      prompt: ['请把我的研究笔记改成英文引言，区分已有成果、本研究贡献和待验证假设。', 'Draft an English introduction from my notes. Separate prior work, contributions and open hypotheses.']
+    },
+    {
       id: 'research-expert-team', pack: 'research', name: ['科研评审', 'Research review'],
       icon: 'M3 6h12v10H8l-5 4V6Zm15 3h3v11l-5-2M7 10h4m-4 3h2',
       desc: ['从选题、实验与审稿视角找出论证缺口。', 'Find gaps in a proposal, experiment or manuscript before review.'],

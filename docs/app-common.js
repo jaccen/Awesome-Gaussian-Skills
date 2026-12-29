@@ -7,7 +7,7 @@
       "nav.home": "首页", "nav.methods2": "方法库", "nav.studio2": "在线工作台", "nav.skills2": "技能与安装",
 
       "methods.eyebrow": "方法库", "methods.title": "方法探索器",
-      "methods.sub": "浏览 1357 个方法、横跨 26 个分类 — 搜索、筛选、排序，点击任意卡片查看详情。",
+      "methods.sub": "浏览 1418 条研究记录、横跨 26 个分类 — 搜索、筛选、排序，点击任意卡片查看详情。",
       "methods.search": "按名称、描述、分类或 arXiv ID 搜索…",
       "methods.sort": "排序：", "methods.sort.default": "默认", "methods.sort.newest": "最新",
       "methods.sortHint.newest": "按发布日期排序（无 arXiv ID 的排在最后）",
@@ -33,7 +33,7 @@
       "nav.home": "Home", "nav.methods2": "Methods", "nav.studio2": "Studio", "nav.skills2": "Skills & Install",
 
       "methods.eyebrow": "Library", "methods.title": "Method Explorer",
-      "methods.sub": "Browse 1357 methods across 26 categories — search, filter, sort, and click any card for details.",
+      "methods.sub": "Browse 1418 research records across 26 categories — search, filter, sort, and click any card for details.",
       "methods.search": "Search by name, description, category or arXiv ID...",
       "methods.sort": "Sort:", "methods.sort.default": "Default", "methods.sort.newest": "Newest",
       "methods.sortHint.newest": "Sorted by publication date (entries without an arXiv ID last)",
