@@ -27934,17 +27934,17 @@
    "name": "Flash4DGS",
    "arxiv_id": "2612.30011",
    "title": "Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering",
-   "venue": "arXiv 2026",
-   "year": 2026,
+   "venue": "ICLR 2027",
+   "year": 2027,
    "category": "Dynamic & 4D",
    "desc": "Activates candidate four-dimensional spherical harmonic bands only when their joint update reduces rendering loss on both disjoint sets of held-out observations.",
-   "code_url": "",
+   "code_url": "https://github.com/BinCVER/Flash4DGS",
    "sources": [
     "arxiv-daily-reviewed"
    ],
    "evidence": {
     "metadata": "checked",
-    "source_url": "https://arxiv.org/abs/2612.30011v1",
+    "source_url": "https://arxiv.org/abs/2612.30011v2",
     "checked_at": "2026-12-21T08:47:48.721778+00:00",
     "technical_claims": "requires-located-primary-evidence",
     "numerical_results": "not-audited"
